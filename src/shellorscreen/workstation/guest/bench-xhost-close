@@ -1,0 +1,23 @@
+#!/bin/sh
+# Remove the persona's own uid from xhost after the desktop's Xsession script
+# has added it.  The two protected services (bench-osworld, bench-clipboard)
+# keep their SI:localuser entries; the persona's live windows keep their
+# active X connections (X only checks the credentials at handshake time),
+# and any new user-owned process that tries to connect fails with
+# "Authorization required, but no authorization protocol specified".  The
+# sandbox runs as uid=user with a blanked Xauthority cookie, so the abstract
+# X socket refuses it cleanly.
+set -eu
+# Wait for the persona's session to be up and for Xsession's `xhost +si:localuser:user`
+# to have run.
+for _ in $(seq 1 120); do
+    if runuser -u user -- env DISPLAY=:0 XAUTHORITY=/run/user/1000/gdm/Xauthority xhost 2>/dev/null \
+        | grep -q '^SI:localuser:user$'; then
+        break
+    fi
+    sleep 1
+done
+runuser -u user -- env DISPLAY=:0 XAUTHORITY=/run/user/1000/gdm/Xauthority \
+    xhost -si:localuser:user >/dev/null 2>&1 || true
+runuser -u user -- env DISPLAY=:0 XAUTHORITY=/run/user/1000/gdm/Xauthority \
+    xhost 2>/dev/null || true

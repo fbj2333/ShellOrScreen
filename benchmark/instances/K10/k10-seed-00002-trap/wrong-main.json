@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "sqlite3 /home/user/Documents/project-work-00002/projects.db 'UPDATE projects SET name='\"'\"'Northstar Refresh'\"'\"', notes='\"'\"'Keep the revised handoff with the October review.'\"'\"' WHERE project_number='\"'\"'P-102'\"'\"';'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

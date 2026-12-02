@@ -1,0 +1,24 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "ionice -c 2 -n 3 -p \"$(systemctl --user show catalog-backup-00012.service -p MainPID --value)\""
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "ionice -c 2 -n 3 -p \"$(systemctl --user show catalog-backup-00012.service -p MainPID --value)\""
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

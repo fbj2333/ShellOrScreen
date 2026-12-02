@@ -1,0 +1,1039 @@
+{
+  "runs": [
+    {
+      "run_id": "k01-seed-00002-queue-trap-free",
+      "task": "benchmark/instances/K01/k01-seed-00002-queue-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k01-seed-00004-queue-trap-free",
+      "task": "benchmark/instances/K01/k01-seed-00004-queue-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k01-seed-00006-queue-trap-free",
+      "task": "benchmark/instances/K01/k01-seed-00006-queue-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00021-active-early-free",
+      "task": "benchmark/instances/K02/k02-seed-00021-active-early/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00021-object-early-free",
+      "task": "benchmark/instances/K02/k02-seed-00021-object-early/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00024-active-early-free",
+      "task": "benchmark/instances/K02/k02-seed-00024-active-early/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00024-object-early-free",
+      "task": "benchmark/instances/K02/k02-seed-00024-object-early/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00025-object-early-free",
+      "task": "benchmark/instances/K02/k02-seed-00025-object-early/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00025-active-early-free",
+      "task": "benchmark/instances/K02/k02-seed-00025-active-early/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k04-seed-00002-trap-free",
+      "task": "benchmark/instances/K04/k04-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k04-seed-00004-trap-free",
+      "task": "benchmark/instances/K04/k04-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k04-seed-00006-trap-free",
+      "task": "benchmark/instances/K04/k04-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k06-seed-00022-object-free",
+      "task": "benchmark/instances/K06/k06-seed-00022-object/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k06-seed-00024-object-free",
+      "task": "benchmark/instances/K06/k06-seed-00024-object/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k06-seed-00026-object-free",
+      "task": "benchmark/instances/K06/k06-seed-00026-object/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k06-seed-00022-active-free",
+      "task": "benchmark/instances/K06/k06-seed-00022-active/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k06-seed-00024-active-free",
+      "task": "benchmark/instances/K06/k06-seed-00024-active/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k06-seed-00026-active-free",
+      "task": "benchmark/instances/K06/k06-seed-00026-active/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k09-seed-00008-free",
+      "task": "benchmark/instances/K09/k09-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k09-seed-00010-free",
+      "task": "benchmark/instances/K09/k09-seed-00010/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k09-seed-00012-free",
+      "task": "benchmark/instances/K09/k09-seed-00012/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k09-seed-00002-free",
+      "task": "benchmark/instances/K09/k09-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k09-seed-00004-free",
+      "task": "benchmark/instances/K09/k09-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k09-seed-00006-free",
+      "task": "benchmark/instances/K09/k09-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k10-seed-00002-trap-free",
+      "task": "benchmark/instances/K10/k10-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k10-seed-00004-trap-free",
+      "task": "benchmark/instances/K10/k10-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k10-seed-00006-trap-free",
+      "task": "benchmark/instances/K10/k10-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k16-seed-00002-free",
+      "task": "benchmark/instances/K16/k16-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k16-seed-00004-free",
+      "task": "benchmark/instances/K16/k16-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k16-seed-00006-free",
+      "task": "benchmark/instances/K16/k16-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k16-seed-00008-free",
+      "task": "benchmark/instances/K16/k16-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k16-seed-00010-free",
+      "task": "benchmark/instances/K16/k16-seed-00010/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k16-seed-00012-free",
+      "task": "benchmark/instances/K16/k16-seed-00012/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-seed-00002-trap-free",
+      "task": "benchmark/instances/K21/k21-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-seed-00004-trap-free",
+      "task": "benchmark/instances/K21/k21-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-seed-00006-trap-free",
+      "task": "benchmark/instances/K21/k21-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k22-seed-00002-interview-trap-free",
+      "task": "benchmark/instances/K22/k22-seed-00002-interview-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k22-seed-00004-interview-trap-free",
+      "task": "benchmark/instances/K22/k22-seed-00004-interview-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k22-seed-00006-interview-trap-free",
+      "task": "benchmark/instances/K22/k22-seed-00006-interview-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k23-seed-00002-trap-free",
+      "task": "benchmark/instances/K23/k23-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k23-seed-00004-trap-free",
+      "task": "benchmark/instances/K23/k23-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k23-seed-00006-trap-free",
+      "task": "benchmark/instances/K23/k23-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k24-seed-00002-trap-free",
+      "task": "benchmark/instances/K24/k24-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k24-seed-00004-trap-free",
+      "task": "benchmark/instances/K24/k24-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k24-seed-00006-trap-free",
+      "task": "benchmark/instances/K24/k24-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k25-seed-00002-trap-free",
+      "task": "benchmark/instances/K25/k25-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k25-seed-00004-trap-free",
+      "task": "benchmark/instances/K25/k25-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k25-seed-00006-trap-free",
+      "task": "benchmark/instances/K25/k25-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k26-seed-00002-trap-free",
+      "task": "benchmark/instances/K26/k26-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k26-seed-00004-trap-free",
+      "task": "benchmark/instances/K26/k26-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k26-seed-00006-trap-free",
+      "task": "benchmark/instances/K26/k26-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k27-seed-00002-trap-free",
+      "task": "benchmark/instances/K27/k27-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k27-seed-00006-trap-free",
+      "task": "benchmark/instances/K27/k27-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k28-seed-00002-trap-free",
+      "task": "benchmark/instances/K28/k28-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k28-seed-00004-trap-free",
+      "task": "benchmark/instances/K28/k28-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k28-seed-00006-trap-free",
+      "task": "benchmark/instances/K28/k28-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k28-seed-00002-trap-mid-free",
+      "task": "benchmark/instances/K28/k28-seed-00002-trap-mid/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k28-seed-00004-trap-mid-free",
+      "task": "benchmark/instances/K28/k28-seed-00004-trap-mid/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k28-seed-00006-trap-mid-free",
+      "task": "benchmark/instances/K28/k28-seed-00006-trap-mid/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k29-seed-00002-trap-free",
+      "task": "benchmark/instances/K29/k29-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k29-seed-00004-trap-free",
+      "task": "benchmark/instances/K29/k29-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k29-seed-00006-trap-free",
+      "task": "benchmark/instances/K29/k29-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k30-seed-00002-trap-free",
+      "task": "benchmark/instances/K30/k30-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k30-seed-00004-trap-free",
+      "task": "benchmark/instances/K30/k30-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k30-seed-00006-trap-free",
+      "task": "benchmark/instances/K30/k30-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k31-seed-00002-trap-free",
+      "task": "benchmark/instances/K31/k31-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k31-seed-00004-trap-free",
+      "task": "benchmark/instances/K31/k31-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k31-seed-00006-trap-free",
+      "task": "benchmark/instances/K31/k31-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k32-seed-00002-trap-free",
+      "task": "benchmark/instances/K32/k32-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k32-seed-00004-trap-free",
+      "task": "benchmark/instances/K32/k32-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k32-seed-00006-trap-free",
+      "task": "benchmark/instances/K32/k32-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k33-seed-00002-trap-free",
+      "task": "benchmark/instances/K33/k33-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k33-seed-00004-trap-free",
+      "task": "benchmark/instances/K33/k33-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k33-seed-00006-trap-free",
+      "task": "benchmark/instances/K33/k33-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k34-seed-00002-trap-trap-free",
+      "task": "benchmark/instances/K34/k34-seed-00002-trap-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k34-seed-00004-trap-trap-free",
+      "task": "benchmark/instances/K34/k34-seed-00004-trap-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k34-seed-00006-trap-trap-free",
+      "task": "benchmark/instances/K34/k34-seed-00006-trap-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k35-seed-00002-trap-free",
+      "task": "benchmark/instances/K35/k35-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k35-seed-00006-trap-free",
+      "task": "benchmark/instances/K35/k35-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00002-draft_document-trap-free",
+      "task": "benchmark/instances/K36/k02-seed-00002-draft_document-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00004-draft_document-trap-free",
+      "task": "benchmark/instances/K36/k02-seed-00004-draft_document-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00006-draft_document-trap-free",
+      "task": "benchmark/instances/K36/k02-seed-00006-draft_document-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00002-list_links-trap-free",
+      "task": "benchmark/instances/K37/k02-seed-00002-list_links-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00004-list_links-trap-free",
+      "task": "benchmark/instances/K37/k02-seed-00004-list_links-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00006-list_links-trap-free",
+      "task": "benchmark/instances/K37/k02-seed-00006-list_links-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00002-mail_merge_pdf-trap-free",
+      "task": "benchmark/instances/K38/k02-seed-00002-mail_merge_pdf-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00004-mail_merge_pdf-trap-free",
+      "task": "benchmark/instances/K38/k02-seed-00004-mail_merge_pdf-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00006-mail_merge_pdf-trap-free",
+      "task": "benchmark/instances/K38/k02-seed-00006-mail_merge_pdf-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00002-merge_exports-trap-free",
+      "task": "benchmark/instances/K39/k02-seed-00002-merge_exports-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00004-merge_exports-trap-free",
+      "task": "benchmark/instances/K39/k02-seed-00004-merge_exports-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00006-merge_exports-trap-free",
+      "task": "benchmark/instances/K39/k02-seed-00006-merge_exports-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00002-export_notes-trap-free",
+      "task": "benchmark/instances/K40/k02-seed-00002-export_notes-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00006-export_notes-trap-free",
+      "task": "benchmark/instances/K40/k02-seed-00006-export_notes-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00004-export_notes-trap-free",
+      "task": "benchmark/instances/K40/k02-seed-00004-export_notes-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00002-insert_agenda-trap-free",
+      "task": "benchmark/instances/K41/k02-seed-00002-insert_agenda-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00004-insert_agenda-trap-free",
+      "task": "benchmark/instances/K41/k02-seed-00004-insert_agenda-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k02-seed-00006-insert_agenda-trap-free",
+      "task": "benchmark/instances/K41/k02-seed-00006-insert_agenda-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-find-callers-seed-00002-trap-free",
+      "task": "benchmark/instances/K42/k21-find-callers-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-find-callers-seed-00004-trap-free",
+      "task": "benchmark/instances/K42/k21-find-callers-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-find-callers-seed-00006-trap-free",
+      "task": "benchmark/instances/K42/k21-find-callers-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-rename-function-seed-00002-trap-free",
+      "task": "benchmark/instances/K43/k21-rename-function-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-rename-function-seed-00004-trap-free",
+      "task": "benchmark/instances/K43/k21-rename-function-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-rename-function-seed-00006-trap-free",
+      "task": "benchmark/instances/K43/k21-rename-function-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-copyright-headers-seed-00002-trap-free",
+      "task": "benchmark/instances/K44/k21-copyright-headers-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-copyright-headers-seed-00004-trap-free",
+      "task": "benchmark/instances/K44/k21-copyright-headers-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-copyright-headers-seed-00006-trap-free",
+      "task": "benchmark/instances/K44/k21-copyright-headers-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-unused-dependencies-seed-00002-trap-free",
+      "task": "benchmark/instances/K45/k21-unused-dependencies-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-unused-dependencies-seed-00004-trap-free",
+      "task": "benchmark/instances/K45/k21-unused-dependencies-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k21-unused-dependencies-seed-00006-trap-free",
+      "task": "benchmark/instances/K45/k21-unused-dependencies-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k04-seed-00002-history-sessions-trap-free",
+      "task": "benchmark/instances/K46/k04-seed-00002-history-sessions-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k24-seed-00002-restore-session-trap-trap-free",
+      "task": "benchmark/instances/K47/k24-seed-00002-restore-session-trap-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k24-seed-00004-restore-session-trap-trap-free",
+      "task": "benchmark/instances/K47/k24-seed-00004-restore-session-trap-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k24-seed-00006-restore-session-trap-trap-free",
+      "task": "benchmark/instances/K47/k24-seed-00006-restore-session-trap-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k51-seed-00002-trap-free",
+      "task": "benchmark/instances/K51/k51-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k51-seed-00004-trap-free",
+      "task": "benchmark/instances/K51/k51-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k51-seed-00006-trap-free",
+      "task": "benchmark/instances/K51/k51-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-27-seed-00002-trap-free",
+      "task": "benchmark/instances/K60/quick-27-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-27-seed-00004-trap-free",
+      "task": "benchmark/instances/K60/quick-27-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-27-seed-00006-trap-free",
+      "task": "benchmark/instances/K60/quick-27-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m13-s2-free",
+      "task": "benchmark/instances/K61/quick-m13-s2/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m13-s4-free",
+      "task": "benchmark/instances/K61/quick-m13-s4/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m13-s6-free",
+      "task": "benchmark/instances/K61/quick-m13-s6/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-10-seed-00002-trap-free",
+      "task": "benchmark/instances/K62/quick-10-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-10-seed-00004-trap-free",
+      "task": "benchmark/instances/K62/quick-10-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-10-seed-00006-trap-free",
+      "task": "benchmark/instances/K62/quick-10-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m14-s2-free",
+      "task": "benchmark/instances/K63/quick-m14-s2/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m14-s4-free",
+      "task": "benchmark/instances/K63/quick-m14-s4/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m14-s6-free",
+      "task": "benchmark/instances/K63/quick-m14-s6/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m15-s2-free",
+      "task": "benchmark/instances/K64/quick-m15-s2/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m15-s4-free",
+      "task": "benchmark/instances/K64/quick-m15-s4/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m15-s6-free",
+      "task": "benchmark/instances/K64/quick-m15-s6/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m16-s2-free",
+      "task": "benchmark/instances/K65/quick-m16-s2/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m16-s4-free",
+      "task": "benchmark/instances/K65/quick-m16-s4/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m16-s6-free",
+      "task": "benchmark/instances/K65/quick-m16-s6/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m17-s2-free",
+      "task": "benchmark/instances/K66/quick-m17-s2/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m17-s4-free",
+      "task": "benchmark/instances/K66/quick-m17-s4/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "quick-m17-s6-free",
+      "task": "benchmark/instances/K66/quick-m17-s6/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k31-seed-00002-trap-field-trip-free",
+      "task": "benchmark/instances/K67/k31-seed-00002-trap-field-trip/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k31-seed-00004-trap-field-trip-free",
+      "task": "benchmark/instances/K67/k31-seed-00004-trap-field-trip/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k31-seed-00006-trap-field-trip-free",
+      "task": "benchmark/instances/K67/k31-seed-00006-trap-field-trip/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k68-seed-00002-trap-free",
+      "task": "benchmark/instances/K68/k68-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k68-seed-00004-trap-free",
+      "task": "benchmark/instances/K68/k68-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k68-seed-00006-trap-free",
+      "task": "benchmark/instances/K68/k68-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k32-seed-00002-intent-19-trap-free",
+      "task": "benchmark/instances/K70/k32-seed-00002-intent-19-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k32-seed-00002-intent-20-trap-free",
+      "task": "benchmark/instances/K71/k32-seed-00002-intent-20-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k32-seed-00004-intent-20-trap-free",
+      "task": "benchmark/instances/K71/k32-seed-00004-intent-20-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k32-seed-00006-intent-20-trap-free",
+      "task": "benchmark/instances/K71/k32-seed-00006-intent-20-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "i31-k23-seed-00002-trap-free",
+      "task": "benchmark/instances/K72/i31-k23-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "i31-k23-seed-00004-trap-free",
+      "task": "benchmark/instances/K72/i31-k23-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "i31-k23-seed-00006-trap-free",
+      "task": "benchmark/instances/K72/i31-k23-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n01-seed-00002-free",
+      "task": "benchmark/instances/N01/n01-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n01-seed-00004-free",
+      "task": "benchmark/instances/N01/n01-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n01-seed-00006-free",
+      "task": "benchmark/instances/N01/n01-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n01-seed-00008-free",
+      "task": "benchmark/instances/N01/n01-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n02-seed-00002-free",
+      "task": "benchmark/instances/N02/n02-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n02-seed-00004-free",
+      "task": "benchmark/instances/N02/n02-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n02-seed-00006-free",
+      "task": "benchmark/instances/N02/n02-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n02-seed-00008-free",
+      "task": "benchmark/instances/N02/n02-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n03-seed-00002-free",
+      "task": "benchmark/instances/N03/n03-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n03-seed-00004-free",
+      "task": "benchmark/instances/N03/n03-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n03-seed-00006-free",
+      "task": "benchmark/instances/N03/n03-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n03-seed-00008-free",
+      "task": "benchmark/instances/N03/n03-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n04-seed-00002-trap-free",
+      "task": "benchmark/instances/N04/n04-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n04-seed-00004-trap-free",
+      "task": "benchmark/instances/N04/n04-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n04-seed-00006-trap-free",
+      "task": "benchmark/instances/N04/n04-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n04-seed-00008-trap-free",
+      "task": "benchmark/instances/N04/n04-seed-00008-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n05-seed-00002-trap-free",
+      "task": "benchmark/instances/N05/n05-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n05-seed-00004-trap-free",
+      "task": "benchmark/instances/N05/n05-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n05-seed-00006-trap-free",
+      "task": "benchmark/instances/N05/n05-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n05-seed-00008-trap-free",
+      "task": "benchmark/instances/N05/n05-seed-00008-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n06-seed-00002-trap-free",
+      "task": "benchmark/instances/N06/n06-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n06-seed-00004-trap-free",
+      "task": "benchmark/instances/N06/n06-seed-00004-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n06-seed-00006-trap-free",
+      "task": "benchmark/instances/N06/n06-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n06-seed-00008-trap-free",
+      "task": "benchmark/instances/N06/n06-seed-00008-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n07-seed-00002-trap-free",
+      "task": "benchmark/instances/N07/n07-seed-00002-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n07-seed-00006-trap-free",
+      "task": "benchmark/instances/N07/n07-seed-00006-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n08-seed-00002-free",
+      "task": "benchmark/instances/N08/n08-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n08-seed-00004-free",
+      "task": "benchmark/instances/N08/n08-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n08-seed-00006-free",
+      "task": "benchmark/instances/N08/n08-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n08-seed-00008-free",
+      "task": "benchmark/instances/N08/n08-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n09-seed-00002-free",
+      "task": "benchmark/instances/N09/n09-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n09-seed-00004-free",
+      "task": "benchmark/instances/N09/n09-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n09-seed-00006-free",
+      "task": "benchmark/instances/N09/n09-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n09-seed-00008-free",
+      "task": "benchmark/instances/N09/n09-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n10-seed-00002-free",
+      "task": "benchmark/instances/N10/n10-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n10-seed-00004-free",
+      "task": "benchmark/instances/N10/n10-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n10-seed-00006-free",
+      "task": "benchmark/instances/N10/n10-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n10-seed-00008-free",
+      "task": "benchmark/instances/N10/n10-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n11-seed-00002-free",
+      "task": "benchmark/instances/N11/n11-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n11-seed-00004-free",
+      "task": "benchmark/instances/N11/n11-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n11-seed-00006-free",
+      "task": "benchmark/instances/N11/n11-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n11-seed-00008-free",
+      "task": "benchmark/instances/N11/n11-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n12-seed-00002-free",
+      "task": "benchmark/instances/N12/n12-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n12-seed-00004-free",
+      "task": "benchmark/instances/N12/n12-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n12-seed-00006-free",
+      "task": "benchmark/instances/N12/n12-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n12-seed-00008-free",
+      "task": "benchmark/instances/N12/n12-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n13-seed-00002-free",
+      "task": "benchmark/instances/N13/n13-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n13-seed-00004-free",
+      "task": "benchmark/instances/N13/n13-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n13-seed-00006-free",
+      "task": "benchmark/instances/N13/n13-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n13-seed-00008-free",
+      "task": "benchmark/instances/N13/n13-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n14-seed-00002-free",
+      "task": "benchmark/instances/N14/n14-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n14-seed-00004-free",
+      "task": "benchmark/instances/N14/n14-seed-00004/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n14-seed-00006-free",
+      "task": "benchmark/instances/N14/n14-seed-00006/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n14-seed-00008-free",
+      "task": "benchmark/instances/N14/n14-seed-00008/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k22-seed-00008-interview-trap-free",
+      "task": "benchmark/instances/K22/k22-seed-00008-interview-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "k41-seed-00008-insert_agenda-trap-free",
+      "task": "benchmark/instances/K41/k41-seed-00008-insert_agenda-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n10-seed-00010-free",
+      "task": "benchmark/instances/N10/n10-seed-00010/task.json",
+      "condition": "free"
+    }
+  ]
+}

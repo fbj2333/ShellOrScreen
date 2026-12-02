@@ -1,0 +1,54 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "type",
+            "text": "ionice -c 2 -n 1 -p \"$(systemctl --user show catalog-backup-00008.service -p MainPID --value)\""
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "type",
+            "text": "mkdir -p /home/user/.config/systemd/user/catalog-backup-00008.service.d && printf '[Service]\\nIOSchedulingClass=best-effort\\nIOSchedulingPriority=1\\n' > /home/user/.config/systemd/user/catalog-backup-00008.service.d/90-request.conf && systemctl --user daemon-reload"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

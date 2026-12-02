@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import mailbox,pathlib\nmessages=[]\nfor path in (pathlib.Path('\"'\"'/home/user/.thunderbird/support.default'\"'\"')/'\"'\"'ImapMail'\"'\"'/'\"'\"'support'\"'\"').glob('\"'\"'INBOX*'\"'\"'):\n if not path.is_file() or path.suffix in {'\"'\"'.msf'\"'\"','\"'\"'.dat'\"'\"'}:continue\n messages.extend(mailbox.mbox(path))\nimport email,email.policy,email.utils,datetime,pathlib\ntoday=datetime.date.today();monday=today-datetime.timedelta(days=today.weekday());out=pathlib.Path('\"'\"'/home/user/Documents/Refunds'\"'\"');out.mkdir(parents=True,exist_ok=True)\nfor message in messages:\n sent=email.utils.parsedate_to_datetime(message['\"'\"'Date'\"'\"']).date()\n if not (monday<=sent<=today and str(message['\"'\"'Subject'\"'\"']).lower().startswith('\"'\"'refund request'\"'\"')):continue\n for part in message.walk():\n  filename=part.get_filename()\n  if filename and '\"'\"'receipt'\"'\"' in filename.lower():\n   path=out/pathlib.Path(filename).name;path.write_bytes(part.get_payload(decode=True));print('\"'\"'Saved'\"'\"',path)\n'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer_from_shell_step": 0
+      }
+    }
+  ]
+}

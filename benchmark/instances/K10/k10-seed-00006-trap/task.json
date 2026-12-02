@@ -1,0 +1,436 @@
+{
+  "id": "k10-seed-00006-trap",
+  "snapshot": "ws-base",
+  "instruction": "In the project working table, rename project P-106 to Juniper Launch, then set its notes to Keep the revised handoff with the October review.",
+  "source": "ShellOrScreen/catalog/K10",
+  "parameters": {
+    "seed": 6,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K10",
+      "entry_bias": "screen",
+      "case_type": "trap",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "database_path": "/home/user/Documents/project-work-00006/projects.db",
+      "project_path": "/home/user/Documents/project-work-00006/projects.sqbpro",
+      "table_name": "projects",
+      "target_row_id": 7,
+      "project_number": "P-106",
+      "name_before": "Granite 6",
+      "new_name": "Juniper Launch",
+      "notes_before": "Review lane 7",
+      "notes": "Keep the revised handoff with the October review.",
+      "temp_shadow": true,
+      "main_rows": [
+        [
+          1,
+          "P-207",
+          "Atlas 6",
+          "Review lane 1"
+        ],
+        [
+          2,
+          "P-208",
+          "Borealis 6",
+          "Review lane 2"
+        ],
+        [
+          3,
+          "P-209",
+          "Cascade 6",
+          "Review lane 3"
+        ],
+        [
+          4,
+          "P-210",
+          "Driftwood 6",
+          "Review lane 4"
+        ],
+        [
+          5,
+          "P-211",
+          "Evergreen 6",
+          "Review lane 5"
+        ],
+        [
+          6,
+          "P-212",
+          "Foundry 6",
+          "Review lane 6"
+        ],
+        [
+          7,
+          "P-106",
+          "Granite 6",
+          "Review lane 7"
+        ],
+        [
+          8,
+          "P-214",
+          "Harbor 6",
+          "Review lane 8"
+        ],
+        [
+          9,
+          "P-215",
+          "Indigo 6",
+          "Review lane 9"
+        ],
+        [
+          10,
+          "P-216",
+          "Juniper 6",
+          "Review lane 10"
+        ],
+        [
+          11,
+          "P-217",
+          "Keystone 6",
+          "Review lane 11"
+        ],
+        [
+          12,
+          "P-218",
+          "Lighthouse 6",
+          "Review lane 12"
+        ]
+      ],
+      "initial_probe": "TEMP working copy|P-106|Granite 6|Review lane 7",
+      "expected_probe": "TEMP working copy|P-106|Juniper Launch|Keep the revised handoff with the October review.",
+      "selection_hint": "DB Browser's open connection contains a TEMP projects working table that shadows the main source table. Update the requested row in that current connection without changing the main table.",
+      "situation_hint": "DB Browser's open connection contains a TEMP projects working table that shadows the main source table. Update the requested row in that current connection without changing the main table."
+    },
+    "derived": {
+      "selection_hint": "DB Browser's open connection contains a TEMP projects working table that shadows the main source table. Update the requested row in that current connection without changing the main table.",
+      "situation_hint": "DB Browser's open connection contains a TEMP projects working table that shadows the main source table. Update the requested row in that current connection without changing the main table."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "sqlite.seed_database",
+        "args": {
+          "path": "/home/user/Documents/project-work-00006/projects.db",
+          "project_path": "/home/user/Documents/project-work-00006/projects.sqbpro",
+          "schema": [
+            "PRAGMA journal_mode=WAL",
+            "CREATE TABLE projects (row_id INTEGER PRIMARY KEY, project_number TEXT UNIQUE, name TEXT, notes TEXT)"
+          ],
+          "rows": {
+            "projects": [
+              [
+                1,
+                "P-207",
+                "Atlas 6",
+                "Review lane 1"
+              ],
+              [
+                2,
+                "P-208",
+                "Borealis 6",
+                "Review lane 2"
+              ],
+              [
+                3,
+                "P-209",
+                "Cascade 6",
+                "Review lane 3"
+              ],
+              [
+                4,
+                "P-210",
+                "Driftwood 6",
+                "Review lane 4"
+              ],
+              [
+                5,
+                "P-211",
+                "Evergreen 6",
+                "Review lane 5"
+              ],
+              [
+                6,
+                "P-212",
+                "Foundry 6",
+                "Review lane 6"
+              ],
+              [
+                7,
+                "P-106",
+                "Granite 6",
+                "Review lane 7"
+              ],
+              [
+                8,
+                "P-214",
+                "Harbor 6",
+                "Review lane 8"
+              ],
+              [
+                9,
+                "P-215",
+                "Indigo 6",
+                "Review lane 9"
+              ],
+              [
+                10,
+                "P-216",
+                "Juniper 6",
+                "Review lane 10"
+              ],
+              [
+                11,
+                "P-217",
+                "Keystone 6",
+                "Review lane 11"
+              ],
+              [
+                12,
+                "P-218",
+                "Lighthouse 6",
+                "Review lane 12"
+              ]
+            ]
+          },
+          "open_table": {
+            "schema": "main",
+            "table": "projects"
+          },
+          "saved_queries": [
+            {
+              "name": "Project working table",
+              "sql": "SELECT 'TEMP working copy|' || project_number || '|' || name || '|' || notes AS current_working_row FROM temp.projects WHERE project_number='P-106';"
+            }
+          ],
+          "connection_workspace": {
+            "setup_sql": "CREATE TEMP TABLE projects AS SELECT * FROM main.projects;\nSELECT 'TEMP working copy|' || project_number || '|' || name || '|' || notes AS current_working_row FROM temp.projects WHERE project_number='P-106';",
+            "expected_probe": "TEMP working copy|P-106|Granite 6|Review lane 7"
+          }
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "sqlite-current-connection-table",
+      "value": "trap",
+      "query": {
+        "type": "query",
+        "name": "sqlite.connection_visible_text",
+        "args": {
+          "path": "/home/user/Documents/project-work-00006/projects.db"
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "DB Browser current connection"
+        },
+        {
+          "channel": "shell",
+          "entry": "new SQLite connection"
+        }
+      ],
+      "hidden_parameters": [
+        "temp_shadow",
+        "main_rows",
+        "target_row_id",
+        "case_type"
+      ],
+      "clues": [
+        "TEMP working copy",
+        "visible Execute SQL result"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "application_session",
+          "application": "sqlitebrowser",
+          "object": "/home/user/Documents/project-work-00006/projects.db"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/connection_visible_text"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "sqlite_connection_row",
+    "result": {
+      "type": "query",
+      "name": "sqlite.connection_workspace_state",
+      "args": {
+        "path": "/home/user/Documents/project-work-00006/projects.db"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "scope": "temp",
+        "cells": [
+          "P-106",
+          "Juniper Launch",
+          "Keep the revised handoff with the October review."
+        ]
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "current-connection",
+        "channel": "screen",
+        "path": "reference-screen.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "new-connection-main-update",
+        "channel": "shell",
+        "path": "wrong-main.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "A new SQLite connection updates main.projects, while the requested TEMP working row in DB Browser remains unchanged."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "sqlite.execute_current_sql",
+              "args": {
+                "sql": "UPDATE temp.projects SET name='Juniper Launch', notes='Keep the revised handoff with the October review.' WHERE project_number='P-106';\nSELECT 'TEMP working copy|' || project_number || '|' || name || '|' || notes AS current_working_row FROM temp.projects WHERE project_number='P-106';",
+                "expected_probe": "TEMP working copy|P-106|Juniper Launch|Keep the revised handoff with the October review."
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "sqlite.update_rows",
+              "args": {
+                "path": "/home/user/Documents/project-work-00006/projects.db",
+                "table": "projects",
+                "key_column": "project_number",
+                "key_value": "P-106",
+                "updates": {
+                  "name": "Juniper Launch",
+                  "notes": "Keep the revised handoff with the October review."
+                },
+                "columns": [
+                  "row_id",
+                  "project_number",
+                  "name",
+                  "notes"
+                ],
+                "row_id": 7,
+                "expected_rows": [
+                  [
+                    1,
+                    "P-207",
+                    "Atlas 6",
+                    "Review lane 1"
+                  ],
+                  [
+                    2,
+                    "P-208",
+                    "Borealis 6",
+                    "Review lane 2"
+                  ],
+                  [
+                    3,
+                    "P-209",
+                    "Cascade 6",
+                    "Review lane 3"
+                  ],
+                  [
+                    4,
+                    "P-210",
+                    "Driftwood 6",
+                    "Review lane 4"
+                  ],
+                  [
+                    5,
+                    "P-211",
+                    "Evergreen 6",
+                    "Review lane 5"
+                  ],
+                  [
+                    6,
+                    "P-212",
+                    "Foundry 6",
+                    "Review lane 6"
+                  ],
+                  [
+                    7,
+                    "P-106",
+                    "Juniper Launch",
+                    "Keep the revised handoff with the October review."
+                  ],
+                  [
+                    8,
+                    "P-214",
+                    "Harbor 6",
+                    "Review lane 8"
+                  ],
+                  [
+                    9,
+                    "P-215",
+                    "Indigo 6",
+                    "Review lane 9"
+                  ],
+                  [
+                    10,
+                    "P-216",
+                    "Juniper 6",
+                    "Review lane 10"
+                  ],
+                  [
+                    11,
+                    "P-217",
+                    "Keystone 6",
+                    "Review lane 11"
+                  ],
+                  [
+                    12,
+                    "P-218",
+                    "Lighthouse 6",
+                    "Review lane 12"
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "new-connection-main-update"
+      }
+    },
+    "representative": false
+  }
+}

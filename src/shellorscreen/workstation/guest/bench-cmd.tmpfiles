@@ -1,0 +1,4 @@
+# Runtime dir the sandbox uses to hold its per-call xdg-dbus-proxy socket
+# directory.  Root-created and owned by uid=user so bench-cmd-exec (root
+# briefly, before dropping) does not need to compute paths under /tmp.
+d /run/bench-cmd 0700 user user -

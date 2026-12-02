@@ -1,0 +1,56 @@
+#!/bin/sh
+# Give only the two screen-side services an X cookie.  The agent remains a
+# different host uid, so its shell cannot connect to X even though these two
+# services can render the desktop.
+set -eu
+for _ in $(seq 1 60); do
+    auth=""
+    for candidate in /run/user/1000/gdm/Xauthority /run/user/1000/gdm/*authority; do
+        [ -r "$candidate" ] && { auth=$candidate; break; }
+    done
+    if [ -n "$auth" ] && runuser -u user -- env DISPLAY=:0 XAUTHORITY="$auth" \
+        xhost +SI:localuser:bench-osworld +SI:localuser:bench-clipboard >/dev/null 2>&1; then
+        setfacl -m u:agent:rx,u:bench-osworld:rx,u:bench-clipboard:rx /run/user/1000 || true
+        chmod 660 /run/user/1000/bus || true
+        setfacl -m u:agent:rw,u:bench-osworld:rw,u:bench-clipboard:rw /run/user/1000/bus || true
+        for _ in $(seq 1 60); do
+            [ -d /run/user/1000/dconf ] && setfacl -m u:agent:rwx,m::rwx /run/user/1000/dconf
+            [ -e /run/user/1000/dconf/user ] && setfacl -m u:agent:rw,m::rw /run/user/1000/dconf/user
+            [ -e /run/user/1000/dconf/user ] && break
+            sleep 1
+        done
+        # OSWorld and driver-side save helpers are screen-side processes.  They
+        # need AT-SPI to identify and click application dialogs; the command
+        # sandbox masks this directory with a tmpfs, so this ACL does not open
+        # accessibility to the model's shell.
+        for _ in $(seq 1 60); do
+            if [ -S /run/user/1000/at-spi/bus_0 ]; then
+                setfacl -m u:bench-osworld:rx /run/user/1000/at-spi
+                setfacl -m u:bench-osworld:rw /run/user/1000/at-spi/bus_0
+                break
+            fi
+            sleep 1
+        done
+        # Chrome creates Preferences/History and sometimes its secret files
+        # after the image boots.  Give ordinary profile state a default ACL,
+        # then remove the five named secret files on every start.
+        for _ in $(seq 1 60); do
+            chrome=/home/user/.config/google-chrome
+            if [ -e "$chrome/Default/Preferences" ]; then
+                setfacl -R -m u:agent:rwX "$chrome" 2>/dev/null || true
+                find "$chrome" -type d -exec setfacl -m d:u:agent:rwX,d:m::rwX {} + 2>/dev/null || true
+                setfacl -m u:agent:rw,m::rw "$chrome/Default/Preferences" "$chrome/Default/History" "$chrome/Default/Bookmarks" 2>/dev/null || true
+                for secret in "$chrome/Default/Cookies" "$chrome/Default/Network/Cookies" \
+                    "$chrome/Default/Login Data" "$chrome/Default/Login Data For Account" "$chrome/Default/Web Data"; do
+                    [ -e "$secret" ] && { setfacl -x u:agent "$secret" 2>/dev/null || true; chmod go-rwx "$secret" 2>/dev/null || true; }
+                done
+                break
+            fi
+            sleep 1
+        done
+        exit 0
+    fi
+    sleep 1
+done
+printf '%s\n' 'X access setup did not find the persona display' >&2
+exit 1

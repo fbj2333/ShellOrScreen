@@ -1,0 +1,9 @@
+title,description,severity,component,assignee
+Password reset email links expire immediately,"Reset links open the 'link expired' page even when clicked within a minute of the email arriving. The expiry is compared against local time instead of UTC.",high,auth,mwebb
+Dashboard chart legend overlaps the date picker on narrow screens,"Below about 900 px wide the legend is drawn on top of the date picker, so the picker cannot be clicked.",low,ui,salvarez
+GET /api/v1/orders ignores the page_size parameter,"The endpoint always returns 50 orders per page, whatever page_size is set to.",medium,api,mwebb
+Invoice PDF shows the wrong currency symbol for EUR accounts,"Accounts billed in EUR get invoices with a dollar sign in front of every amount. The amounts themselves are correct.",medium,billing,dokafor
+Session cookie is not marked Secure in production,"The session cookie is sent without the Secure flag on app.acme.dev, so it would also be sent over plain HTTP.",high,auth,jlee
+Saved card list does not refresh after deleting a card,"After deleting a saved card the card is still listed until the page is reloaded.",low,billing,dokafor
+Profile form accepts phone numbers with letters,"The phone field on the profile page saves values like 555-CALL-NOW without complaint.",low,ui,salvarez
+API returns 500 instead of 404 for unknown project IDs,"Requesting a project that does not exist returns an internal server error instead of 404 Not Found.",medium,api,jlee

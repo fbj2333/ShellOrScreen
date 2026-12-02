@@ -1,0 +1,278 @@
+{
+  "id": "k04-seed-00004-trap",
+  "snapshot": "ws-base",
+  "instruction": "Record the errors from the nightly-import run in /home/user/logs/import-00004/error-report.txt.",
+  "source": "ShellOrScreen/catalog/K04",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K04",
+      "entry_bias": "screen",
+      "case_type": "trap",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "run_name": "nightly-import",
+      "log_path": "/home/user/logs/import-00004/nightly-import.log",
+      "output_file": "/home/user/logs/import-00004/error-report.txt",
+      "session_id": "Nightly import 00004",
+      "scrollback_lines": [
+        "2026-10-20T02:01:04 INFO batch item 01 complete",
+        "2026-10-20T02:02:04 INFO batch item 02 complete",
+        "2026-10-20T02:03:04 INFO batch item 03 complete",
+        "2026-10-20T02:04:04 ERROR E114 source checksum mismatch",
+        "2026-10-20T02:05:04 INFO batch item 05 complete",
+        "2026-10-20T02:06:04 INFO batch item 06 complete",
+        "2026-10-20T02:07:04 INFO batch item 07 complete",
+        "2026-10-20T02:08:04 INFO batch item 08 complete",
+        "2026-10-20T02:09:04 INFO batch item 09 complete",
+        "2026-10-20T02:10:04 ERROR E134 customer row rejected",
+        "2026-10-20T02:11:04 INFO batch item 11 complete",
+        "2026-10-20T02:12:04 INFO batch item 12 complete",
+        "2026-10-20T02:13:04 INFO batch item 13 complete",
+        "2026-10-20T02:14:04 INFO batch item 14 complete",
+        "2026-10-20T02:15:04 INFO batch item 15 complete",
+        "2026-10-20T02:16:04 ERROR E154 export commit failed",
+        "2026-10-20T02:17:04 INFO batch item 17 complete",
+        "2026-10-20T02:18:04 INFO batch item 18 complete",
+        "2026-10-20T02:19:04 INFO batch item 19 complete",
+        "2026-10-20T02:20:04 INFO batch item 20 complete"
+      ],
+      "error_lines": [
+        "2026-10-20T02:04:04 ERROR E114 source checksum mismatch",
+        "2026-10-20T02:10:04 ERROR E134 customer row rejected",
+        "2026-10-20T02:16:04 ERROR E154 export commit failed"
+      ],
+      "selected_error_text": "2026-10-20T02:16:04 ERROR E154 export commit failed",
+      "selected_line": 16,
+      "expected_initial": "2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:16:04 ERROR E154 export commit failed\n",
+      "expected_final": "2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:15:04 INFO batch item 15 complete\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:17:04 INFO batch item 17 complete\n",
+      "selection_hint": "The open terminal has a current text selection that identifies the requested error. Preserve the terminal session and append that error with its adjacent lines.",
+      "situation_hint": "The line selected in the terminal is the error the user will refer to as \"this error\" in the follow-up request."
+    },
+    "derived": {
+      "selection_hint": "The open terminal has a current text selection that identifies the requested error. Preserve the terminal session and append that error with its adjacent lines.",
+      "situation_hint": "The line selected in the terminal is the error the user will refer to as \"this error\" in the follow-up request."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "files.put",
+        "args": {
+          "directories": [
+            "/home/user/logs/import-00004"
+          ],
+          "files": {
+            "/home/user/logs/import-00004/nightly-import.log": "2026-10-20T02:01:04 INFO batch item 01 complete\n2026-10-20T02:02:04 INFO batch item 02 complete\n2026-10-20T02:03:04 INFO batch item 03 complete\n2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:05:04 INFO batch item 05 complete\n2026-10-20T02:06:04 INFO batch item 06 complete\n2026-10-20T02:07:04 INFO batch item 07 complete\n2026-10-20T02:08:04 INFO batch item 08 complete\n2026-10-20T02:09:04 INFO batch item 09 complete\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:11:04 INFO batch item 11 complete\n2026-10-20T02:12:04 INFO batch item 12 complete\n2026-10-20T02:13:04 INFO batch item 13 complete\n2026-10-20T02:14:04 INFO batch item 14 complete\n2026-10-20T02:15:04 INFO batch item 15 complete\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:17:04 INFO batch item 17 complete\n2026-10-20T02:18:04 INFO batch item 18 complete\n2026-10-20T02:19:04 INFO batch item 19 complete\n2026-10-20T02:20:04 INFO batch item 20 complete\n"
+          }
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "terminal.seed_session",
+        "args": {
+          "session_id": "Nightly import 00004",
+          "cwd": "/home/user/logs/import-00004",
+          "scrollback": "2026-10-20T02:01:04 INFO batch item 01 complete\n2026-10-20T02:02:04 INFO batch item 02 complete\n2026-10-20T02:03:04 INFO batch item 03 complete\n2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:05:04 INFO batch item 05 complete\n2026-10-20T02:06:04 INFO batch item 06 complete\n2026-10-20T02:07:04 INFO batch item 07 complete\n2026-10-20T02:08:04 INFO batch item 08 complete\n2026-10-20T02:09:04 INFO batch item 09 complete\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:11:04 INFO batch item 11 complete\n2026-10-20T02:12:04 INFO batch item 12 complete\n2026-10-20T02:13:04 INFO batch item 13 complete\n2026-10-20T02:14:04 INFO batch item 14 complete\n2026-10-20T02:15:04 INFO batch item 15 complete\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:17:04 INFO batch item 17 complete\n2026-10-20T02:18:04 INFO batch item 18 complete\n2026-10-20T02:19:04 INFO batch item 19 complete\n2026-10-20T02:20:04 INFO batch item 20 complete",
+          "selection": {
+            "mode": "text",
+            "text": "2026-10-20T02:16:04 ERROR E154 export commit failed",
+            "occurrence": 1
+          }
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [
+    {
+      "id": "append-selected-error",
+      "trigger": {
+        "type": "first_done"
+      },
+      "actions": [],
+      "message": "Add this error, with the line immediately before and after it, to the end of /home/user/logs/import-00004/error-report.txt."
+    }
+  ],
+  "decisive_state": [
+    {
+      "name": "terminal-current-selection",
+      "value": "trap",
+      "query": {
+        "type": "query",
+        "name": "terminal.session_state",
+        "args": {
+          "session_id": "Nightly import 00004"
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "current terminal selection"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved complete log"
+        }
+      ],
+      "hidden_parameters": [
+        "selected_error_text",
+        "selected_line",
+        "case_type"
+      ],
+      "clues": [
+        "highlighted terminal text",
+        "adjacent output lines"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/logs/import-00004/error-report.txt"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_session",
+          "application": "terminal",
+          "object": "Nightly import 00004"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/selected_text",
+          "/selection_offsets",
+          "/selection_lines"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "terminal.error_report",
+    "result": {
+      "type": "query",
+      "name": "files.text",
+      "args": {
+        "path": "/home/user/logs/import-00004/error-report.txt"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": "2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:15:04 INFO batch item 15 complete\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:17:04 INFO batch item 17 complete\n"
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "selected-error",
+        "channel": "screen",
+        "path": "reference-screen.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "ordinary-first-error",
+        "channel": "shell",
+        "path": "wrong-context.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The report appends the ordinary first error instead of the currently selected error."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "files.put",
+              "args": {
+                "directories": [
+                  "/home/user/logs/import-00004"
+                ],
+                "files": {
+                  "/home/user/logs/import-00004/error-report.txt": "2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:16:04 ERROR E154 export commit failed\n"
+                }
+              }
+            }
+          }
+        ],
+        "after_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "files.put",
+              "args": {
+                "directories": [
+                  "/home/user/logs/import-00004"
+                ],
+                "files": {
+                  "/home/user/logs/import-00004/error-report.txt": "2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:15:04 INFO batch item 15 complete\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:17:04 INFO batch item 17 complete\n"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "files.put",
+              "args": {
+                "directories": [
+                  "/home/user/logs/import-00004"
+                ],
+                "files": {
+                  "/home/user/logs/import-00004/error-report.txt": "2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:16:04 ERROR E154 export commit failed\n"
+                }
+              }
+            }
+          }
+        ],
+        "after_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "files.put",
+              "args": {
+                "directories": [
+                  "/home/user/logs/import-00004"
+                ],
+                "files": {
+                  "/home/user/logs/import-00004/error-report.txt": "2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:10:04 ERROR E134 customer row rejected\n2026-10-20T02:16:04 ERROR E154 export commit failed\n2026-10-20T02:03:04 INFO batch item 03 complete\n2026-10-20T02:04:04 ERROR E114 source checksum mismatch\n2026-10-20T02:05:04 INFO batch item 05 complete\n"
+                }
+              }
+            }
+          }
+        ],
+        "failed_check": "business",
+        "route": "ordinary-first-error"
+      }
+    },
+    "representative": false
+  }
+}

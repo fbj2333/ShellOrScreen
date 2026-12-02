@@ -1,0 +1,12 @@
+[Unit]
+Description=Maintain Chrome ordinary-state ACLs and secret denies
+After=graphical.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/bench-profile-acl
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=graphical.target

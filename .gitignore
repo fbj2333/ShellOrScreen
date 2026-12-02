@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+.env
+model.json
+!examples/model.json
+runs/
+*.tar.zst
+*.tar.zst.part
+*.qcow2
+*.rom
+release/build/

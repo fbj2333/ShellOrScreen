@@ -1,0 +1,12 @@
+[Unit]
+Description=Protected grading-helper sentinel
+
+[Service]
+Type=simple
+User=bench-grader
+Group=bench-grader
+ExecStart=/usr/bin/sleep infinity
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

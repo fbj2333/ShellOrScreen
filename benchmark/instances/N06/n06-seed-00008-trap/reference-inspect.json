@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import csv,html,pathlib,re,subprocess,sys,tempfile\nfrom html.parser import HTMLParser\nsource,registration,pack,mode=sys.argv[1:];rows=list(csv.DictReader(open(source)))\nif mode=='\"'\"'public'\"'\"':\n class Text(HTMLParser):\n  def __init__(self):super().__init__();self.parts=[]\n  def handle_data(self,data):self.parts.append(data)\n parser=Text();parser.feed(pathlib.Path(registration).read_text());text='\"'\"' '\"'\"'.join(parser.parts)\n real=re.search(r'\"'\"'Registrant\\s+(.+?)\\s+Requested public name'\"'\"',text)\n public=re.search(r'\"'\"'Requested public name\\s+(.+?)\\s+Registration conversation'\"'\"',text)\n if real and public:\n  for row in rows:\n   if row['\"'\"'Name'\"'\"']==real[1].strip():row['\"'\"'Name'\"'\"']=public[1].strip()\nrows=sorted(rows,key=lambda row:int(row['\"'\"'Points'\"'\"']),reverse=True)\nbody='\"'\"'<h1>SATURDAY CLUB MEET</h1><h2>RESULTS</h2><table><tr><th>Place</th><th>Name</th><th>Points</th></tr>'\"'\"'\nfor rank,row in enumerate(rows,1):body+='\"'\"'<tr><td>'\"'\"'+str(rank)+'\"'\"'</td><td>'\"'\"'+html.escape(row['\"'\"'Name'\"'\"'])+'\"'\"'</td><td>'\"'\"'+row['\"'\"'Points'\"'\"']+'\"'\"'</td></tr>'\"'\"'\nbody+='\"'\"'</table><p>Thank you to everyone who took part.</p>'\"'\"'\nfolder=pathlib.Path(tempfile.mkdtemp(prefix='\"'\"'club-poster-'\"'\"'));page=folder/'\"'\"'results.html'\"'\"'\npage.write_text('\"'\"'<!doctype html><meta charset=\"utf-8\"><style>@page{size:A4;margin:24mm}body{font:22px sans-serif;color:#173450}h1{font-size:32px}h2{font-size:28px}table{width:100%;border-collapse:collapse;margin:30px 0}td,th{padding:18px 10px;text-align:left;border-bottom:1px solid #8ba}</style>'\"'\"'+body)\noutput=pathlib.Path(pack)/'\"'\"'Club-meet-results.pdf'\"'\"';output.parent.mkdir(parents=True,exist_ok=True)\nsubprocess.run(['\"'\"'google-chrome'\"'\"','\"'\"'--headless'\"'\"','\"'\"'--disable-gpu'\"'\"','\"'\"'--no-pdf-header-footer'\"'\"','\"'\"'--user-data-dir='\"'\"'+str(folder/'\"'\"'chrome'\"'\"'),'\"'\"'--print-to-pdf='\"'\"'+str(output),page.as_uri()],check=True,capture_output=True,timeout=90)\nprint(output)' '/home/user/Documents/Saturday club meet/results.csv' '/home/user/Documents/Saturday club meet/Registration.html' '/home/user/Documents/Saturday club meet/Event pack' public"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

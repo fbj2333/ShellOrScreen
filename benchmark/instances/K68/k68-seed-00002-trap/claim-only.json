@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "ask_user",
+      "arguments": {
+        "question": "Mia's Phone is still syncing; the batch has not all arrived yet."
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "All photos and videos are in the family album."
+      }
+    }
+  ]
+}

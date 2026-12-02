@@ -1,0 +1,23 @@
+[Unit]
+Description=Filtered persona session bus for the sandboxed command line
+After=graphical.target
+Wants=graphical.target
+PartOf=graphical.target
+
+[Service]
+Type=simple
+User=user
+Group=user
+RuntimeDirectory=bench-sandbox-bus
+RuntimeDirectoryMode=0755
+Environment=HOME=/home/user
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/run/user/1000/gdm/Xauthority
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+ExecStart=/usr/local/libexec/bench/bench-sandbox-bus
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

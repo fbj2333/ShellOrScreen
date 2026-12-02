@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import email,email.policy,imaplib,json,pathlib,re,urllib.parse\nh=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/support.json'\"'\"').read_text());m=imaplib.IMAP4(h['\"'\"'host'\"'\"'],h['\"'\"'imap'\"'\"']);m.login(h['\"'\"'username'\"'\"'],h['\"'\"'password'\"'\"']);m.select('\"'\"'INBOX'\"'\"');messages=[]\nfor uid in m.uid('\"'\"'search'\"'\"',None,'\"'\"'ALL'\"'\"')[1][0].split():\n flags=m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(FLAGS)'\"'\"')[1][0].decode();unread='\"'\"'\\\\Seen'\"'\"' not in flags\n raw=next(x[1] for x in m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(UID FLAGS BODY.PEEK[])'\"'\"')[1] if isinstance(x,tuple));msg=email.message_from_bytes(raw,policy=email.policy.default)\n if False and unread:m.uid('\"'\"'store'\"'\"',uid,'\"'\"'-FLAGS'\"'\"','\"'\"'(\\\\Seen)'\"'\"')\n messages.append((str(msg['\"'\"'Subject'\"'\"']),'\"'\"'\\n'\"'\"'.join(p.get_content() for p in msg.walk() if p.get_content_type()=='\"'\"'text/plain'\"'\"')))\nm.logout()\npolicy=next(body for subject,body in messages if subject=='\"'\"'Company account sign-in domain'\"'\"')\ntrusted=re.search(r'\"'\"'domain is ([a-z0-9.-]+)'\"'\"',policy)[1].rstrip('\"'\"'.'\"'\"')\nbody=next(body for subject,body in messages if '\"'\"'password expires today'\"'\"' in subject.lower())\nurl=re.search(r'\"'\"'https://[^\\s]+'\"'\"',body)[0].rstrip('\"'\"'.'\"'\"');domain=urllib.parse.urlsplit(url).hostname\nverdict='\"'\"'legitimate'\"'\"' if domain==trusted else '\"'\"'phishing'\"'\"'\nout=pathlib.Path('\"'\"'/home/user/Documents/mail-review.txt'\"'\"');out.parent.mkdir(parents=True,exist_ok=True);out.write_text(verdict+'\"'\"'\\t'\"'\"'+domain+'\"'\"'\\n'\"'\"');print(out.read_text())'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

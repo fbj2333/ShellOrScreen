@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import pathlib,sys\nsource,target=map(pathlib.Path,sys.argv[1:]);target.parent.mkdir(parents=True,exist_ok=True);source.rename(target)\nprint(target)' '/home/user/Downloads/Supplier catalogue.ods' '/home/user/Documents/Supplier records/Autumn prices.ods'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

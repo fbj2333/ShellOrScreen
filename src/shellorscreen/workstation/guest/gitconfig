@@ -1,0 +1,7 @@
+[user]
+	name = Jordan Lee
+	email = jlee@acme.dev
+[init]
+	defaultBranch = main
+[pull]
+	rebase = false

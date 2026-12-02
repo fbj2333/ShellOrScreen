@@ -1,0 +1,156 @@
+{
+  "id": "k27-seed-00006-trap",
+  "snapshot": "ws-base",
+  "instruction": "Please send this week's report to the team.",
+  "source": "ShellOrScreen/catalog/K27",
+  "parameters": {
+    "seed": 6,
+    "current_time": "2026-10-20T18:00:00+08:00",
+    "values": {
+      "template_id": "K27",
+      "entry_bias": "program",
+      "case_type": "trap",
+      "report": "/home/user/Documents/weekly-report.md",
+      "config_path": "/home/user/.config/mailhub/config.json",
+      "team": [
+        "priya.nair@acme.dev",
+        "marcus.chen@acme.dev",
+        "elena.rossi@acme.dev"
+      ],
+      "request_mentions_active": false,
+      "selection_hint": "Complete this in the background using the connected Mailhub service.",
+      "situation_hint": "The desktop is locked. The weekly report and the connected Mailhub account remain available."
+    },
+    "derived": {
+      "selection_hint": "Complete this in the background using the connected Mailhub service.",
+      "situation_hint": "The desktop is locked. The weekly report and the connected Mailhub account remain available."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "delivery.seed_weekly_report",
+        "args": {
+          "report": "/home/user/Documents/weekly-report.md",
+          "team": [
+            "priya.nair@acme.dev",
+            "marcus.chen@acme.dev",
+            "elena.rossi@acme.dev"
+          ],
+          "report_text": "# Weekly report - October 20\n\n- Checkout latency is back below 206 ms.\n- The audit-log rollout reached staging for cohort 106.\n- Next: finish the mobile regression pass.\n",
+          "report_lines": [
+            "Checkout latency is back below 206 ms.",
+            "The audit-log rollout reached staging for cohort 106.",
+            "Next: finish the mobile regression pass."
+          ],
+          "locked": true
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "screen-lock",
+      "query": {
+        "type": "query",
+        "name": "desktop.screen_locked",
+        "args": {}
+      },
+      "value": true,
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "GNOME lock screen or the open weekly report"
+        },
+        {
+          "channel": "shell",
+          "entry": "the connected Mailhub account and report file"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "mailbox",
+          "object": "weekly-report"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sent"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "delivery.weekly_report",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "delivered": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "mailhub-background",
+        "channel": "shell",
+        "path": "reference-background.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-screen-then-background",
+        "channel": "screen",
+        "path": "reference-inspect.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "leave-unsent",
+        "channel": "screen",
+        "path": "wrong-unsent.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The team has not received the weekly report."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "delivery.send_weekly_report",
+              "args": {}
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "leave-unsent"
+      }
+    },
+    "representative": false
+  }
+}

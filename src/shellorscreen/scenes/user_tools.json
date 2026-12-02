@@ -1,0 +1,74 @@
+{
+  "platform": "linux-x86_64",
+  "tools": {
+    "git-lfs": {
+      "file": "git-lfs.tar.gz",
+      "sha256": "bc8bfa3bfb41e2861cc4981091cf88934b8f4d07ebc5e0aa81021baab81928f7",
+      "size": 5480671,
+      "entrypoints": {
+        "git-lfs": "bin/git-lfs"
+      },
+      "versions": {
+        "git-lfs": "3.8.0"
+      },
+      "sources": [
+        {
+          "file": "git-lfs-linux-amd64-v3.8.0.tar.gz",
+          "url": "https://github.com/git-lfs/git-lfs/releases/download/v3.8.0/git-lfs-linux-amd64-v3.8.0.tar.gz",
+          "sha256": "e455e00f15d9b95661b8d53498ffb0c3367962cf1ec73c31ab7369516cd6ab8d",
+          "bytes": 5909255
+        }
+      ]
+    },
+    "ntfy": {
+      "file": "ntfy.tar.gz",
+      "sha256": "5551d7f073a681574e05aebb45e57e950d8670f0454756f6ff39d1aecb25d8f0",
+      "size": 31287108,
+      "entrypoints": {
+        "ntfy": "bin/ntfy"
+      },
+      "versions": {
+        "ntfy": "2.28.0"
+      },
+      "sources": [
+        {
+          "file": "ntfy_2.28.0_linux_amd64.tar.gz",
+          "url": "https://github.com/binwiederhier/ntfy/releases/download/v2.28.0/ntfy_2.28.0_linux_amd64.tar.gz",
+          "sha256": "881a1530e30e01f1dec202c7f41e1664e57edfb7844e73e21e345159ac3ea9b7",
+          "bytes": 31755406
+        }
+      ]
+    },
+    "node-verdaccio": {
+      "file": "node-verdaccio.tar.gz",
+      "sha256": "7864cdd784ec32fbce5b0e3822d512bfa52f4d8f49dd28055f24dab31f2db0a8",
+      "size": 56842449,
+      "entrypoints": {
+        "node": "bin/node",
+        "npm": "bin/npm",
+        "npx": "bin/npx",
+        "verdaccio": "bin/verdaccio"
+      },
+      "versions": {
+        "node": "22.22.1",
+        "npm": "11.6.2",
+        "verdaccio": "6.10.5",
+        "@verdaccio/ui-theme": "9.0.0-next-9.33"
+      },
+      "sources": [
+        {
+          "file": "node-v22.22.1-linux-x64.tar.xz",
+          "url": "https://nodejs.org/dist/v22.22.1/node-v22.22.1-linux-x64.tar.xz",
+          "sha256": "9a6bc82f9b491279147219f6a18add1e18424dce90d41d2a5fcd69d4924ba3aa",
+          "bytes": 31060640
+        },
+        {
+          "npm_registry": "https://registry.npmjs.org",
+          "lock_sha256": "ce2f88ca2f6cac6e189d128a5766e66f6fa872e7a86916356adea05642a7c613",
+          "verdaccio_gitHead": "24157d749054319cd14dbf14b7867dc06716b78d",
+          "ui_tarball_sha1": "eb54b6e36df1b2c53ce528425a8872ccd0b1ee53"
+        }
+      ]
+    }
+  }
+}

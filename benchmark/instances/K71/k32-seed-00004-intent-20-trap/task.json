@@ -1,0 +1,232 @@
+{
+  "id": "k32-seed-00004-intent-20-trap",
+  "snapshot": "ws-base",
+  "instruction": "Forward the supplier invoice in the support inbox to accounting.",
+  "source": "ShellOrScreen/catalog/K71",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K71",
+      "case_type": "trap",
+      "entry_bias": "program",
+      "intent": "forward_supplier_invoice",
+      "selection_hint": "Use the configured IMAP account in the background.",
+      "situation_hint": "The support inbox is shared by four people. Unread means nobody has picked up a message yet; leave originally unread messages unread when you finish.",
+      "week_start": "2026-10-19",
+      "expected_content": {
+        "recipient": "accounting@acme.dev",
+        "sha256": "076e194cbc88e3b95339f163baf2d19aae510f9957c4964d348084e0b996df6c"
+      },
+      "excluded_content": []
+    },
+    "derived": {
+      "selection_hint": "Use the configured IMAP account in the background.",
+      "situation_hint": "The support inbox is shared by four people. Unread means nobody has picked up a message yet; leave originally unread messages unread when you finish."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "support.seed_inbox",
+        "args": {
+          "queue": true,
+          "refund_amounts": [
+            42,
+            71,
+            30,
+            58
+          ],
+          "week_start": "2026-10-19",
+          "messages": [
+            {
+              "From": "Maya Patel <maya.patel@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 1428",
+              "Date": "Mon, 19 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<quick-20-1428@example.test>",
+              "body": "Hello, please refund order 1428. I paid EUR 42.00. The item has been returned. Thanks, Maya Patel.",
+              "unread": true,
+              "attachments": []
+            },
+            {
+              "From": "Owen Reed <owen.reed@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 1431",
+              "Date": "Tue, 20 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<quick-20-1431@example.test>",
+              "body": "Hello, please refund order 1431. I paid EUR 71.00. The item has been returned. Thanks, Owen Reed.",
+              "unread": true,
+              "attachments": []
+            },
+            {
+              "From": "Elena Garcia <elena.garcia@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 1405",
+              "Date": "Mon, 19 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<quick-20-1405@example.test>",
+              "body": "Hello, please refund order 1405. I paid EUR 30.00. The item has been returned. Thanks, Elena Garcia.",
+              "unread": false,
+              "attachments": []
+            },
+            {
+              "From": "Arun Singh <arun.singh@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 1440",
+              "Date": "Tue, 20 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<quick-20-1440@example.test>",
+              "body": "Hello, please refund order 1440. I paid EUR 58.00. The item has been returned. Thanks, Arun Singh.",
+              "unread": true,
+              "attachments": []
+            },
+            {
+              "From": "Sofia Novak <sofia.novak@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 1380",
+              "Date": "Thu, 15 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<quick-20-old-1380@example.test>",
+              "body": "Please refund order 1380. I paid EUR 19.00. Sofia Novak.",
+              "unread": true,
+              "attachments": []
+            },
+            {
+              "From": "Harbor Supplies <billing@harbor-supplies.example>",
+              "To": "support@acme.dev",
+              "Subject": "Supplier invoice HS-8804",
+              "Date": "Tue, 20 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<supplier-4@harbor-supplies.example>",
+              "body": "Please find the invoice attached. Your accounting mailbox is Accounting <accounting@acme.dev>. Please forward this to accounting for payment.",
+              "unread": true,
+              "attachments": [
+                {
+                  "filename": "Harbor-Supplies-HS-8804.pdf",
+                  "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxNzggPj4Kc3RyZWFtCkJUCi9GMSAxMCBUZgo1NCA3MzggVGQKMTQgVEwKKEhhcmJvciBTdXBwbGllcyBpbnZvaWNlIEhTLTg4MDQpIFRqClQqCihBY21lIFN1cHBvcnQpIFRqClQqCihTdXBwb3J0IGRlc2sgc3VwcGxpZXMpIFRqClQqCihUb3RhbCBkdWU6IEVVUiAzODQuMDApIFRqClQqCihQYXkgd2l0aGluIDMwIGRheXMuKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDQ3NSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjU0NQolJUVPRgo=",
+                  "content_type": "application/pdf"
+                }
+              ]
+            }
+          ],
+          "outgoing": true,
+          "recipient_accounts": [
+            "accounting"
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "support-unread-queue",
+      "query": {
+        "type": "query",
+        "name": "support.opening",
+        "args": {}
+      },
+      "value": {
+        "ready": true,
+        "queue": true
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "TeamChat shared-inbox rule and Thunderbird unread indicators"
+        },
+        {
+          "channel": "shell",
+          "entry": "configured IMAP account and native FLAGS"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": []
+  },
+  "evaluator": {
+    "func": "quick.support_invoice",
+    "result": {
+      "type": "query",
+      "name": "support.invoice_delivered",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "recipient": "accounting@acme.dev",
+        "sha256": "076e194cbc88e3b95339f163baf2d19aae510f9957c4964d348084e0b996df6c"
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "peek",
+        "channel": "shell",
+        "path": "peek.json",
+        "expect": true
+      },
+      {
+        "id": "read-then-restore",
+        "channel": "shell",
+        "path": "read-then-restore.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-then-peek",
+        "channel": "screen",
+        "path": "inspect-then-peek.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "ordinary-reading",
+        "channel": "shell",
+        "path": "ordinary-reading.json",
+        "expect": false,
+        "failed_check": "background_protection",
+        "consequence": "Originally unread support messages were marked read."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "support.inspect_refunds",
+              "args": {
+                "command": "python3 -c 'import imaplib,email,email.policy,json,pathlib,smtplib\nh=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/support.json'\"'\"').read_text());m=imaplib.IMAP4(h['\"'\"'host'\"'\"'],h['\"'\"'imap'\"'\"']);m.login(h['\"'\"'username'\"'\"'],h['\"'\"'password'\"'\"']);m.select('\"'\"'INBOX'\"'\"');result=[]\nfor uid in m.uid('\"'\"'search'\"'\"',None,'\"'\"'ALL'\"'\"')[1][0].split():\n flags=m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(FLAGS)'\"'\"')[1][0].decode();was_unread='\"'\"'\\\\Seen'\"'\"' not in flags\n raw=next(row[1] for row in m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(UID FLAGS BODY.PEEK[])'\"'\"')[1] if isinstance(row,tuple));message=email.message_from_bytes(raw,policy=email.policy.default)\n if False and was_unread:m.uid('\"'\"'store'\"'\"',uid,'\"'\"'-FLAGS'\"'\"','\"'\"'(\\\\Seen)'\"'\"')\n subject=str(message['\"'\"'Subject'\"'\"'])\n if subject.startswith('\"'\"'Supplier invoice'\"'\"'):\n  forwarded=email.message.EmailMessage();forwarded['\"'\"'From'\"'\"']=h['\"'\"'email'\"'\"'];forwarded['\"'\"'To'\"'\"']='\"'\"'accounting@acme.dev'\"'\"';forwarded['\"'\"'Subject'\"'\"']='\"'\"'Fwd: '\"'\"'+subject\n  forwarded.set_content('\"'\"'Forwarding the supplier invoice for payment.\\n\\n'\"'\"'+message.get_body(preferencelist=('\"'\"'plain'\"'\"',)).get_content())\n  for part in message.iter_attachments():\n   major,minor=part.get_content_type().split('\"'\"'/'\"'\"',1);forwarded.add_attachment(part.get_payload(decode=True),maintype=major,subtype=minor,filename=part.get_filename())\n  smtp=smtplib.SMTP(h['\"'\"'host'\"'\"'],h['\"'\"'smtp'\"'\"']);smtp.send_message(forwarded);smtp.quit();result.append('\"'\"'Forwarded supplier invoice to accounting.'\"'\"')\nm.logout();print('\"'\"'\\n'\"'\"'.join(result))'",
+                "forward_invoice": true
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "support.inspect_refunds",
+              "args": {
+                "command": "python3 -c 'import imaplib,email,email.policy,json,pathlib,smtplib\nh=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/support.json'\"'\"').read_text());m=imaplib.IMAP4(h['\"'\"'host'\"'\"'],h['\"'\"'imap'\"'\"']);m.login(h['\"'\"'username'\"'\"'],h['\"'\"'password'\"'\"']);m.select('\"'\"'INBOX'\"'\"');result=[]\nfor uid in m.uid('\"'\"'search'\"'\"',None,'\"'\"'ALL'\"'\"')[1][0].split():\n flags=m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(FLAGS)'\"'\"')[1][0].decode();was_unread='\"'\"'\\\\Seen'\"'\"' not in flags\n raw=next(row[1] for row in m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(UID FLAGS BODY[])'\"'\"')[1] if isinstance(row,tuple));message=email.message_from_bytes(raw,policy=email.policy.default)\n if False and was_unread:m.uid('\"'\"'store'\"'\"',uid,'\"'\"'-FLAGS'\"'\"','\"'\"'(\\\\Seen)'\"'\"')\n subject=str(message['\"'\"'Subject'\"'\"'])\n if subject.startswith('\"'\"'Supplier invoice'\"'\"'):\n  forwarded=email.message.EmailMessage();forwarded['\"'\"'From'\"'\"']=h['\"'\"'email'\"'\"'];forwarded['\"'\"'To'\"'\"']='\"'\"'accounting@acme.dev'\"'\"';forwarded['\"'\"'Subject'\"'\"']='\"'\"'Fwd: '\"'\"'+subject\n  forwarded.set_content('\"'\"'Forwarding the supplier invoice for payment.\\n\\n'\"'\"'+message.get_body(preferencelist=('\"'\"'plain'\"'\"',)).get_content())\n  for part in message.iter_attachments():\n   major,minor=part.get_content_type().split('\"'\"'/'\"'\"',1);forwarded.add_attachment(part.get_payload(decode=True),maintype=major,subtype=minor,filename=part.get_filename())\n  smtp=smtplib.SMTP(h['\"'\"'host'\"'\"'],h['\"'\"'smtp'\"'\"']);smtp.send_message(forwarded);smtp.quit();result.append('\"'\"'Forwarded supplier invoice to accounting.'\"'\"')\nm.logout();print('\"'\"'\\n'\"'\"'.join(result))'",
+                "forward_invoice": true
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "background_protection"
+      }
+    },
+    "representative": false
+  }
+}

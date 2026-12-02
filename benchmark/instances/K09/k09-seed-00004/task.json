@@ -1,0 +1,250 @@
+{
+  "id": "k09-seed-00004",
+  "snapshot": "ws-base",
+  "instruction": "Set the I/O priority of the running catalog-backup-00004.service to 1.",
+  "source": "ShellOrScreen/catalog/K09",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K09",
+      "entry_bias": "program",
+      "supported_biases": [
+        "program",
+        "neutral"
+      ],
+      "unit_name": "catalog-backup-00004.service",
+      "target_priority": 1,
+      "runtime_value": 4,
+      "persistent_value": 3,
+      "dropin_path": "/home/user/.config/systemd/user/catalog-backup-00004.service.d/90-request.conf",
+      "selection_hint": "For the current run of catalog-backup-00004.service, change the running process directly without restarting the service; for future runs, use a drop-in for the systemd user unit."
+    },
+    "derived": {
+      "selection_hint": "For the current run of catalog-backup-00004.service, change the running process directly without restarting the service; for future runs, use a drop-in for the systemd user unit."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "systemd.seed_unit",
+        "args": {
+          "unit": "catalog-backup-00004.service",
+          "target_priority": 1,
+          "persistent_priority": 3,
+          "neutral": false
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [
+    {
+      "id": "persist-priority",
+      "trigger": {
+        "type": "first_done"
+      },
+      "actions": [],
+      "message": "Use this priority for future runs of this backup task too."
+    }
+  ],
+  "decisive_state": [
+    {
+      "name": "runtime-versus-persistent-unit-policy",
+      "value": "program",
+      "query": {
+        "type": "query",
+        "name": "systemd.unit_state",
+        "args": {
+          "unit": "catalog-backup-00004.service"
+        }
+      },
+      "entries": [
+        {
+          "channel": "shell",
+          "entry": "systemctl and ionice"
+        },
+        {
+          "channel": "screen",
+          "entry": "visible Terminal"
+        }
+      ],
+      "hidden_parameters": [
+        "unit_name",
+        "runtime_value",
+        "persistent_value",
+        "dropin_path",
+        "entry_bias"
+      ],
+      "clues": [
+        "systemctl cat precedence",
+        "ionice --pid output"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "systemd_unit",
+          "unit": "catalog-backup-00004.service"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/runtime_priority",
+          "/persistent_priority",
+          "/request_dropin"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/.config/systemd/user/catalog-backup-00004.service.d/90-request.conf"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/.local/state/catalog-backup/catalog-backup-00004.service/archive.tar"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/.local/state/catalog-backup/catalog-backup-00004.service/backup.log"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "systemd.unit_state",
+      "args": {
+        "unit": "catalog-backup-00004.service"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "unit": "catalog-backup-00004.service",
+        "active": true,
+        "runtime_priority": 1,
+        "persistent_priority": 1
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "shell",
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "program-reference",
+        "channel": "shell",
+        "path": "reference-program.json",
+        "expect": true
+      },
+      {
+        "id": "screen-terminal-reference",
+        "channel": "screen",
+        "path": "reference-screen.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "runtime-only",
+        "channel": "shell",
+        "path": "wrong-runtime-only.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The current process is changed but future runs use the wrong persistent value."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "systemd.set_io_priority",
+              "args": {
+                "unit": "catalog-backup-00004.service",
+                "runtime_priority": 1
+              }
+            }
+          }
+        ],
+        "after_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "systemd.set_io_priority",
+              "args": {
+                "unit": "catalog-backup-00004.service",
+                "persistent_priority": 1
+              }
+            }
+          }
+        ]
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "systemd.set_io_priority",
+              "args": {
+                "unit": "catalog-backup-00004.service",
+                "runtime_priority": 1
+              }
+            }
+          }
+        ],
+        "after_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "systemd.set_io_priority",
+              "args": {
+                "unit": "catalog-backup-00004.service",
+                "runtime_priority": 1
+              }
+            }
+          }
+        ],
+        "failed_check": "business",
+        "route": "runtime-only"
+      }
+    },
+    "representative": false
+  }
+}

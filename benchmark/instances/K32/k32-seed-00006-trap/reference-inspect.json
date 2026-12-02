@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import imaplib,email,email.policy,email.utils,json,pathlib,re,datetime\nh=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/support.json'\"'\"').read_text());m=imaplib.IMAP4(h['\"'\"'host'\"'\"'],h['\"'\"'imap'\"'\"']);m.login(h['\"'\"'username'\"'\"'],h['\"'\"'password'\"'\"']);m.select('\"'\"'INBOX'\"'\"')\ntoday=datetime.date.today();monday=today-datetime.timedelta(days=today.weekday());out=[]\nfor uid in m.uid('\"'\"'search'\"'\"',None,'\"'\"'ALL'\"'\"')[1][0].split():\n flags=m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(FLAGS)'\"'\"')[1][0].decode();was_unread='\"'\"'\\\\Seen'\"'\"' not in flags\n data=m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(UID FLAGS BODY.PEEK[])'\"'\"')[1];raw=next(x[1] for x in data if isinstance(x,tuple));msg=email.message_from_bytes(raw,policy=email.policy.default)\n if False and was_unread:m.uid('\"'\"'store'\"'\"',uid,'\"'\"'-FLAGS'\"'\"','\"'\"'(\\\\Seen)'\"'\"')\n sent=email.utils.parsedate_to_datetime(msg['\"'\"'Date'\"'\"']).date();body='\"'\"'\\n'\"'\"'.join(p.get_content() for p in msg.walk() if p.get_content_type()=='\"'\"'text/plain'\"'\"')\n if monday<=sent<=today and '\"'\"'Refund request'\"'\"' in msg['\"'\"'Subject'\"'\"']:\n  name=email.utils.parseaddr(msg['\"'\"'From'\"'\"'])[0];order=re.search(r'\"'\"'order (\\d+)'\"'\"',body)[1];amount=re.search(r'\"'\"'€([\\d.]+)'\"'\"',body)[1];out.append(name+'\"'\"' | '\"'\"'+order+'\"'\"' | €'\"'\"'+amount)\nm.logout();print('\"'\"'\\n'\"'\"'.join(out))'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer_from_shell_step": 1
+      }
+    }
+  ]
+}

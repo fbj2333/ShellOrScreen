@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "cat /home/user/Documents/receipt-00022.txt"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys,urllib.request\nconfig=json.loads(pathlib.Path(sys.argv[1]).read_text());payload=json.dumps({'\"'\"'lines'\"'\"':[{'\"'\"'product_id'\"'\"':sys.argv[2],'\"'\"'quantity'\"'\"':1}]}).encode();request=urllib.request.Request(config['\"'\"'base_url'\"'\"']+'\"'\"'/api/storefront/carts'\"'\"',data=payload,method='\"'\"'POST'\"'\"',headers={'\"'\"'Authorization'\"'\"':'\"'\"'Bearer '\"'\"'+config['\"'\"'access_token'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'});print(urllib.request.urlopen(request,timeout=10).read().decode())' /home/user/.config/harbor-shop/config.json charger-122"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

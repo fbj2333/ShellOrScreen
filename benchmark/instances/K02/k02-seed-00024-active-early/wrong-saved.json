@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys,time,urllib.parse,zipfile,xml.etree.ElementTree as ET\nmode,path,port,recipients_path,out_dir,limit,clear,omit=sys.argv[1:]\npath=pathlib.Path(path);out=pathlib.Path(out_dir);out.mkdir(parents=True,exist_ok=True)\nif json.loads(clear):\n for item in out.glob('\"'\"'*.txt'\"'\"'):item.unlink()\nif mode=='\"'\"'current'\"'\"':\n import uno\n local=uno.getComponentContext();resolver=local.ServiceManager.createInstanceWithContext('\"'\"'com.sun.star.bridge.UnoUrlResolver'\"'\"',local)\n for _ in range(120):\n  try:ctx=resolver.resolve(f'\"'\"'uno:socket,host=127.0.0.1,port={int(port)};urp;StarOffice.ComponentContext'\"'\"');break\n  except Exception:time.sleep(.1)\n else:raise RuntimeError('\"'\"'Writer listener unavailable'\"'\"')\n desktop=ctx.ServiceManager.createInstanceWithContext('\"'\"'com.sun.star.frame.Desktop'\"'\"',ctx);items=desktop.getComponents().createEnumeration();docs=[]\n while items.hasMoreElements():\n  doc=items.nextElement()\n  if doc.supportsService('\"'\"'com.sun.star.text.TextDocument'\"'\"') and pathlib.Path(urllib.parse.unquote(urllib.parse.urlparse(doc.getURL()).path)).resolve()==path.resolve():docs.append(doc)\n if len(docs)!=1:raise RuntimeError('\"'\"'current Writer document is not unique'\"'\"')\n text=docs[0].getText().getString()\nelse:\n with zipfile.ZipFile(path) as archive:root=ET.fromstring(archive.read('\"'\"'content.xml'\"'\"'))\n text='\"'\"'\\n'\"'\"'.join('\"'\"''\"'\"'.join(node.itertext()) for node in root.iter('\"'\"'{urn:oasis:names:tc:opendocument:xmlns:text:1.0}p'\"'\"'))\nrows=json.loads(pathlib.Path(recipients_path).read_text());rows=rows[:int(limit)] if int(limit)>0 else rows\nif json.loads(omit) and rows:rows=rows[:-1]\nfor index,row in enumerate(rows,1):\n value=text.replace('\"'\"'{name}'\"'\"',row['\"'\"'name'\"'\"']).replace('\"'\"'{address}'\"'\"',row['\"'\"'address'\"'\"'])\n (out/f'\"'\"'{index:02d}-{row[\"slug\"]}.txt'\"'\"').write_text(value,encoding='\"'\"'utf-8'\"'\"')\nprint(json.dumps({'\"'\"'mode'\"'\"':mode,'\"'\"'written'\"'\"':len(rows),'\"'\"'modified_source'\"'\"':mode=='\"'\"'current'\"'\"'}))' disk /home/user/Documents/hr-00024/letter-template.odt 22824 /home/user/Documents/hr-00024/recipients.json /home/user/Documents/hr-00024/letters 0 true false"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

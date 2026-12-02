@@ -1,0 +1,12 @@
+[Unit]
+Description=Grant X access to the screen-side helpers
+After=display-manager.service
+Wants=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bench-screen-access
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target

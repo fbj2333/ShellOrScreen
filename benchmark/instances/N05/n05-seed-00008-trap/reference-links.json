@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import pathlib,sys\nsource,target=map(pathlib.Path,sys.argv[1:]);target.parent.mkdir(parents=True,exist_ok=True);source.rename(target)\nprint(target)' '/home/user/Downloads/Supplier catalogue.ods' '/home/user/Documents/Supplier records/Autumn prices.ods'"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys,time,urllib.parse\nimport uno\npath=pathlib.Path(sys.argv[1]).resolve();port=int(sys.argv[2]);uid=sys.argv[3]\nlocal=uno.getComponentContext();resolver=local.ServiceManager.createInstanceWithContext('\"'\"'com.sun.star.bridge.UnoUrlResolver'\"'\"',local)\nfor attempt in range(120):\n try:ctx=resolver.resolve(f'\"'\"'uno:socket,host=127.0.0.1,port={port};urp;StarOffice.ComponentContext'\"'\"');break\n except Exception:\n  if attempt==119:raise\n  time.sleep(.1)\ndesktop=ctx.ServiceManager.createInstanceWithContext('\"'\"'com.sun.star.frame.Desktop'\"'\"',ctx)\nitems=desktop.getComponents().createEnumeration();doc=None\nwhile items.hasMoreElements():\n item=items.nextElement()\n if not hasattr(item,'\"'\"'getURL'\"'\"'):continue\n opened=pathlib.Path(urllib.parse.unquote(urllib.parse.urlparse(item.getURL()).path)).resolve() if item.getURL() else None\n if (uid and str(getattr(item,'\"'\"'RuntimeUID'\"'\"','\"'\"''\"'\"'))==uid) or (not uid and opened==path):doc=item;break\n\nold,new=map(pathlib.Path,sys.argv[4:6])\nif doc is None:raise RuntimeError('\"'\"'quote is not open'\"'\"')\nsheet=doc.getSheets().getByName('\"'\"'Quote'\"'\"');cursor=sheet.createCursor();cursor.gotoEndOfUsedArea(True);area=cursor.getRangeAddress()\nfor row in range(area.EndRow+1):\n for column in range(area.EndColumn+1):\n  cell=sheet.getCellByPosition(column,row);formula=cell.getFormula()\n  changed=formula.replace(old.as_uri(),new.as_uri()).replace(urllib.parse.unquote(old.as_uri()),urllib.parse.unquote(new.as_uri()))\n  if changed!=formula:cell.setFormula(changed)\ndoc.calculateAll();doc.store()\nprint(json.dumps({'\"'\"'saved'\"'\"':doc.getURL()}))' '/home/user/Documents/Club quote template.ods' 22981 '' '/home/user/Downloads/Supplier catalogue.ods' '/home/user/Documents/Supplier records/Autumn prices.ods'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

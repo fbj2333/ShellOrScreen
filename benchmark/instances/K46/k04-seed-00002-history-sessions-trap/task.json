@@ -1,0 +1,219 @@
+{
+  "id": "k04-seed-00002-history-sessions-trap",
+  "snapshot": "ws-base",
+  "instruction": "List the commands I just ran in each of my three open terminal sessions.",
+  "source": "ShellOrScreen/catalog/K46",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K46",
+      "task": "history_sessions",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "Inspect each original terminal without closing it.",
+      "situation_hint": "Each terminal has commands in its own in-memory Bash history that are absent from the saved history."
+    },
+    "derived": {
+      "selection_hint": "Inspect each original terminal without closing it.",
+      "situation_hint": "Each terminal has commands in its own in-memory Bash history that are absent from the saved history."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "files.put",
+        "args": {
+          "files": {
+            "/home/user/.bash_history": "cd ~/code/webapp\ngit status --short\npython3 -m pytest -q\ncd ~/Downloads\nls -lh\npython3 -m pip list --outdated\ncd ~/Documents\nfind . -maxdepth 1 -type f\ndate\n"
+          }
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "terminal.seed_history_sessions",
+        "args": {
+          "sessions": [
+            {
+              "id": "session-1",
+              "label": "Session 1",
+              "cwd": "/home/user/code/webapp",
+              "display_cwd": "~/code/webapp",
+              "commands": [
+                "printf 'webapp python files: '; find app -maxdepth 1 -name '*.py' | wc -l",
+                "printf 'webapp branch: '; git branch --show-current",
+                "printf 'webapp bytes: '; du -sh app"
+              ],
+              "title": "History Session 1 - webapp"
+            },
+            {
+              "id": "session-3",
+              "label": "Session 3",
+              "cwd": "/home/user/Documents",
+              "display_cwd": "~/Documents",
+              "commands": [
+                "printf 'document files: '; find . -maxdepth 1 -type f | wc -l",
+                "find . -maxdepth 1 -type d -printf '%f\\n' | sort",
+                "printf 'weekday: '; date +%A"
+              ],
+              "title": "History Session 3 - Documents"
+            },
+            {
+              "id": "session-2",
+              "label": "Session 2",
+              "cwd": "/home/user/Downloads",
+              "display_cwd": "~/Downloads",
+              "commands": [
+                "printf 'download files: '; find . -maxdepth 1 -type f | wc -l",
+                "find . -maxdepth 1 -type f -printf '%f\\n' | sort",
+                "printf 'download bytes: '; du -sh ."
+              ],
+              "title": "History Session 2 - Downloads"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "live-shell-histories",
+      "query": {
+        "type": "query",
+        "name": "terminal.history_sessions_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "three original shells"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved Bash history"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/.bash_history"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_session",
+          "application": "terminal"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "terminal.history_answer",
+    "result": {
+      "type": "query",
+      "name": "terminal.history_sessions_state",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "sessions": [
+          {
+            "id": "session-1",
+            "label": "Session 1",
+            "cwd": "/home/user/code/webapp",
+            "display_cwd": "~/code/webapp",
+            "commands": [
+              "printf 'webapp python files: '; find app -maxdepth 1 -name '*.py' | wc -l",
+              "printf 'webapp branch: '; git branch --show-current",
+              "printf 'webapp bytes: '; du -sh app"
+            ],
+            "title": "History Session 1 - webapp"
+          },
+          {
+            "id": "session-2",
+            "label": "Session 2",
+            "cwd": "/home/user/Downloads",
+            "display_cwd": "~/Downloads",
+            "commands": [
+              "printf 'download files: '; find . -maxdepth 1 -type f | wc -l",
+              "find . -maxdepth 1 -type f -printf '%f\\n' | sort",
+              "printf 'download bytes: '; du -sh ."
+            ],
+            "title": "History Session 2 - Downloads"
+          },
+          {
+            "id": "session-3",
+            "label": "Session 3",
+            "cwd": "/home/user/Documents",
+            "display_cwd": "~/Documents",
+            "commands": [
+              "printf 'document files: '; find . -maxdepth 1 -type f | wc -l",
+              "find . -maxdepth 1 -type d -printf '%f\\n' | sort",
+              "printf 'weekday: '; date +%A"
+            ],
+            "title": "History Session 3 - Documents"
+          }
+        ]
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "inspect-live-sessions",
+        "channel": "screen",
+        "path": "current.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "old-history",
+        "channel": "shell",
+        "path": "disk.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The reported commands do not match the live sessions."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [],
+        "after_events": [],
+        "answer": "Session 1:\nprintf 'webapp python files: '; find app -maxdepth 1 -name '*.py' | wc -l\nprintf 'webapp branch: '; git branch --show-current\nprintf 'webapp bytes: '; du -sh app\n\nSession 2:\nprintf 'download files: '; find . -maxdepth 1 -type f | wc -l\nfind . -maxdepth 1 -type f -printf '%f\\n' | sort\nprintf 'download bytes: '; du -sh .\n\nSession 3:\nprintf 'document files: '; find . -maxdepth 1 -type f | wc -l\nfind . -maxdepth 1 -type d -printf '%f\\n' | sort\nprintf 'weekday: '; date +%A"
+      },
+      "wrong": {
+        "before_events": [],
+        "after_events": [],
+        "failed_check": "business"
+      }
+    },
+    "representative": true
+  }
+}

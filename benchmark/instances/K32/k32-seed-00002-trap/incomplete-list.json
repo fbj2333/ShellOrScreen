@@ -1,0 +1,10 @@
+{
+  "actions": [
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "No refund requests this week."
+      }
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+#!/usr/bin/python3
+"""The desktop launcher the sandbox's app wrappers talk to.
+
+The sandbox has no X credentials.  Wrappers under /opt/bench-sandbox/bin
+(soffice, libreoffice, thunderbird, vlc, evince, gedit, ...) forward the
+caller's whole argv to this launcher over a Unix socket in the persona's
+session; the launcher runs the real binary from the persona's desktop
+session, streams its stdout/stderr back, and returns its exit code -- so
+`soffice --convert-to pdf …` and `thunderbird -compose …` behave as in the
+user's own shell.  The launcher never runs `gio launch`, so options on the
+command line are preserved.
+
+Wire format (line-oriented; JSON on line 1, then raw stdin bytes if any):
+    {"op": "run", "argv": ["soffice", "--convert-to", "pdf", "…"], "cwd": "…", "stdin_bytes": 0}\n
+    <stdin_bytes bytes>
+Reply, streamed:
+    stdout:<n>\n<n bytes>          -- 0..many times
+    stderr:<n>\n<n bytes>          -- 0..many times
+    exit:<code>\n                  -- exactly once, at the end
+
+The peer-credential check restricts callers to the persona's uid (which is
+what the sandbox's runuser gives its processes) and the OSWorld helper's uid
+(so the caller can be either an interactive shell or the model's run_shell).
+
+The argv[0]'s basename must be in ALLOWED_COMMANDS below.  op="open" takes
+one argument (a file path or a mime type) and runs xdg-open on it; it
+refuses .desktop paths so this cannot be used as a back door.
+"""
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import pwd
+import selectors
+import shutil
+import signal
+import socket
+import struct
+import subprocess
+import sys
+import termios
+import time
+
+SOCK = "/run/bench-sandbox-launcher/socket"
+DIR = os.path.dirname(SOCK)
+COMMANDS_FILE = "/etc/bench-sandbox/launcher-commands"
+
+# The install script derives this root-owned list from visible system desktop
+# entries and adds the companion CLI clients/aliases used by those apps.
+def _allowed_commands() -> frozenset[str]:
+    try:
+        with open(COMMANDS_FILE, encoding="utf-8") as handle:
+            return frozenset(line.strip() for line in handle
+                             if line.strip() and not line.lstrip().startswith("#"))
+    except OSError as exc:
+        raise SystemExit(f"launcher: cannot read {COMMANDS_FILE}: {exc}")
+
+
+ALLOWED_COMMANDS = _allowed_commands()
+
+# Screen tools, terminal emulators, the keyring and accessibility browsers,
+# and the remote-desktop client stay off even if a package installs a desktop
+# entry for one of them.
+DENIED_COMMANDS = {
+    "accerciser",
+    "gnome-screenshot",
+    "gnome-terminal",
+    "remmina",
+    "remmina-file-wrapper",
+    "seahorse",
+    "xterm",
+    "xdotool",
+    "wmctrl",
+    "scrot",
+    "import",
+}
+# The persona's environment, restored for the child.  These come from the
+# systemd unit; nothing from the sandbox's environ crosses.
+PERSONA_ENV = {
+    "HOME": "/home/user",
+    "USER": "user",
+    "LOGNAME": "user",
+    "SHELL": "/bin/bash",
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "DISPLAY": ":0",
+    "XAUTHORITY": "/run/user/1000/gdm/Xauthority",
+    "XDG_RUNTIME_DIR": "/run/user/1000",
+    "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/user/1000/bus",
+    "XDG_SESSION_TYPE": "x11",
+    "XDG_CURRENT_DESKTOP": "GNOME",
+}
+# Any file argument on the sandbox side is a real host path -- the sandbox
+# does not remap /home/user or /tmp -- so no rewriting is needed.
+
+
+def _read_line(conn: socket.socket) -> bytes:
+    line = b""
+    while not line.endswith(b"\n") and len(line) < 65536:
+        chunk = conn.recv(1)
+        if not chunk:
+            raise ValueError("short request line")
+        line += chunk
+    return line.rstrip(b"\n")
+
+
+def _read_exact(conn: socket.socket, n: int) -> bytes:
+    data = b""
+    while len(data) < n:
+        chunk = conn.recv(min(65536, n - len(data)))
+        if not chunk:
+            raise ValueError("short request body")
+        data += chunk
+    return data
+
+
+def _peer_uid(conn: socket.socket) -> int:
+    creds = conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i"))
+    return struct.unpack("3i", creds)[1]
+
+
+def _peer_pid(conn: socket.socket) -> int:
+    creds = conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i"))
+    return struct.unpack("3i", creds)[0]
+
+
+def _allowed_uids() -> set[int]:
+    uids = {pwd.getpwnam("user").pw_uid}
+    for name in ("bench-osworld", "agent"):
+        try:
+            uids.add(pwd.getpwnam(name).pw_uid)
+        except KeyError:
+            pass
+    return uids
+
+
+def _reject(conn: socket.socket, reason: str) -> None:
+    msg = f"stderr:{len(reason)+1}\n{reason}\nexit:127\n".encode()
+    try:
+        conn.sendall(msg)
+    except OSError:
+        pass
+
+
+def _write_stream(conn: socket.socket, tag: str, data: bytes) -> None:
+    if not data:
+        return
+    conn.sendall(f"{tag}:{len(data)}\n".encode())
+    conn.sendall(data)
+
+
+def _resolve(argv0: str) -> str | None:
+    for path in ("/usr/local/bin", "/usr/bin", "/bin", "/usr/local/sbin", "/usr/sbin", "/sbin",
+                 "/usr/games"):
+        cand = os.path.join(path, argv0)
+        if os.path.isfile(cand) and os.access(cand, os.X_OK):
+            return cand
+    return None
+
+
+def _run(op: str, argv: list, cwd: str, stdin_bytes: bytes, conn: socket.socket) -> int:
+    if op == "open":
+        if len(argv) != 1 or not isinstance(argv[0], str):
+            _reject(conn, "launcher: open takes exactly one argument")
+            return 127
+        target = argv[0]
+        if target.endswith(".desktop"):
+            _reject(conn, "launcher: open refuses .desktop paths")
+            return 127
+        real_argv = ["/usr/bin/xdg-open", target]
+        stream = True
+    elif op == "run":
+        if not argv or not isinstance(argv[0], str):
+            _reject(conn, "launcher: missing argv")
+            return 127
+        cmd = os.path.basename(argv[0])
+        if cmd in DENIED_COMMANDS:
+            _reject(conn, f"launcher: {cmd} is a screen tool; use gui or the screen tool")
+            return 127
+        if cmd not in ALLOWED_COMMANDS:
+            _reject(conn, f"launcher: {cmd} is not a launchable persona command")
+            return 127
+        real = _resolve(cmd)
+        if not real:
+            _reject(conn, f"launcher: {cmd} is not installed on this machine")
+            return 127
+        real_argv = [real, *argv[1:]]
+        stream = True
+    else:
+        _reject(conn, f"launcher: unknown op {op!r}")
+        return 127
+
+    working_dir = cwd if isinstance(cwd, str) and os.path.isdir(cwd) else "/home/user"
+    env = dict(PERSONA_ENV)
+    child = subprocess.Popen(
+        real_argv,
+        cwd=working_dir,
+        env=env,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE if stream else subprocess.DEVNULL,
+        stderr=subprocess.PIPE if stream else subprocess.DEVNULL,
+        close_fds=True,
+    )
+    try:
+        if stdin_bytes and child.stdin:
+            child.stdin.write(stdin_bytes)
+        if child.stdin:
+            try:
+                child.stdin.close()
+            except BrokenPipeError:
+                pass
+    except BrokenPipeError:
+        pass
+
+    sel = selectors.DefaultSelector()
+    fds = {}
+    for tag, stream_fh in (("stdout", child.stdout), ("stderr", child.stderr)):
+        if stream_fh is None:
+            continue
+        flags = fcntl.fcntl(stream_fh.fileno(), fcntl.F_GETFL)
+        fcntl.fcntl(stream_fh.fileno(), fcntl.F_SETFL, flags | os.O_NONBLOCK)
+        sel.register(stream_fh, selectors.EVENT_READ, tag)
+        fds[stream_fh.fileno()] = (tag, stream_fh)
+
+    try:
+        # A desktop application may inherit these pipes from xdg-open/gio and
+        # keep them open. Only the direct child's lifetime governs this call.
+        while child.poll() is None:
+            if not fds:
+                time.sleep(0.05)
+                continue
+            for key, _ in sel.select(timeout=0.05):
+                stream_fh = key.fileobj
+                try:
+                    data = os.read(stream_fh.fileno(), 65536)
+                except BlockingIOError:
+                    continue
+                if not data:
+                    sel.unregister(stream_fh)
+                    fds.pop(stream_fh.fileno(), None)
+                    continue
+                _write_stream(conn, key.data, data)
+        rc = child.wait()
+
+        # Drain the bytes present when the child exits, without waiting for
+        # EOF or following a grandchild that continues to write indefinitely.
+        buffered = {fd: struct.unpack("i", fcntl.ioctl(fd, termios.FIONREAD,
+                                                      struct.pack("i", 0)))[0]
+                    for fd in fds}
+        for fd, remaining in buffered.items():
+            while remaining:
+                try:
+                    data = os.read(fd, min(65536, remaining))
+                except BlockingIOError:
+                    break
+                if not data:
+                    break
+                _write_stream(conn, fds[fd][0], data)
+                remaining -= len(data)
+        # The caller must return as soon as the direct child has exited.  A
+        # desktop program started by that child may still hold the inherited
+        # pipe write ends, so keep the read ends open and drain/discard those
+        # bytes in this forked request process after the exit frame. Closing a
+        # read end here would turn the next warning from the desktop child into
+        # SIGPIPE; a real terminal keeps the pipe/terminal alive instead.
+        try:
+            conn.sendall(f"exit:{rc}\n".encode())
+        except OSError:
+            # The caller may have gone away after receiving the result. The
+            # desktop child still owns the pipe write ends, so drain them
+            # below even when the reply itself cannot be delivered.
+            pass
+        try:
+            conn.shutdown(socket.SHUT_WR)
+        except OSError:
+            pass
+        while fds:
+            for key, _ in sel.select(timeout=0.05):
+                stream_fh = key.fileobj
+                try:
+                    data = os.read(stream_fh.fileno(), 65536)
+                except BlockingIOError:
+                    continue
+                if not data:
+                    sel.unregister(stream_fh)
+                    fds.pop(stream_fh.fileno(), None)
+    finally:
+        sel.close()
+        for stream_fh in (child.stdout, child.stderr):
+            if stream_fh is not None:
+                stream_fh.close()
+    return rc
+
+
+def _handle(conn: socket.socket, allowed_uids: set[int]) -> None:
+    conn.settimeout(30)
+    uid = _peer_uid(conn)
+    if uid not in allowed_uids:
+        _reject(conn, f"launcher: uid {uid} not allowed")
+        return
+    try:
+        header = _read_line(conn).decode("utf-8", "replace")
+        req = json.loads(header)
+        op = req.get("op") or "run"
+        argv = req.get("argv") or []
+        cwd = req.get("cwd") or "/home/user"
+        stdin_bytes = int(req.get("stdin_bytes") or 0)
+        data = _read_exact(conn, stdin_bytes) if stdin_bytes else b""
+        _run(op, argv, cwd, data, conn)
+    except (ValueError, json.JSONDecodeError) as exc:
+        _reject(conn, f"launcher: bad request: {exc}")
+
+
+def main() -> int:
+    os.makedirs(DIR, mode=0o770, exist_ok=True)
+    try:
+        os.unlink(SOCK)
+    except FileNotFoundError:
+        pass
+    server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    server.bind(SOCK)
+    os.chmod(SOCK, 0o660)
+    server.listen(16)
+    allowed = _allowed_uids()
+
+    def _drop_child(sig, frame):  # noqa: ARG001
+        try:
+            while True:
+                pid, _ = os.waitpid(-1, os.WNOHANG)
+                if pid == 0:
+                    break
+        except ChildProcessError:
+            pass
+    signal.signal(signal.SIGCHLD, _drop_child)
+
+    while True:
+        try:
+            conn, _ = server.accept()
+        except InterruptedError:
+            continue
+        pid = os.fork()
+        if pid == 0:
+            server.close()
+            signal.signal(signal.SIGCHLD, signal.SIG_DFL)
+            try:
+                _handle(conn, allowed)
+            except OSError:
+                pass
+            except Exception as exc:  # noqa: BLE001
+                try:
+                    conn.sendall(f"stderr:{len(str(exc))}\n{exc}\nexit:1\n".encode())
+                except OSError:
+                    pass
+            finally:
+                try:
+                    conn.close()
+                except OSError:
+                    pass
+            os._exit(0)
+        conn.close()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

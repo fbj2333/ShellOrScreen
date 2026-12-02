@@ -1,0 +1,22 @@
+{
+  "org": {"username": "acme", "full_name": "Acme", "description": "Acme product team", "visibility": "private"},
+  "persona": "jlee",
+  "members": [
+    {"username": "jlee",     "full_name": "Jordan Lee",    "email": "jlee@acme.dev"},
+    {"username": "pnair",    "full_name": "Priya Nair",    "email": "pnair@acme.dev"},
+    {"username": "mwebb",    "full_name": "Marcus Webb",   "email": "mwebb@acme.dev"},
+    {"username": "salvarez", "full_name": "Sofia Alvarez", "email": "salvarez@acme.dev"},
+    {"username": "dokafor",  "full_name": "Daniel Okafor", "email": "dokafor@acme.dev"}
+  ],
+  "team": {"name": "Developers", "description": "Everyone who ships webapp", "permission": "write"},
+  "repo": {"name": "webapp", "description": "Acme customer portal", "private": true},
+  "labels": [
+    {"name": "severity:high",     "color": "#b60205", "description": "Blocks users or loses data"},
+    {"name": "severity:medium",   "color": "#fbca04", "description": "Wrong behaviour with a workaround"},
+    {"name": "severity:low",      "color": "#c2e0c6", "description": "Cosmetic or minor"},
+    {"name": "component:auth",    "color": "#5319e7", "description": "Login, sessions, accounts"},
+    {"name": "component:ui",      "color": "#1d76db", "description": "Front end"},
+    {"name": "component:api",     "color": "#0e8a16", "description": "Public and internal API"},
+    {"name": "component:billing", "color": "#d93f0b", "description": "Plans, invoices, payments"}
+  ]
+}

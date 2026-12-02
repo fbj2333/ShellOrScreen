@@ -1,0 +1,7 @@
+#!/bin/sh
+# Clipboard client for the sandbox: talks to bench-clipboard's socket, which
+# runs in the persona's session and owns the CLIPBOARD selection.  There is no
+# X in the sandbox, so this is the CLIPBOARD.  PRIMARY/SECONDARY are not
+# available (the client returns an explicit "only the clipboard selection is
+# available on this machine" error).
+exec /usr/local/libexec/bench/clip-client-user "$@"

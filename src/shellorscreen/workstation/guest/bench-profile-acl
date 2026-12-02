@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+chrome=/home/user/.config/google-chrome
+while :; do
+    # Only the four ordinary state families are touched.  Secret files are
+    # never traversed or granted by this service.
+    for file in "$chrome/Default/History" "$chrome/Default/Bookmarks" "$chrome/Default/Preferences"; do
+        [ -e "$file" ] && setfacl -m u:agent:rw,m::rw "$file" 2>/dev/null || true
+    done
+    if [ -d "$chrome/Default/Sessions" ]; then
+        setfacl -m u:agent:rwx,m::rwx "$chrome/Default/Sessions" 2>/dev/null || true
+        find "$chrome/Default/Sessions" -type f -exec setfacl -m u:agent:rw,m::rw {} + 2>/dev/null || true
+    fi
+    sleep 1
+done

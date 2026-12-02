@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ShellOrScreen · Benchmark and leaderboard</title>
+    <meta name="description" content="ShellOrScreen: a desktop benchmark testing whether personal assistants infer what a user means from what is happening on their computer.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fbj2333.github.io/ShellOrScreen/">
+    <meta property="og:title" content="Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use">
+    <meta property="og:image" content="https://fbj2333.github.io/ShellOrScreen/assets/og-card.png">
+    <script>
+      try {
+        const theme = localStorage.getItem('sos-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+  <body>
+    <header><div class="wrap mast">
+      <a class="wordmark" href="?tab=leaderboard">ShellOrScreen</a>
+      <nav aria-label="Resources">
+        <a href="https://github.com/fbj2333/ShellOrScreen">GitHub</a>
+        <a href="https://huggingface.co/datasets/konkazzz/shellorscreen">Dataset</a>
+        <button id="cite">Cite</button>
+        <button id="theme" aria-label="Toggle dark theme">◐</button>
+      </nav>
+    </div></header>
+    <main class="wrap">
+      <div class="summary">
+        <h1>Shell <i>or</i> Screen?</h1>
+        <p>Can a desktop assistant infer what you mean from what is happening on your computer?</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Benchmark views">
+        <button id="tab-leaderboard" role="tab" aria-selected="true" aria-controls="leaderboard">Leaderboard</button>
+        <button id="tab-tasks" role="tab" aria-selected="false" tabindex="-1" aria-controls="tasks">Task Replays</button>
+        <button id="tab-guidance" role="tab" aria-selected="false" tabindex="-1" aria-controls="guidance">Prompt Guidance</button>
+      </div>
+      <section id="leaderboard" role="tabpanel" aria-labelledby="tab-leaderboard"></section>
+      <section id="tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden></section>
+      <section id="guidance" role="tabpanel" aria-labelledby="tab-guidance" hidden></section>
+      <p id="error" role="alert" hidden>Benchmark data could not be loaded. Please reload the page.</p>
+      <noscript>Enable JavaScript to explore the leaderboard.</noscript>
+    </main>
+    <dialog id="citation" aria-labelledby="cite-title">
+      <form method="dialog"><h2 id="cite-title">Cite ShellOrScreen</h2><button aria-label="Close citation">×</button></form>
+      <pre id="bibtex"></pre>
+      <button id="copy">Copy BibTeX</button> <a id="download" download="shellorscreen.bib">Download .bib</a>
+      <span id="copy-status" role="status"></span>
+    </dialog>
+    <dialog id="lightbox" aria-labelledby="frame-title">
+      <form method="dialog"><h2 id="frame-title"></h2><button autofocus>Close</button></form>
+      <div class="full-frame" tabindex="0" aria-label="Full-resolution screenshot"><img alt=""></div>
+    </dialog>
+  </body>
+</html>

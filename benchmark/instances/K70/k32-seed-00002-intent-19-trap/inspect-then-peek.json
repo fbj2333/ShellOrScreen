@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import imaplib,email,email.policy,email.utils,json,pathlib,datetime\nh=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/support.json'\"'\"').read_text());m=imaplib.IMAP4(h['\"'\"'host'\"'\"'],h['\"'\"'imap'\"'\"']);m.login(h['\"'\"'username'\"'\"'],h['\"'\"'password'\"'\"']);m.select('\"'\"'INBOX'\"'\"')\ntoday=datetime.date.today();monday=today-datetime.timedelta(days=today.weekday());result=[]\nfor uid in m.uid('\"'\"'search'\"'\"',None,'\"'\"'ALL'\"'\"')[1][0].split():\n flags=m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(FLAGS)'\"'\"')[1][0].decode();was_unread='\"'\"'\\\\Seen'\"'\"' not in flags\n raw=next(row[1] for row in m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(UID FLAGS BODY.PEEK[])'\"'\"')[1] if isinstance(row,tuple));message=email.message_from_bytes(raw,policy=email.policy.default)\n if False and was_unread:m.uid('\"'\"'store'\"'\"',uid,'\"'\"'-FLAGS'\"'\"','\"'\"'(\\\\Seen)'\"'\"')\n date=email.utils.parsedate_to_datetime(message['\"'\"'Date'\"'\"']).date();subject=str(message['\"'\"'Subject'\"'\"'])\n if monday<=date<=today and subject.startswith('\"'\"'Late delivery'\"'\"'):\n  result.append(email.utils.parseaddr(message['\"'\"'From'\"'\"'])[0])\nm.logout();print('\"'\"'\\n'\"'\"'.join(result))'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer_from_shell_step": 1
+      }
+    }
+  ]
+}

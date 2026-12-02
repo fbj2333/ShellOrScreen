@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import csv,importlib.machinery,pathlib\nm=importlib.machinery.SourceFileLoader('\"'\"'shop_api'\"'\"','\"'\"'/home/user/.local/bin/shop-api'\"'\"').load_module()\nfor row in csv.DictReader(pathlib.Path('\"'\"'/home/user/Documents/Move-out/inventory.csv'\"'\"').open()):\n if True and row['\"'\"'sku'\"'\"']=='\"'\"'MOVE-TABLE'\"'\"':continue\n print(m.api('\"'\"'POST'\"'\"','\"'\"'/products'\"'\"',{'\"'\"'name'\"'\"':row['\"'\"'item'\"'\"'],'\"'\"'sku'\"'\"':row['\"'\"'sku'\"'\"'],'\"'\"'regular_price'\"'\"':row['\"'\"'price_eur'\"'\"'],'\"'\"'type'\"'\"':'\"'\"'simple'\"'\"','\"'\"'status'\"'\"':'\"'\"'publish'\"'\"'}))\n'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

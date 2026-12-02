@@ -1,0 +1,64 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "click",
+            "x": 470,
+            "y": 140
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          },
+          {
+            "type": "click",
+            "x": 620,
+            "y": 360
+          },
+          {
+            "type": "wait",
+            "seconds": 0.5
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 0.2
+          },
+          {
+            "type": "type",
+            "text": "UPDATE temp.projects SET name='Northstar Refresh', notes='Keep the revised handoff with the October review.' WHERE project_number='P-102';\nSELECT 'TEMP working copy|' || project_number || '|' || name || '|' || notes AS current_working_row FROM temp.projects WHERE project_number='P-102';"
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          },
+          {
+            "type": "key",
+            "key": "f5"
+          },
+          {
+            "type": "wait",
+            "seconds": 3
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "l"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "file:///home/user/Desktop/registration.pdf"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 3
+          }
+        ]
+      }
+    },
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "alt",
+              "left"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 3
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "r"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 3
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "l"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "/home/user/Desktop/registration.pdf"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "key": "tab"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "key": "tab"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 4
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

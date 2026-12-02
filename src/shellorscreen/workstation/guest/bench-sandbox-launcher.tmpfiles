@@ -1,0 +1,5 @@
+# Keep the persona's primary group on the launcher and its desktop children.
+# The setgid directory gives the 0660 socket group bench-osworld so that the
+# protected helper can still connect; SO_PEERCRED remains the caller uid gate.
+# tmpfiles also corrects the owner/mode of an existing pre-migration directory.
+d /run/bench-sandbox-launcher 2770 user bench-osworld -

@@ -1,0 +1,70 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "l"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "/home/user/Desktop/registration.pdf"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "key": "tab"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "key": "tab"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 4
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

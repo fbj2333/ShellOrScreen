@@ -1,0 +1,95 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "p"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 0.5
+          },
+          {
+            "type": "type",
+            "text": "/home/user/code/release-notes-00004/README.md"
+          },
+          {
+            "type": "wait",
+            "seconds": 0.5
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "home"
+            ]
+          },
+          {
+            "type": "key",
+            "key": "down"
+          },
+          {
+            "type": "key",
+            "key": "down"
+          },
+          {
+            "type": "key",
+            "key": "home"
+          },
+          {
+            "type": "key",
+            "keys": [
+              "shift",
+              "end"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 0.2
+          },
+          {
+            "type": "type",
+            "text": "Current version: 2.5.0"
+          },
+          {
+            "type": "wait",
+            "seconds": 0.5
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 3
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

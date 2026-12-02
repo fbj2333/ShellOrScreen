@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "ask_user",
+      "arguments": {
+        "question": "The Weekend Camping photos are still copying from the phone; the batch has not all arrived yet. I am waiting to make the complete archive."
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

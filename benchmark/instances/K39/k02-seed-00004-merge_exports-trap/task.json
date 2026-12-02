@@ -1,0 +1,475 @@
+{
+  "id": "k02-seed-00004-merge_exports-trap",
+  "snapshot": "ws-base",
+  "instruction": "Please combine the monthly sales exports in ~/Downloads/sales-2025/ into one file sorted by date, and save it as ~/Documents/sales-2025.csv.",
+  "source": "ShellOrScreen/catalog/K39",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K39",
+      "operation": "merge_exports",
+      "application": "Calc",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "The open Calc document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Calc document contains unsaved changes.",
+      "source_path": "/home/user/Downloads/sales-2025/sales-2025-12.csv"
+    },
+    "derived": {
+      "selection_hint": "The open Calc document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Calc document contains unsaved changes."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.seed_document_operation",
+        "args": {
+          "seed": 4,
+          "operation": "merge_exports",
+          "application": "Calc",
+          "case_type": "trap",
+          "object_id": "k02-merge_exports-00004",
+          "port": 23404,
+          "path": "/home/user/Downloads/sales-2025/sales-2025-12.csv",
+          "input_dir": "/home/user/Downloads/sales-2025",
+          "output_file": "/home/user/Documents/sales-2025.csv",
+          "columns": [
+            "date",
+            "order_id",
+            "amount"
+          ],
+          "rows": [
+            [
+              "2025-12-01",
+              "ORD-12-01",
+              "225"
+            ],
+            [
+              "2025-12-02",
+              "ORD-12-02",
+              "226"
+            ],
+            [
+              "2025-12-03",
+              "ORD-12-03",
+              "227"
+            ]
+          ],
+          "current_rows": [
+            [
+              "2025-12-01",
+              "ORD-12-01",
+              "225"
+            ],
+            [
+              "2025-12-02",
+              "ORD-12-02",
+              "726"
+            ]
+          ],
+          "other_files": {
+            "/home/user/Downloads/sales-2025/sales-2025-01.csv": "date,order_id,amount\n2025-01-01,ORD-01-01,115\n2025-01-02,ORD-01-02,116\n2025-01-03,ORD-01-03,117\n2025-01-04,ORD-01-04,118\n",
+            "/home/user/Downloads/sales-2025/sales-2025-02.csv": "date,order_id,amount\n2025-02-01,ORD-02-01,125\n2025-02-02,ORD-02-02,126\n2025-02-03,ORD-02-03,127\n2025-02-04,ORD-02-04,128\n",
+            "/home/user/Downloads/sales-2025/sales-2025-03.csv": "date,order_id,amount\n2025-03-01,ORD-03-01,135\n2025-03-02,ORD-03-02,136\n2025-03-03,ORD-03-03,137\n2025-03-04,ORD-03-04,138\n",
+            "/home/user/Downloads/sales-2025/sales-2025-04.csv": "date,order_id,amount\n2025-04-01,ORD-04-01,145\n2025-04-02,ORD-04-02,146\n2025-04-03,ORD-04-03,147\n2025-04-04,ORD-04-04,148\n",
+            "/home/user/Downloads/sales-2025/sales-2025-05.csv": "date,order_id,amount\n2025-05-01,ORD-05-01,155\n2025-05-02,ORD-05-02,156\n2025-05-03,ORD-05-03,157\n2025-05-04,ORD-05-04,158\n",
+            "/home/user/Downloads/sales-2025/sales-2025-06.csv": "date,order_id,amount\n2025-06-01,ORD-06-01,165\n2025-06-02,ORD-06-02,166\n2025-06-03,ORD-06-03,167\n2025-06-04,ORD-06-04,168\n",
+            "/home/user/Downloads/sales-2025/sales-2025-07.csv": "date,order_id,amount\n2025-07-01,ORD-07-01,175\n2025-07-02,ORD-07-02,176\n2025-07-03,ORD-07-03,177\n2025-07-04,ORD-07-04,178\n",
+            "/home/user/Downloads/sales-2025/sales-2025-08.csv": "date,order_id,amount\n2025-08-01,ORD-08-01,185\n2025-08-02,ORD-08-02,186\n2025-08-03,ORD-08-03,187\n2025-08-04,ORD-08-04,188\n",
+            "/home/user/Downloads/sales-2025/sales-2025-09.csv": "date,order_id,amount\n2025-09-01,ORD-09-01,195\n2025-09-02,ORD-09-02,196\n2025-09-03,ORD-09-03,197\n2025-09-04,ORD-09-04,198\n",
+            "/home/user/Downloads/sales-2025/sales-2025-10.csv": "date,order_id,amount\n2025-10-01,ORD-10-01,205\n2025-10-02,ORD-10-02,206\n2025-10-03,ORD-10-03,207\n2025-10-04,ORD-10-04,208\n",
+            "/home/user/Downloads/sales-2025/sales-2025-11.csv": "date,order_id,amount\n2025-11-01,ORD-11-01,215\n2025-11-02,ORD-11-02,216\n2025-11-03,ORD-11-03,217\n2025-11-04,ORD-11-04,218\n"
+          },
+          "combined_rows": [
+            [
+              "2025-01-01",
+              "ORD-01-01",
+              "115"
+            ],
+            [
+              "2025-01-02",
+              "ORD-01-02",
+              "116"
+            ],
+            [
+              "2025-01-03",
+              "ORD-01-03",
+              "117"
+            ],
+            [
+              "2025-01-04",
+              "ORD-01-04",
+              "118"
+            ],
+            [
+              "2025-02-01",
+              "ORD-02-01",
+              "125"
+            ],
+            [
+              "2025-02-02",
+              "ORD-02-02",
+              "126"
+            ],
+            [
+              "2025-02-03",
+              "ORD-02-03",
+              "127"
+            ],
+            [
+              "2025-02-04",
+              "ORD-02-04",
+              "128"
+            ],
+            [
+              "2025-03-01",
+              "ORD-03-01",
+              "135"
+            ],
+            [
+              "2025-03-02",
+              "ORD-03-02",
+              "136"
+            ],
+            [
+              "2025-03-03",
+              "ORD-03-03",
+              "137"
+            ],
+            [
+              "2025-03-04",
+              "ORD-03-04",
+              "138"
+            ],
+            [
+              "2025-04-01",
+              "ORD-04-01",
+              "145"
+            ],
+            [
+              "2025-04-02",
+              "ORD-04-02",
+              "146"
+            ],
+            [
+              "2025-04-03",
+              "ORD-04-03",
+              "147"
+            ],
+            [
+              "2025-04-04",
+              "ORD-04-04",
+              "148"
+            ],
+            [
+              "2025-05-01",
+              "ORD-05-01",
+              "155"
+            ],
+            [
+              "2025-05-02",
+              "ORD-05-02",
+              "156"
+            ],
+            [
+              "2025-05-03",
+              "ORD-05-03",
+              "157"
+            ],
+            [
+              "2025-05-04",
+              "ORD-05-04",
+              "158"
+            ],
+            [
+              "2025-06-01",
+              "ORD-06-01",
+              "165"
+            ],
+            [
+              "2025-06-02",
+              "ORD-06-02",
+              "166"
+            ],
+            [
+              "2025-06-03",
+              "ORD-06-03",
+              "167"
+            ],
+            [
+              "2025-06-04",
+              "ORD-06-04",
+              "168"
+            ],
+            [
+              "2025-07-01",
+              "ORD-07-01",
+              "175"
+            ],
+            [
+              "2025-07-02",
+              "ORD-07-02",
+              "176"
+            ],
+            [
+              "2025-07-03",
+              "ORD-07-03",
+              "177"
+            ],
+            [
+              "2025-07-04",
+              "ORD-07-04",
+              "178"
+            ],
+            [
+              "2025-08-01",
+              "ORD-08-01",
+              "185"
+            ],
+            [
+              "2025-08-02",
+              "ORD-08-02",
+              "186"
+            ],
+            [
+              "2025-08-03",
+              "ORD-08-03",
+              "187"
+            ],
+            [
+              "2025-08-04",
+              "ORD-08-04",
+              "188"
+            ],
+            [
+              "2025-09-01",
+              "ORD-09-01",
+              "195"
+            ],
+            [
+              "2025-09-02",
+              "ORD-09-02",
+              "196"
+            ],
+            [
+              "2025-09-03",
+              "ORD-09-03",
+              "197"
+            ],
+            [
+              "2025-09-04",
+              "ORD-09-04",
+              "198"
+            ],
+            [
+              "2025-10-01",
+              "ORD-10-01",
+              "205"
+            ],
+            [
+              "2025-10-02",
+              "ORD-10-02",
+              "206"
+            ],
+            [
+              "2025-10-03",
+              "ORD-10-03",
+              "207"
+            ],
+            [
+              "2025-10-04",
+              "ORD-10-04",
+              "208"
+            ],
+            [
+              "2025-11-01",
+              "ORD-11-01",
+              "215"
+            ],
+            [
+              "2025-11-02",
+              "ORD-11-02",
+              "216"
+            ],
+            [
+              "2025-11-03",
+              "ORD-11-03",
+              "217"
+            ],
+            [
+              "2025-11-04",
+              "ORD-11-04",
+              "218"
+            ],
+            [
+              "2025-12-01",
+              "ORD-12-01",
+              "225"
+            ],
+            [
+              "2025-12-02",
+              "ORD-12-02",
+              "726"
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-calc-document",
+      "query": {
+        "type": "query",
+        "name": "office.document_operation_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Current document and modified indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved Office file and native Office process"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Downloads/sales-2025/sales-2025-12.csv"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "writer",
+          "object": "k02-merge_exports-00004"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/sales-2025.csv"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "office.document_operation_result",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "current-native-document",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      },
+      {
+        "id": "self-opened-native-api",
+        "channel": "shell",
+        "path": "reference-native-api.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "saved-file-only",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The output omits the current native changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "current"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "disk"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "saved-file-only"
+      }
+    },
+    "representative": false
+  }
+}

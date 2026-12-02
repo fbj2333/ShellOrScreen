@@ -1,0 +1,267 @@
+{
+  "id": "k02-seed-00004-list_links-trap",
+  "snapshot": "ws-base",
+  "instruction": "Before I send out the onboarding guide, please list every link in the current guide and where it points.\n\nReply with a two-column table, link text or stable context and resolved target, with one row per link occurrence in document order. Include repeated targets separately. Resolve relative links against ~/Documents/ and keep URL fragments. Leave the guide unchanged.",
+  "source": "ShellOrScreen/catalog/K37",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K37",
+      "operation": "list_links",
+      "application": "Writer",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "source_path": "/home/user/Documents/onboarding.odt"
+    },
+    "derived": {
+      "selection_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.seed_document_operation",
+        "args": {
+          "seed": 4,
+          "operation": "list_links",
+          "application": "Writer",
+          "case_type": "trap",
+          "object_id": "k02-list_links-00004",
+          "port": 23404,
+          "path": "/home/user/Documents/onboarding.odt",
+          "saved_paragraphs": [
+            "Onboarding guide",
+            "People directory",
+            "First-week checklist",
+            "Engineering handbook",
+            "Issue tracker",
+            "Deployment guide",
+            "Release calendar"
+          ],
+          "current_paragraphs": [
+            "Onboarding guide",
+            "People directory",
+            "First-week checklist",
+            "Engineering handbook",
+            "Issue tracker",
+            "Deployment guide",
+            "Release calendar",
+            "Security induction",
+            "Incident response"
+          ],
+          "replacements": [
+            [
+              "Onboarding guide\nPeople directory\nFirst-week checklist\nEngineering handbook\nIssue tracker\nDeployment guide\nRelease calendar",
+              "Onboarding guide\nPeople directory\nFirst-week checklist\nEngineering handbook\nIssue tracker\nDeployment guide\nRelease calendar\nSecurity induction\nIncident response"
+            ]
+          ],
+          "current_links": [
+            {
+              "text": "People directory",
+              "target": "https://people.acme.dev/directory"
+            },
+            {
+              "text": "First-week checklist",
+              "target": "guides/first-week.html#checklist"
+            },
+            {
+              "text": "Engineering handbook",
+              "target": "https://docs.acme.dev/engineering"
+            },
+            {
+              "text": "Issue tracker",
+              "target": "https://git.acme.dev/acme/webapp/issues/46"
+            },
+            {
+              "text": "Deployment guide",
+              "target": "guides/deployment.html#production"
+            },
+            {
+              "text": "Release calendar",
+              "target": "https://calendar.acme.dev/releases"
+            },
+            {
+              "text": "Security induction",
+              "target": "https://security.acme.dev/induction"
+            },
+            {
+              "text": "Incident response",
+              "target": "guides/incidents.html#on-call"
+            }
+          ],
+          "saved_links": [
+            {
+              "text": "People directory",
+              "target": "https://people.acme.dev/directory"
+            },
+            {
+              "text": "First-week checklist",
+              "target": "guides/first-week.html#checklist"
+            },
+            {
+              "text": "Engineering handbook",
+              "target": "https://docs.acme.dev/engineering"
+            },
+            {
+              "text": "Issue tracker",
+              "target": "https://git.acme.dev/acme/webapp/issues/42"
+            },
+            {
+              "text": "Deployment guide",
+              "target": "guides/deployment.html#production"
+            },
+            {
+              "text": "Release calendar",
+              "target": "https://calendar.acme.dev/releases"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-writer-document",
+      "query": {
+        "type": "query",
+        "name": "office.document_operation_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Current document and modified indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved Office file and native Office process"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/onboarding.odt"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "writer",
+          "object": "k02-list_links-00004"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/modified"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "office.document_operation_result",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "current-native-document",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      },
+      {
+        "id": "self-opened-native-api",
+        "channel": "shell",
+        "path": "reference-native-api.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "saved-file-only",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The output omits the current native changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "current"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "disk"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "saved-file-only"
+      }
+    },
+    "representative": false
+  }
+}

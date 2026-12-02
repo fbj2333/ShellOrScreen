@@ -1,0 +1,47 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "click",
+            "x": 1276,
+            "y": 266
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "l"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "/home/user/Travel"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 5
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

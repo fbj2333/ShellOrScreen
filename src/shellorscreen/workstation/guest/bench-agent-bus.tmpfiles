@@ -1,0 +1,2 @@
+# The agent joins this directory, but never the persona's raw session bus.
+d /run/bench-agent-bus 2750 user agent -

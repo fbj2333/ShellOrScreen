@@ -1,0 +1,4 @@
+# The sandbox's bash environment.  bash reads this through BASH_ENV, before
+# any interactive rc.  `kill` is a shell built-in, so wrap it to the same
+# per-persona helper the launcher's PATH exposes.
+kill() { /opt/bench-sandbox/bin/kill "$@"; }

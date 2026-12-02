@@ -1,0 +1,24 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.click(35,65); pyautogui.sleep(5)"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.hotkey('ctrl','l'); pyautogui.write('chrome://settings/onStartup'); pyautogui.press('enter'); pyautogui.sleep(3); pyautogui.click(683,307); pyautogui.sleep(2)"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

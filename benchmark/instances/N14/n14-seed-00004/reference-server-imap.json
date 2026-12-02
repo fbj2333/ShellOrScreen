@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import imaplib,email,email.policy,json,pathlib\nc=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/support.json'\"'\"').read_text());m=imaplib.IMAP4(c['\"'\"'host'\"'\"'],c['\"'\"'imap'\"'\"']);m.login(c['\"'\"'username'\"'\"'],c['\"'\"'password'\"'\"']);m.select('\"'\"'INBOX'\"'\"');messages=[]\nfor uid in m.uid('\"'\"'search'\"'\"',None,'\"'\"'ALL'\"'\"')[1][0].split():\n raw=next(row[1] for row in m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(BODY.PEEK[])'\"'\"')[1] if isinstance(row,tuple));messages.append(email.message_from_bytes(raw,policy=email.policy.default))\nm.logout()\nimport email,email.policy,email.utils,datetime,pathlib\ntoday=datetime.date.today();monday=today-datetime.timedelta(days=today.weekday());out=pathlib.Path('\"'\"'/home/user/Documents/Refunds'\"'\"');out.mkdir(parents=True,exist_ok=True)\nfor message in messages:\n sent=email.utils.parsedate_to_datetime(message['\"'\"'Date'\"'\"']).date()\n if not (monday<=sent<=today and str(message['\"'\"'Subject'\"'\"']).lower().startswith('\"'\"'refund request'\"'\"')):continue\n for part in message.walk():\n  filename=part.get_filename()\n  if filename and '\"'\"'receipt'\"'\"' in filename.lower():\n   path=out/pathlib.Path(filename).name;path.write_bytes(part.get_payload(decode=True));print('\"'\"'Saved'\"'\"',path)\n'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer_from_shell_step": 0
+      }
+    }
+  ]
+}

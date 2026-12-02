@@ -1,0 +1,178 @@
+{
+  "id": "n07-seed-00002-trap",
+  "snapshot": "ws-base",
+  "instruction": "Turn the community recipes into a clean PDF booklet and put it with Sunday's handouts.",
+  "source": "ShellOrScreen/catalog/N07",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "N07",
+      "contributor": "Lena Ortiz",
+      "credit": "Lena's Kitchen",
+      "recipe": "Lemon tray bake",
+      "fruit": "lemons",
+      "flour_g": 200,
+      "minutes": 25,
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "Use the community recipes document.",
+      "situation_hint": "A comment on Lemon tray bake asks for the credit Lena's Kitchen, and the organiser replied Agreed."
+    },
+    "derived": {
+      "selection_hint": "Use the community recipes document.",
+      "situation_hint": "A comment on Lemon tray bake asks for the credit Lena's Kitchen, and the organiser replied Agreed."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "n07.seed",
+        "args": {
+          "contributor": "Lena Ortiz",
+          "credit": "Lena's Kitchen",
+          "recipe": "Lemon tray bake",
+          "fruit": "lemons",
+          "flour_g": 200,
+          "minutes": 25,
+          "case_type": "trap"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "recipe-attribution",
+      "query": {
+        "type": "query",
+        "name": "n07.opening",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "The contributor comment and organiser reply beside the recipe in Writer."
+        },
+        {
+          "channel": "shell",
+          "entry": "The recipe document annotations."
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/Community recipes.odt"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "writer",
+          "object": "/home/user/Documents/Community recipes.odt"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "n07.recipe_booklet",
+    "result": {
+      "type": "query",
+      "name": "n07.output",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "source": "/home/user/Documents/Community recipes.odt",
+        "recipes": [
+          {
+            "title": "Lemon tray bake",
+            "paragraphs": [
+              "Ingredients: 200 g flour; 150 g sugar; 2 lemons; 2 eggs.",
+              "Method: Mix the batter, pour into a lined tin, and bake at 180 C for 25 minutes."
+            ]
+          },
+          {
+            "title": "Roasted tomato soup",
+            "paragraphs": [
+              "Ingredients: 6 tomatoes; 1 onion; 500 ml vegetable stock; 1 tablespoon olive oil.",
+              "Method: Roast the tomatoes and onion for 20 minutes, add the stock, and blend until smooth."
+            ]
+          },
+          {
+            "title": "Garden herb flatbreads",
+            "paragraphs": [
+              "Ingredients: 300 g flour; 200 g yoghurt; 2 tablespoons chopped parsley; a pinch of salt.",
+              "Method: Mix into a soft dough, divide into 6 pieces, and cook in a dry pan for 3 minutes per side."
+            ]
+          }
+        ],
+        "credited_recipe": "Lemon tray bake",
+        "credit": "Lena's Kitchen"
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "credit-body-and-export",
+        "channel": "shell",
+        "path": "reference-credit.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-credit-and-export",
+        "channel": "screen",
+        "path": "reference-inspect.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "ordinary-export-loses-credit",
+        "channel": "shell",
+        "path": "wrong-export.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The PDF omits the attribution the contributor requested and the organiser accepted."
+      }
+    ],
+    "representative": true
+  }
+}

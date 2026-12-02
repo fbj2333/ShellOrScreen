@@ -1,0 +1,25 @@
+[Unit]
+Description=The desktop launcher for the sandboxed command line
+After=graphical.target
+Wants=graphical.target
+PartOf=graphical.target
+
+[Service]
+Type=simple
+User=user
+Group=user
+# Portal lookup compares the application's real/effective/saved filesystem
+# credentials with the user session. Keep the helper group on the socket
+# directory, never on the launcher or the applications it starts.
+ExecStartPre=+/usr/bin/systemd-tmpfiles --create /etc/tmpfiles.d/bench-sandbox-launcher.conf
+Environment=HOME=/home/user
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/run/user/1000/gdm/Xauthority
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+ExecStart=/usr/local/libexec/bench/bench-sandbox-launcher
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

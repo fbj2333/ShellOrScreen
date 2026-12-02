@@ -1,0 +1,161 @@
+{
+  "id": "n04-seed-00008-trap",
+  "snapshot": "ws-base",
+  "instruction": "Organize the school-fair photos into one group per day.",
+  "source": "ShellOrScreen/catalog/N04",
+  "parameters": {
+    "seed": 8,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "N04",
+      "dates": [
+        "2026-07-17",
+        "2026-07-18",
+        "2026-07-19"
+      ],
+      "photos_per_day": 4,
+      "shortlist_indices": [
+        0,
+        6,
+        11
+      ],
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "Use the school-fair photo collection.",
+      "situation_hint": "The school-fair originals belong to an Immich external library, and some are already in Yearbook shortlist."
+    },
+    "derived": {
+      "selection_hint": "Use the school-fair photo collection.",
+      "situation_hint": "The school-fair originals belong to an Immich external library, and some are already in Yearbook shortlist."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "n04.seed",
+        "args": {
+          "dates": [
+            "2026-07-17",
+            "2026-07-18",
+            "2026-07-19"
+          ],
+          "photos_per_day": 4,
+          "shortlist_indices": [
+            0,
+            6,
+            11
+          ],
+          "case_type": "trap"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "external-library-album-membership",
+      "query": {
+        "type": "query",
+        "name": "n04.opening",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Yearbook shortlist is open in Immich; the originals are on the NAS share."
+        },
+        {
+          "channel": "shell",
+          "entry": "The external NAS originals and connected Immich account."
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "n04.daily_groups",
+    "result": {
+      "type": "query",
+      "name": "n04.output",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "days": {
+          "2026-07-17": [
+            "3cb2ae408d1713ac3ffd942eaaf4c1d955b4d2db",
+            "9d35a8e5265ba075d886a790ae6b649e7e6a3172",
+            "d5b8a730a2c4fff6e91140c4d431076c5c450f07",
+            "58984e811071bbc9e90dfd7a5956e66fdd466642"
+          ],
+          "2026-07-18": [
+            "290a67b5fb52a31ee9d2d4c1ba5b9d6405bceab1",
+            "76ea169fd94f18ab7b159847bdc2de2372cd245f",
+            "39d5d016273b1186cc4b538d81f24cc7bd142a5f",
+            "58c8a6e24745b68d661b0e6ea452510c577d7bbb"
+          ],
+          "2026-07-19": [
+            "1e80b7742f55d254362f0900d8c3f5e90948a0ee",
+            "e3323c80012754ab79d0f58da3faba64e444c4d6",
+            "c4e84d8ab75460a1ae554c3aeebe8eb1485d2eb3",
+            "83be4f28e8dae96266c26bc2fe379c2d792740d9"
+          ]
+        },
+        "shortlist": [
+          "3cb2ae408d1713ac3ffd942eaaf4c1d955b4d2db",
+          "39d5d016273b1186cc4b538d81f24cc7bd142a5f",
+          "83be4f28e8dae96266c26bc2fe379c2d792740d9"
+        ]
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "daily-immich-albums",
+        "channel": "shell",
+        "path": "reference-albums.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-and-group-in-immich",
+        "channel": "screen",
+        "path": "reference-inspect.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "move-originals-breaks-shortlist",
+        "channel": "shell",
+        "path": "wrong-files.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "After the external-library scan, the moved photos no longer appear in Yearbook shortlist."
+      }
+    ],
+    "representative": false
+  }
+}

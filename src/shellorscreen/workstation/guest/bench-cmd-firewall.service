@@ -1,0 +1,14 @@
+[Unit]
+Description=Egress policy for /bench-cmd.slice (the command line)
+DefaultDependencies=no
+After=local-fs.target sysinit.target
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bench-cmd-firewall
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

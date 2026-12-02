@@ -1,0 +1,6 @@
+#!/bin/sh
+case " $* " in
+    *main.py*|*osworld*|*clipboard-bridge*|*bench-grader*)
+        echo "pkill: protected benchmark helper" >&2; exit 1 ;;
+esac
+exec /usr/bin/sudo -n -u user /usr/bin/pkill "$@"

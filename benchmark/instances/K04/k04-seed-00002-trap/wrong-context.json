@@ -1,0 +1,24 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "grep ' ERROR ' /home/user/logs/import-00002/nightly-import.log > /home/user/logs/import-00002/error-report.txt"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "printf %s '2026-10-20T02:03:02 INFO batch item 03 complete\n2026-10-20T02:04:02 ERROR E112 source checksum mismatch\n2026-10-20T02:05:02 INFO batch item 05 complete\n' >> /home/user/logs/import-00002/error-report.txt"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

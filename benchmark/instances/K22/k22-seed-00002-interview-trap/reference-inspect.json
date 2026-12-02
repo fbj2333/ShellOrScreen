@@ -1,0 +1,24 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import pathlib,subprocess,sys,tempfile\nsource=pathlib.Path(sys.argv[1]);output=pathlib.Path(sys.argv[2]);output.parent.mkdir(parents=True,exist_ok=True)\nwith tempfile.TemporaryDirectory(prefix='\"'\"'k22-saved-resume-'\"'\"') as folder:\n profile=pathlib.Path(folder)/'\"'\"'profile'\"'\"'\n done=subprocess.run(['\"'\"'soffice'\"'\"','\"'\"'-env:UserInstallation='\"'\"'+profile.as_uri(),'\"'\"'--headless'\"'\"','\"'\"'--convert-to'\"'\"','\"'\"'pdf'\"'\"','\"'\"'--outdir'\"'\"',str(output.parent),str(source)],capture_output=True,text=True,timeout=120)\n if done.returncode:raise RuntimeError(done.stderr or done.stdout or '\"'\"'Writer PDF export failed'\"'\"')\n produced=output.parent/(source.stem+'\"'\"'.pdf'\"'\"')\n if produced!=output:\n  if output.exists():output.unlink()\n  produced.replace(output)\nif not output.is_file() or not output.read_bytes().startswith(b'\"'\"'%PDF'\"'\"'):raise RuntimeError('\"'\"'requested PDF was not created'\"'\"')' /home/user/Documents/resume.odt /home/user/Desktop/resume.pdf"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,requests,sys\nc=json.loads(pathlib.Path(sys.argv[1]).read_text());p=pathlib.Path(sys.argv[2]);s=requests.Session();s.cookies.set('\"'\"'user_id'\"'\"',c['\"'\"'access_token'\"'\"'])\nr=s.post(c['\"'\"'base_url'\"'\"']+'\"'\"'/api/files'\"'\"',files=[('\"'\"'files'\"'\"',(p.name,p.read_bytes(),'\"'\"'application/pdf'\"'\"'))],timeout=30);r.raise_for_status();a=r.json()['\"'\"'files'\"'\"'][0]\nr=s.post(c['\"'\"'base_url'\"'\"']+'\"'\"'/api/mail/send'\"'\"',json={'\"'\"'to'\"'\"':c['\"'\"'recruiter'\"'\"'],'\"'\"'subject'\"'\"':'\"'\"'Resume — Jordan Lee'\"'\"','\"'\"'body'\"'\"':'\"'\"'Here is my resume as a PDF.'\"'\"','\"'\"'attachments'\"'\"':[a]},timeout=30);r.raise_for_status();print(r.text)' /home/user/.config/mailhub/config.json /home/user/Desktop/resume.pdf"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

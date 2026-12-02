@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import csv,json,pathlib,sys\nsource,output=sys.argv[1:];rows=list(csv.DictReader(open(source,newline='\"'\"''\"'\"',encoding='\"'\"'utf-8-sig'\"'\"')))\nbase=['\"'\"'event_id'\"'\"','\"'\"'occurred_at'\"'\"','\"'\"'user_id'\"'\"','\"'\"'event'\"'\"'];keys=sorted({k for r in rows for k in json.loads(r['\"'\"'meta'\"'\"'])})\nwith open(output,'\"'\"'w'\"'\"',newline='\"'\"''\"'\"',encoding='\"'\"'utf-8'\"'\"') as f:\n w=csv.DictWriter(f,fieldnames=base+keys);w.writeheader()\n for row in rows:\n  m=json.loads(row['\"'\"'meta'\"'\"']);w.writerow({**{k:row[k] for k in base},**m})' /home/user/Downloads/events-2026-09.csv /home/user/Downloads/events-2026-09-flat.csv"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

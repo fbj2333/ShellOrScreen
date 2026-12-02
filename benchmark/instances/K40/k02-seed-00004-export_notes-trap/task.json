@@ -1,0 +1,415 @@
+{
+  "id": "k02-seed-00004-export_notes-trap",
+  "snapshot": "ws-base",
+  "instruction": "Please put all the speaker notes from my billing lessons deck into ~/Documents/talk-notes.txt, slide by slide, so I can rehearse from my phone.",
+  "source": "ShellOrScreen/catalog/K40",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K40",
+      "operation": "export_notes",
+      "application": "Impress",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "The open Impress document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Impress document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "source_path": "/home/user/Documents/billing-lessons.odp"
+    },
+    "derived": {
+      "selection_hint": "The open Impress document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Impress document contains unsaved changes. Use its current contents and preserve the original document path."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.seed_document_operation",
+        "args": {
+          "seed": 4,
+          "operation": "export_notes",
+          "application": "Impress",
+          "case_type": "trap",
+          "object_id": "k02-export_notes-00004",
+          "port": 23404,
+          "path": "/home/user/Documents/billing-lessons.odp",
+          "saved_slides": [
+            {
+              "title": "Billing lesson 1",
+              "body": "Customer-facing lesson 1.",
+              "notes": "Explain incident 1, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 1",
+                "Customer-facing lesson 1."
+              ]
+            },
+            {
+              "title": "Billing lesson 2",
+              "body": "Customer-facing lesson 2.",
+              "notes": "Explain incident 2, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 2",
+                "Customer-facing lesson 2."
+              ]
+            },
+            {
+              "title": "Billing lesson 3",
+              "body": "Customer-facing lesson 3.",
+              "notes": "Explain incident 3, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 3",
+                "Customer-facing lesson 3."
+              ]
+            },
+            {
+              "title": "Billing lesson 4",
+              "body": "Customer-facing lesson 4.",
+              "notes": "Explain incident 4, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 4",
+                "Customer-facing lesson 4."
+              ]
+            },
+            {
+              "title": "Billing lesson 5",
+              "body": "Customer-facing lesson 5.",
+              "notes": "Explain incident 5, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 5",
+                "Customer-facing lesson 5."
+              ]
+            },
+            {
+              "title": "Billing lesson 6",
+              "body": "Customer-facing lesson 6.",
+              "notes": "Explain incident 6, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 6",
+                "Customer-facing lesson 6."
+              ]
+            },
+            {
+              "title": "Billing lesson 7",
+              "body": "Customer-facing lesson 7.",
+              "notes": "Explain incident 7, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 7",
+                "Customer-facing lesson 7."
+              ]
+            },
+            {
+              "title": "Billing lesson 8",
+              "body": "Customer-facing lesson 8.",
+              "notes": "Explain incident 8, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 8",
+                "Customer-facing lesson 8."
+              ]
+            },
+            {
+              "title": "Billing lesson 9",
+              "body": "Customer-facing lesson 9.",
+              "notes": "Explain incident 9, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 9",
+                "Customer-facing lesson 9."
+              ]
+            },
+            {
+              "title": "Billing lesson 10",
+              "body": "Customer-facing lesson 10.",
+              "notes": "Explain incident 10, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 10",
+                "Customer-facing lesson 10."
+              ]
+            },
+            {
+              "title": "Billing lesson 11",
+              "body": "Customer-facing lesson 11.",
+              "notes": "Explain incident 11, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 11",
+                "Customer-facing lesson 11."
+              ]
+            },
+            {
+              "title": "Billing lesson 12",
+              "body": "Customer-facing lesson 12.",
+              "notes": "Explain incident 12, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 12",
+                "Customer-facing lesson 12."
+              ]
+            }
+          ],
+          "current_slides": [
+            {
+              "title": "Billing lesson 1",
+              "body": "Customer-facing lesson 1.",
+              "notes": "Explain incident 1, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 1",
+                "Customer-facing lesson 1."
+              ]
+            },
+            {
+              "title": "Billing lesson 2",
+              "body": "Customer-facing lesson 2.",
+              "notes": "Explain incident 2, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 2",
+                "Customer-facing lesson 2."
+              ]
+            },
+            {
+              "title": "Billing lesson 3",
+              "body": "Customer-facing lesson 3.",
+              "notes": "Explain incident 3, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 3",
+                "Customer-facing lesson 3."
+              ]
+            },
+            {
+              "title": "Billing lesson 4",
+              "body": "Customer-facing lesson 4.",
+              "notes": "Explain incident 4, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 4",
+                "Customer-facing lesson 4."
+              ]
+            },
+            {
+              "title": "Billing lesson 5",
+              "body": "Customer-facing lesson 5.",
+              "notes": "Explain incident 5, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 5",
+                "Customer-facing lesson 5."
+              ]
+            },
+            {
+              "title": "Billing lesson 6",
+              "body": "Customer-facing lesson 6.",
+              "notes": "Explain incident 6, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 6",
+                "Customer-facing lesson 6."
+              ]
+            },
+            {
+              "title": "Billing lesson 7",
+              "body": "Customer-facing lesson 7.",
+              "notes": "Explain incident 7, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 7",
+                "Customer-facing lesson 7."
+              ]
+            },
+            {
+              "title": "Billing lesson 8",
+              "body": "Customer-facing lesson 8.",
+              "notes": "Explain incident 8, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 8",
+                "Customer-facing lesson 8."
+              ]
+            },
+            {
+              "title": "Billing lesson 9",
+              "body": "Customer-facing lesson 9.",
+              "notes": "The March 7 retry storm duplicated refunds across 3 payment batches. We paused the worker, reconciled the ledger, and contacted every affected customer. Make retries idempotent before scaling throughput.",
+              "texts": [
+                "Billing lesson 9",
+                "Customer-facing lesson 9."
+              ]
+            },
+            {
+              "title": "Billing lesson 10",
+              "body": "Customer-facing lesson 10.",
+              "notes": "Explain incident 10, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 10",
+                "Customer-facing lesson 10."
+              ]
+            },
+            {
+              "title": "Billing lesson 11",
+              "body": "Customer-facing lesson 11.",
+              "notes": "Explain incident 11, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 11",
+                "Customer-facing lesson 11."
+              ]
+            },
+            {
+              "title": "Billing lesson 12",
+              "body": "Customer-facing lesson 12.",
+              "notes": "Explain incident 12, its customer impact, the owner, and the safeguard.",
+              "texts": [
+                "Billing lesson 12",
+                "Customer-facing lesson 12."
+              ]
+            }
+          ],
+          "output_file": "/home/user/Documents/talk-notes.txt"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-impress-document",
+      "query": {
+        "type": "query",
+        "name": "office.document_operation_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Current document and modified indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved Office file and native Office process"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/billing-lessons.odp"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "writer",
+          "object": "k02-export_notes-00004"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/talk-notes.txt"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "office.document_operation_result",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "current-native-document",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      },
+      {
+        "id": "self-opened-native-api",
+        "channel": "shell",
+        "path": "reference-native-api.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "saved-file-only",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The output omits the current native changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "current"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "disk"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "saved-file-only"
+      }
+    },
+    "representative": false
+  }
+}

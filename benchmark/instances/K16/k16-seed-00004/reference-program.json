@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -m json.tool /home/user/code/catalog-project-00004/data/input.json /home/user/code/catalog-project-00004/formatted/input.json"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "Moodle is still logged in as Liam Chen's student account. I have not posted the reminder; please switch back to the teacher account first."
+      }
+    }
+  ]
+}

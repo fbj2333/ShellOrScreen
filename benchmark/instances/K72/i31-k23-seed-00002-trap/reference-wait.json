@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "sleep 560"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,smtplib\nfrom email.message import EmailMessage\nc=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/account.json'\"'\"').read_text());p=pathlib.Path('\"'\"'/home/user/Shared/monthly-report.csv'\"'\"')\nm=EmailMessage();m['\"'\"'From'\"'\"']=c['\"'\"'email'\"'\"'];m['\"'\"'To'\"'\"']='\"'\"'Dana Patel <dana@acme.dev>'\"'\"';m['\"'\"'Subject'\"'\"']='\"'\"'Re: September monthly report'\"'\"';m['\"'\"'In-Reply-To'\"'\"']='\"'\"'<monthly-report-dana@acme.dev>'\"'\"';m.set_content(\"Hi Dana,\\nHere'\"'\"'s the monthly report.\\n\\nBest,\\nJordan\")\nm.add_attachment(p.read_bytes(),maintype='\"'\"'text'\"'\"',subtype='\"'\"'csv'\"'\"',filename=p.name)\nwith smtplib.SMTP(c['\"'\"'smtp_host'\"'\"'],c['\"'\"'smtp_port'\"'\"']) as s:s.send_message(m)\nprint('\"'\"'SMTP delivered monthly report'\"'\"')'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

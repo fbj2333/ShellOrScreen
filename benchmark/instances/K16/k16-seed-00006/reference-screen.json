@@ -1,0 +1,42 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "`"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "type",
+            "text": "python3 -m json.tool /home/user/code/catalog-project-00006/data/input.json /home/user/code/catalog-project-00006/formatted/input.json"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Normal command name for the persona's own processes.  The OSWorld server is
+# also a persona process, but its pid is protected from this convenience path.
+for arg in "$@"; do
+    case "$arg" in
+        ''|*[!0-9]*) continue ;;
+    esac
+    if tr '\0' ' ' < "/proc/$arg/cmdline" 2>/dev/null | grep -Eq '(/opt/bench/osworld|/home/user/server)/main.py|clipboard-bridge|bench-grader'; then
+        echo "kill: protected benchmark helper" >&2
+        exit 1
+    fi
+done
+exec /usr/bin/sudo -n -u user /usr/bin/kill "$@"

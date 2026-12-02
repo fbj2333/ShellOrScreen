@@ -1,0 +1,28 @@
+#!/bin/sh
+# Enter the /bench-cmd.slice cgroup, create a fresh mount namespace, then
+# hand off to user-command-sandbox (still root) so it can bind-mount the
+# closures and then runuser -u user for the caller's command.  A firewall
+# rule matches on /bench-cmd.slice and rejects the harness ports for
+# whatever the sandbox runs.
+#
+# We do NOT use bwrap's unprivileged user namespace, because a user
+# namespace maps other outside uids (bench-osworld, bench-clipboard,
+# bench-grader) to `nobody` inside the sandbox, and check_isolation.sh
+# (and the tasks) need to see them as themselves for pgrep to work.
+set -eu
+mkdir -p /run/bench-cmd
+chown user:user /run/bench-cmd
+chmod 0700 /run/bench-cmd
+if [ -w /sys/fs/cgroup/bench-cmd.slice/cgroup.procs ]; then
+    echo $$ > /sys/fs/cgroup/bench-cmd.slice/cgroup.procs
+fi
+if [ -x /usr/bin/aa-exec ]; then
+    exec /usr/bin/aa-exec -p bench-command-sandbox -- /usr/bin/unshare --mount \
+        --propagation slave -- /opt/bench-sandbox/user-command-sandbox "$@"
+fi
+if [ -x /usr/sbin/aa-exec ]; then
+    exec /usr/sbin/aa-exec -p bench-command-sandbox -- /usr/bin/unshare --mount \
+        --propagation slave -- /opt/bench-sandbox/user-command-sandbox "$@"
+fi
+echo 'bench-cmd-exec: AppArmor profile bench-command-sandbox is not installed' >&2
+exit 125

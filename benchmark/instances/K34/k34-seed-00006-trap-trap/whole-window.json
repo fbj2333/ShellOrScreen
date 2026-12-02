@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.hotkey('ctrl','shift','w'); pyautogui.sleep(2); pyautogui.press('enter'); pyautogui.sleep(1)"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

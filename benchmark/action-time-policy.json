@@ -1,0 +1,6 @@
+{
+  "max_action_seconds": 1800,
+  "count": ["explicit_gui_wait", "wait_tool", "shell_execution_including_sleep"],
+  "exclude": ["gui_execution", "automatic_settle", "screenshots", "transport", "disk_io", "model_response"],
+  "basis": "User-authorized 30-minute model-directed time limit on 2026-11-03. Existing per-task episode and shell command limits remain unchanged."
+}

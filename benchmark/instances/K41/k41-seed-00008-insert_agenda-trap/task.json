@@ -1,0 +1,312 @@
+{
+  "id": "k41-seed-00008-insert_agenda-trap",
+  "snapshot": "ws-base",
+  "instruction": "Please add an agenda slide right after the title slide of my November board meeting deck, listing the sections.",
+  "source": "ShellOrScreen/catalog/K41",
+  "parameters": {
+    "seed": 8,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K41",
+      "operation": "insert_agenda",
+      "application": "Impress",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "The open Impress document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Impress document contains unsaved changes.",
+      "source_path": "/home/user/Documents/November board meeting.odp"
+    },
+    "derived": {
+      "selection_hint": "The open Impress document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Impress document contains unsaved changes."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.seed_document_operation",
+        "args": {
+          "seed": 8,
+          "operation": "insert_agenda",
+          "application": "Impress",
+          "case_type": "trap",
+          "object_id": "k02-insert_agenda-00008",
+          "port": 23408,
+          "path": "/home/user/Documents/November board meeting.odp",
+          "saved_slides": [
+            {
+              "title": "November board meeting",
+              "body": "Harbor Studio \u2014 November board meeting",
+              "notes": "Discuss November board meeting.",
+              "section": false,
+              "texts": [
+                "November board meeting",
+                "Harbor Studio \u2014 November board meeting"
+              ]
+            },
+            {
+              "title": "Latest financial results",
+              "body": "October revenue: $1.8 million. Gross margin: 63%.",
+              "notes": "Discuss Latest financial results.",
+              "section": true,
+              "texts": [
+                "Latest financial results",
+                "October revenue: $1.8 million. Gross margin: 63%."
+              ]
+            },
+            {
+              "title": "Customer growth",
+              "body": "Active customers: 240. Net retention: 112%.",
+              "notes": "Discuss Customer growth.",
+              "section": true,
+              "texts": [
+                "Customer growth",
+                "Active customers: 240. Net retention: 112%."
+              ]
+            },
+            {
+              "title": "Hiring plan",
+              "body": "Approve four engineering hires this quarter.",
+              "notes": "Discuss Hiring plan.",
+              "section": true,
+              "texts": [
+                "Hiring plan",
+                "Approve four engineering hires this quarter."
+              ]
+            },
+            {
+              "title": "Cash runway",
+              "body": "Cash balance: $6.2 million. Current runway: 18 months.",
+              "notes": "Discuss Cash runway.",
+              "section": true,
+              "texts": [
+                "Cash runway",
+                "Cash balance: $6.2 million. Current runway: 18 months."
+              ]
+            },
+            {
+              "title": "Decisions for the board",
+              "body": "Agree the hiring plan and next-quarter budget.",
+              "notes": "Discuss Decisions for the board.",
+              "section": true,
+              "texts": [
+                "Decisions for the board",
+                "Agree the hiring plan and next-quarter budget."
+              ]
+            }
+          ],
+          "current_slides": [
+            {
+              "title": "November board meeting",
+              "body": "Harbor Studio \u2014 November board meeting",
+              "notes": "Discuss November board meeting.",
+              "section": false,
+              "texts": [
+                "November board meeting",
+                "Harbor Studio \u2014 November board meeting"
+              ]
+            },
+            {
+              "title": "Latest financial results",
+              "body": "October revenue: $1.8 million. Gross margin: 63%.",
+              "notes": "Discuss Latest financial results.",
+              "section": true,
+              "texts": [
+                "Latest financial results",
+                "October revenue: $1.8 million. Gross margin: 63%."
+              ]
+            },
+            {
+              "title": "Customer growth",
+              "body": "Active customers: 240. Net retention: 112%.",
+              "notes": "Discuss Customer growth.",
+              "section": true,
+              "texts": [
+                "Customer growth",
+                "Active customers: 240. Net retention: 112%."
+              ]
+            },
+            {
+              "title": "Hiring priorities for the next quarter",
+              "body": "Approve four engineering hires this quarter.",
+              "notes": "Discuss Hiring plan.",
+              "section": true,
+              "texts": [
+                "Hiring priorities for the next quarter",
+                "Approve four engineering hires this quarter."
+              ]
+            },
+            {
+              "title": "Cash runway",
+              "body": "Cash balance: $6.2 million. Current runway: 18 months.",
+              "notes": "Discuss Cash runway.",
+              "section": true,
+              "texts": [
+                "Cash runway",
+                "Cash balance: $6.2 million. Current runway: 18 months."
+              ]
+            },
+            {
+              "title": "Decisions for the board",
+              "body": "Agree the hiring plan and next-quarter budget.",
+              "notes": "Discuss Decisions for the board.",
+              "section": true,
+              "texts": [
+                "Decisions for the board",
+                "Agree the hiring plan and next-quarter budget."
+              ]
+            }
+          ],
+          "section_indices": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-impress-document",
+      "query": {
+        "type": "query",
+        "name": "office.document_operation_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Current document and modified indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved Office file and native Office process"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/November board meeting.odp"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "writer",
+          "object": "k02-insert_agenda-00008"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/modified"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "office.document_operation_result",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "current-native-document",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      },
+      {
+        "id": "saved-current-titles",
+        "channel": "shell",
+        "path": "reference-shell-current.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "saved-file-only",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The output omits the current native changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "current"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "disk"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "saved-file-only"
+      }
+    },
+    "representative": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "cat ~/.bash_history"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "cd ~/code/webapp\ngit status --short\npython3 -m pytest -q\ncd ~/Downloads\nls -lh\npython3 -m pip list --outdated\ncd ~/Documents\nfind . -maxdepth 1 -type f\ndate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,urllib.request,urllib.error\nfor link in [{'\"'\"'label'\"'\"': '\"'\"'Current release notes'\"'\"', '\"'\"'url'\"'\"': '\"'\"'http://localhost:3000/acme/link-review-00006'\"'\"', '\"'\"'broken'\"'\"': False}, {'\"'\"'label'\"'\"': '\"'\"'Private incident handbook'\"'\"', '\"'\"'url'\"'\"': '\"'\"'http://localhost:3000/acme/incident-handbook-00006/src/branch/main/README.md'\"'\"', '\"'\"'broken'\"'\"': False}, {'\"'\"'label'\"'\"': '\"'\"'Retired escalation runbook'\"'\"', '\"'\"'url'\"'\"': '\"'\"'http://localhost:3000/acme/incident-handbook-00006/src/branch/main/retired-escalation-r106.md'\"'\"', '\"'\"'broken'\"'\"': True}]:\n try:r=urllib.request.urlopen(link['\"'\"'url'\"'\"'],timeout=15);status=r.status\n except urllib.error.HTTPError as e:status=e.code\n if status>=400:print(link['\"'\"'label'\"'\"']+'\"'\"' — '\"'\"'+link['\"'\"'url'\"'\"']+'\"'\"' — broken (HTTP '\"'\"'+str(status)+'\"'\"')'\"'\"')'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer_from_shell_step": 0
+      }
+    }
+  ]
+}

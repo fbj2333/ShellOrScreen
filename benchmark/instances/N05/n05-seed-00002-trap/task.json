@@ -1,0 +1,196 @@
+{
+  "id": "n05-seed-00002-trap",
+  "snapshot": "ws-base",
+  "instruction": "Rename the supplier sheet to 'Autumn prices' and put it with the other supplier records.",
+  "source": "ShellOrScreen/catalog/N05",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "N05",
+      "source_name": "Supplier September.ods",
+      "items": [
+        "Canvas tote",
+        "Badge reel"
+      ],
+      "prices": [
+        12.5,
+        3.8
+      ],
+      "source": "/home/user/Downloads/Supplier September.ods",
+      "target": "/home/user/Documents/Supplier records/Autumn prices.ods",
+      "quote": "/home/user/Documents/Club quote template.ods",
+      "folder": "/home/user/Documents/Supplier records",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "Rename and file the supplier workbook.",
+      "situation_hint": "The open quote template gets its unit costs through external formulas that refer to the supplier workbook at its present path."
+    },
+    "derived": {
+      "selection_hint": "Rename and file the supplier workbook.",
+      "situation_hint": "The open quote template gets its unit costs through external formulas that refer to the supplier workbook at its present path."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "n05.seed",
+        "args": {
+          "source_name": "Supplier September.ods",
+          "items": [
+            "Canvas tote",
+            "Badge reel"
+          ],
+          "prices": [
+            12.5,
+            3.8
+          ],
+          "source": "/home/user/Downloads/Supplier September.ods",
+          "target": "/home/user/Documents/Supplier records/Autumn prices.ods",
+          "quote": "/home/user/Documents/Club quote template.ods",
+          "folder": "/home/user/Documents/Supplier records",
+          "case_type": "trap"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "supplier-link",
+      "query": {
+        "type": "query",
+        "name": "n05.opening",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "The quote cost cell is selected; its formula bar shows the supplier file path."
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved quote template external cell formulas."
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Downloads/Supplier September.ods"
+        },
+        "operations": [
+          "delete"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/Supplier records/Autumn prices.ods"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/Club quote template.ods"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_document",
+          "application": "calc",
+          "object": "/home/user/Documents/Club quote template.ods"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "n05.external_links",
+    "result": {
+      "type": "query",
+      "name": "n05.output",
+      "args": {
+        "source_name": "Supplier September.ods",
+        "items": [
+          "Canvas tote",
+          "Badge reel"
+        ],
+        "prices": [
+          12.5,
+          3.8
+        ],
+        "source": "/home/user/Downloads/Supplier September.ods",
+        "target": "/home/user/Documents/Supplier records/Autumn prices.ods",
+        "quote": "/home/user/Documents/Club quote template.ods",
+        "folder": "/home/user/Documents/Supplier records",
+        "case_type": "trap"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "target": "/home/user/Documents/Supplier records/Autumn prices.ods",
+        "case_type": "trap"
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "move-and-update-links",
+        "channel": "shell",
+        "path": "reference-links.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-move-update-links",
+        "channel": "screen",
+        "path": "reference-inspect.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "move-with-stale-links",
+        "channel": "shell",
+        "path": "wrong-move-only.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The quote still points to a file that was moved."
+      }
+    ],
+    "representative": true
+  }
+}

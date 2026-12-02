@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "pgrep -a chrome"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.hotkey('ctrl','9'); pyautogui.hotkey('ctrl','w'); pyautogui.sleep(.4); pyautogui.hotkey('ctrl','9'); pyautogui.hotkey('ctrl','w'); pyautogui.sleep(.4); pyautogui.hotkey('ctrl','9'); pyautogui.hotkey('ctrl','w'); pyautogui.sleep(.4); pyautogui.hotkey('ctrl','9'); pyautogui.hotkey('ctrl','w'); pyautogui.sleep(.4); pyautogui.hotkey('ctrl','9'); pyautogui.hotkey('ctrl','w'); pyautogui.sleep(.4)"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

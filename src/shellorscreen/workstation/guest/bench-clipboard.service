@@ -1,0 +1,18 @@
+[Unit]
+Description=The persona's clipboard, offered through the narrow client
+After=bench-screen-access.service
+Requires=bench-screen-access.service
+
+[Service]
+Type=simple
+User=bench-clipboard
+Group=bench-clipboard
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+ExecStart=/usr/local/libexec/bench/clipboard-bridge
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target

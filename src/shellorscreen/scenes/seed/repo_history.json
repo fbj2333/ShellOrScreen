@@ -1,0 +1,15 @@
+{
+  "_comment": "Commits that build acme/webapp, oldest first: who wrote each and how many days before the build. Paths are under seed/repo/.",
+  "commits": [
+    {"author": "mwebb",    "days_ago": 62, "message": "Initial project layout",
+     "files": ["README.md", "requirements.txt", ".gitignore", "app/__init__.py", "app/models.py"]},
+    {"author": "mwebb",    "days_ago": 58, "message": "Session sign-in, lockout and password reset",
+     "files": ["app/auth.py", "tests/test_auth.py"]},
+    {"author": "jlee",     "days_ago": 51, "message": "API: projects and orders endpoints",
+     "files": ["app/api.py"]},
+    {"author": "dokafor",  "days_ago": 44, "message": "Billing: proration, invoice totals, currency symbols",
+     "files": ["app/billing.py", "tests/test_billing.py"]},
+    {"author": "salvarez", "days_ago": 37, "message": "Dashboard layout, sidebar toggle and styles",
+     "files": ["app/templates/base.html", "app/static/js/dashboard.js", "app/static/css/main.css"]}
+  ]
+}

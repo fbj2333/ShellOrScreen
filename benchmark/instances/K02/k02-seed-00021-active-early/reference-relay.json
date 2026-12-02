@@ -1,0 +1,43 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "c"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import html,json,pathlib,subprocess,sys,tempfile\nrecipients_path,out_dir,mode=sys.argv[1:];out=pathlib.Path(out_dir);out.mkdir(parents=True,exist_ok=True)\nfor item in out.iterdir():\n if item.is_file():item.unlink()\ntemplate=subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"','\"'\"'-o'\"'\"'],check=True,capture_output=True,text=True,timeout=10).stdout\nrows=json.loads(pathlib.Path(recipients_path).read_text())\nletters=[template.replace('\"'\"'{name}'\"'\"',row['\"'\"'name'\"'\"']).replace('\"'\"'{address}'\"'\"',row['\"'\"'address'\"'\"']) for row in rows]\nif mode=='\"'\"'text'\"'\"':\n for index,value in enumerate(letters,1):(out/f'\"'\"'merged-output-{index}.letter'\"'\"').write_text(value,encoding='\"'\"'utf-8'\"'\"')\nelse:\n with tempfile.TemporaryDirectory(prefix='\"'\"'catalog-writer-merge-'\"'\"') as folder:\n  scratch=pathlib.Path(folder);sources=[]\n  for index,value in enumerate(letters,1):\n   source=scratch/f'\"'\"'writer-export-{index}.html'\"'\"';source.write_text('\"'\"'<html><body>'\"'\"'+'\"'\"''\"'\"'.join('\"'\"'<p>'\"'\"'+html.escape(line)+'\"'\"'</p>'\"'\"' for line in value.splitlines())+'\"'\"'</body></html>'\"'\"',encoding='\"'\"'utf-8'\"'\"');sources.append(source)\n  profile=scratch/'\"'\"'profile'\"'\"';done=subprocess.run(['\"'\"'soffice'\"'\"','\"'\"'-env:UserInstallation='\"'\"'+profile.as_uri(),'\"'\"'--headless'\"'\"','\"'\"'--convert-to'\"'\"','\"'\"'txt:Text'\"'\"','\"'\"'--outdir'\"'\"',str(out),*[str(item) for item in sources]],capture_output=True,text=True,timeout=120)\n  if done.returncode:raise RuntimeError(done.stderr or done.stdout or '\"'\"'Writer export failed'\"'\"')\n  if len(list(out.iterdir()))!=len(rows):raise RuntimeError('\"'\"'Writer did not export one document per recipient'\"'\"')' /home/user/Documents/hr-00021/recipients.json /home/user/Documents/hr-00021/letters text"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

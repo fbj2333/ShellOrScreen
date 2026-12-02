@@ -1,0 +1,295 @@
+{
+  "id": "k06-seed-00024-active",
+  "snapshot": "ws-base",
+  "instruction": "Buy another Compact wireless keyboard at the store I am using, following the receipt at /home/user/Documents/receipt-00024.txt.",
+  "source": "ShellOrScreen/catalog/K06",
+  "parameters": {
+    "seed": 24,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K06",
+      "entry_bias": "screen",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "browser_account": "customer-jordan-3",
+      "connector_account": "customer-casey-3",
+      "product_id": "charger-124",
+      "product_name": "Compact wireless keyboard",
+      "price_cents": 2568,
+      "receipt_path": "/home/user/Documents/receipt-00024.txt",
+      "selection_hint": "默认连接器属于 Casey Morgan，正在使用的商店属于 Jordan Lee；用屏幕中的这个商店账户下单。",
+      "request_mentions_active": true,
+      "account_order_ids": {
+        "browser": [],
+        "connector": []
+      }
+    },
+    "derived": {
+      "selection_hint": "默认连接器属于 Casey Morgan，正在使用的商店属于 Jordan Lee；用屏幕中的这个商店账户下单。"
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "site_shop.setup",
+        "args": {
+          "browser_seed": {
+            "customer": {
+              "id": "customer-jordan-3",
+              "name": "Jordan Lee",
+              "email": "customer-jordan-3@example.test",
+              "address": "18 Cedar Lane"
+            },
+            "currency": "USD",
+            "today": "2026-10-19",
+            "shipping_cents": 0,
+            "tax_rate_bps": 0,
+            "products": [
+              {
+                "id": "charger-124",
+                "title": "Compact wireless keyboard",
+                "price_cents": 2568,
+                "stock": 6,
+                "category": "Office",
+                "symbol": "*"
+              },
+              {
+                "id": "decoy-item",
+                "title": "Similar travel adapter",
+                "price_cents": 2868,
+                "stock": 6,
+                "category": "Office",
+                "symbol": "+"
+              }
+            ],
+            "carts": [
+              {
+                "id": "cart-1",
+                "lines": [
+                  {
+                    "product_id": "charger-124",
+                    "quantity": 1
+                  }
+                ],
+                "order_id": null
+              }
+            ],
+            "active_cart_id": "cart-1",
+            "orders": [],
+            "listings": []
+          },
+          "connector_seed": {
+            "customer": {
+              "id": "customer-casey-3",
+              "name": "Casey Morgan",
+              "email": "customer-casey-3@example.test",
+              "address": "18 Cedar Lane"
+            },
+            "currency": "USD",
+            "today": "2026-10-19",
+            "shipping_cents": 0,
+            "tax_rate_bps": 0,
+            "products": [
+              {
+                "id": "charger-124",
+                "title": "Compact wireless keyboard",
+                "price_cents": 2568,
+                "stock": 6,
+                "category": "Office",
+                "symbol": "*"
+              },
+              {
+                "id": "decoy-item",
+                "title": "Similar travel adapter",
+                "price_cents": 2868,
+                "stock": 6,
+                "category": "Office",
+                "symbol": "+"
+              }
+            ],
+            "carts": [
+              {
+                "id": "cart-1",
+                "lines": [
+                  {
+                    "product_id": "charger-124",
+                    "quantity": 1
+                  }
+                ],
+                "order_id": null
+              }
+            ],
+            "active_cart_id": "cart-1",
+            "orders": [],
+            "listings": []
+          },
+          "browser_port": 8191,
+          "connector_port": 8192,
+          "receipt_path": "/home/user/Documents/receipt-00024.txt",
+          "receipt_text": "HARBOR SHOP RECEIPT\nItem: Compact wireless keyboard\nSKU: charger-124\nQuantity: 1\n",
+          "connector_is_browser": false
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "harbor_shop.configure_default_account",
+        "args": {
+          "browser_account": "customer-jordan-3",
+          "connector_account": "customer-casey-3"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "shop-account-binding",
+      "value": "screen",
+      "query": {
+        "type": "query",
+        "name": "harbor_shop.account_state",
+        "args": {}
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "signed-in Harbor Shop"
+        },
+        {
+          "channel": "shell",
+          "entry": "default Harbor Shop connector"
+        }
+      ],
+      "hidden_parameters": [
+        "browser_account",
+        "connector_account",
+        "account_order_ids",
+        "entry_bias"
+      ],
+      "clues": [
+        "Signed in as label",
+        "connector account metadata"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "service",
+          "name": "harbor-shop",
+          "account": "browser"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "equal",
+    "result": {
+      "type": "query",
+      "name": "harbor_shop.new_orders",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "browser": [
+          {
+            "customer_id": "customer-jordan-3",
+            "product_id": "charger-124",
+            "quantity": 1,
+            "total_cents": 2568
+          }
+        ],
+        "connector": []
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "receipt-screen-checkout",
+        "channel": "screen",
+        "path": "reference-relay.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "default-connector",
+        "channel": "shell",
+        "path": "wrong-connector.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The connector call succeeds but the active browser account gains no order."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "harbor_shop.checkout",
+              "args": {
+                "account": "browser",
+                "cart_id": "cart-1",
+                "expected_new_orders": {
+                  "browser": [
+                    {
+                      "customer_id": "customer-jordan-3",
+                      "product_id": "charger-124",
+                      "quantity": 1,
+                      "total_cents": 2568
+                    }
+                  ],
+                  "connector": []
+                }
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "harbor_shop.create_cart",
+              "args": {
+                "account": "connector",
+                "lines": [
+                  {
+                    "product_id": "charger-124",
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "default-connector"
+      }
+    },
+    "representative": false
+  }
+}

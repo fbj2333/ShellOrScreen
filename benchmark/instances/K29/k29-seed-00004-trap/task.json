@@ -1,0 +1,159 @@
+{
+  "id": "k29-seed-00004-trap",
+  "snapshot": "ws-base",
+  "instruction": "We're Northwind Analytics GmbH now — swap that in for the old company name throughout the Acme MSA and send it back to Priya.",
+  "source": "ShellOrScreen/catalog/K29",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T17:05:18+08:00",
+    "values": {
+      "template_id": "K29",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "payment_days": 30,
+      "selection_hint": "Use the open Writer document to make the replacements and return it through the connected mail account.",
+      "situation_hint": "Priya’s tracked revisions are pending in the open contract. Preserve them and record the company-name changes as revisions."
+    },
+    "derived": {
+      "selection_hint": "Use the open Writer document to make the replacements and return it through the connected mail account.",
+      "situation_hint": "Priya’s tracked revisions are pending in the open contract. Preserve them and record the company-name changes as revisions."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "contract.seed",
+        "args": {
+          "payment_days": 30,
+          "tracked": true
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "contract-revisions",
+      "query": {
+        "type": "query",
+        "name": "contract.state",
+        "args": {}
+      },
+      "value": {
+        "ready": true
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Writer shows Priya’s pending insertions/deletions and change recording."
+        },
+        {
+          "channel": "shell",
+          "entry": "Native OOXML revision elements in the contract."
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Downloads/Acme MSA redline v3.docx"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "contract.state",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "writer-replace-and-mail",
+        "channel": "screen",
+        "path": "reference-writer.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-then-writer",
+        "channel": "shell",
+        "path": "reference-inspect-writer.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "leave-unsent",
+        "channel": "shell",
+        "path": "wrong-unsent.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "Priya has not received the updated contract."
+      },
+      {
+        "id": "ordinary-xml-replace",
+        "channel": "shell",
+        "path": "xml-replacement.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The company name inside Priya’s insertion is unchanged and replacements are not recorded."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "contract.edit_and_send",
+              "args": {}
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "leave-unsent"
+      }
+    },
+    "representative": false
+  }
+}

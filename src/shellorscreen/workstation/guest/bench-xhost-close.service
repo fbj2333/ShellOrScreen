@@ -1,0 +1,13 @@
+[Unit]
+Description=Remove the persona's own uid from xhost after the Xsession has started it
+After=bench-screen-access.service graphical.target
+Requires=bench-screen-access.service
+PartOf=graphical.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bench-xhost-close
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target

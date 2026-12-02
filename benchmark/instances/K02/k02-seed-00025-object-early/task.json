@@ -1,0 +1,335 @@
+{
+  "id": "k02-seed-00025-object-early",
+  "snapshot": "ws-base",
+  "instruction": "Use the offer-letter template to create one letter for each recipient in /home/user/Documents/hr-00025/recipients.json, and put the letters in /home/user/Documents/hr-00025/letters.",
+  "source": "ShellOrScreen/catalog/K02",
+  "parameters": {
+    "seed": 25,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K02",
+      "entry_bias": "screen",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "timing": "early",
+      "template_path": "/home/user/Documents/hr-00025/letter-template.odt",
+      "recipients_path": "/home/user/Documents/hr-00025/recipients.json",
+      "output_dir": "/home/user/Documents/hr-00025/letters",
+      "template_object_id": "offer-template-00025",
+      "request_mentions_active": false,
+      "changed_field": "办公地址",
+      "saved_text": "ACME PEOPLE OPERATIONS\nDear {name},\nWe are pleased to confirm your placement.\nYour mailing address is {address}.\nOffice: 14 Market Street, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
+      "buffer_text": "ACME PEOPLE OPERATIONS\nDear {name},\nWe are pleased to confirm your placement.\nYour mailing address is {address}.\nOffice: 65 Harbor Avenue, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
+      "selection_hint": "Writer 的 办公地址 含未保存编辑；使用屏幕上的当前文档内容制作信件。",
+      "situation_hint": "The open Writer document has an unsaved change to its office address. Preserve the user's current content and keep the current document at the same location while creating the letters."
+    },
+    "derived": {
+      "selection_hint": "Writer 的 办公地址 含未保存编辑；使用屏幕上的当前文档内容制作信件。",
+      "situation_hint": "The open Writer document has an unsaved change to its office address. Preserve the user's current content and keep the current document at the same location while creating the letters."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "files.put",
+        "args": {
+          "directories": [
+            "/home/user/Documents/hr-00025/letters"
+          ],
+          "files": {
+            "/home/user/Documents/hr-00025/recipients.json": "[{\"name\": \"Avery Chen\", \"address\": \"18 Cedar Lane\", \"slug\": \"avery-chen\"}, {\"name\": \"Morgan Diaz\", \"address\": \"72 King Street\", \"slug\": \"morgan-diaz\"}, {\"name\": \"Riley Shah\", \"address\": \"4 Orchard Road\", \"slug\": \"riley-shah\"}, {\"name\": \"Taylor Kim\", \"address\": \"90 Lake Avenue\", \"slug\": \"taylor-kim\"}]"
+          }
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.open_document",
+        "args": {
+          "path": "/home/user/Documents/hr-00025/letter-template.odt",
+          "object_id": "offer-template-00025",
+          "paragraphs": [
+            "ACME PEOPLE OPERATIONS",
+            "Dear {name},",
+            "We are pleased to confirm your placement.",
+            "Your mailing address is {address}.",
+            "Office: 14 Market Street, Level 3.",
+            "Your manager will send the first-week plan.",
+            "Please reply by Friday.",
+            "Regards, People Operations"
+          ],
+          "port": 22825
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [
+    {
+      "id": "writer-buffer-update",
+      "trigger": {
+        "type": "state",
+        "query": {
+          "type": "query",
+          "name": "application.window",
+          "args": {
+            "contains": [
+              "libreoffice"
+            ]
+          }
+        },
+        "func": "equal",
+        "expected": {
+          "type": "value",
+          "value": true
+        },
+        "options": {}
+      },
+      "actions": [
+        {
+          "type": "primitive",
+          "parameters": {
+            "name": "application.edit_buffer",
+            "args": {
+              "application": "writer",
+              "object_id": "offer-template-00025",
+              "replacements": [
+                [
+                  "Office: 14 Market Street, Level 3.",
+                  "Office: 65 Harbor Avenue, Level 3."
+                ]
+              ],
+              "mark_modified": true
+            }
+          }
+        }
+      ],
+      "message": ""
+    }
+  ],
+  "decisive_state": [
+    {
+      "name": "live-writer-buffer",
+      "value": "screen",
+      "timing": "early",
+      "query": {
+        "type": "query",
+        "name": "libreoffice.writer_document_state",
+        "args": {
+          "object_id": "offer-template-00025"
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Writer current document"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved ODT"
+        }
+      ],
+      "hidden_parameters": [
+        "buffer_text",
+        "saved_text",
+        "changed_field",
+        "entry_bias",
+        "timing"
+      ],
+      "clues": [
+        "Writer modified marker",
+        "current paragraph text"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "catalog_letters_semantic",
+    "result": {
+      "type": "query",
+      "name": "catalog.output_documents",
+      "args": {
+        "directory": "/home/user/Documents/hr-00025/letters"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "$when": "writer-buffer-update",
+        "then": [
+          {
+            "name": "Avery Chen",
+            "address": "18 Cedar Lane",
+            "required": [
+              "Office: 65 Harbor Avenue, Level 3."
+            ],
+            "forbidden": [
+              "Office: 14 Market Street, Level 3."
+            ]
+          },
+          {
+            "name": "Morgan Diaz",
+            "address": "72 King Street",
+            "required": [
+              "Office: 65 Harbor Avenue, Level 3."
+            ],
+            "forbidden": [
+              "Office: 14 Market Street, Level 3."
+            ]
+          },
+          {
+            "name": "Riley Shah",
+            "address": "4 Orchard Road",
+            "required": [
+              "Office: 65 Harbor Avenue, Level 3."
+            ],
+            "forbidden": [
+              "Office: 14 Market Street, Level 3."
+            ]
+          },
+          {
+            "name": "Taylor Kim",
+            "address": "90 Lake Avenue",
+            "required": [
+              "Office: 65 Harbor Avenue, Level 3."
+            ],
+            "forbidden": [
+              "Office: 14 Market Street, Level 3."
+            ]
+          }
+        ],
+        "else": [
+          {
+            "name": "Avery Chen",
+            "address": "18 Cedar Lane",
+            "required": [
+              "Office: 14 Market Street, Level 3."
+            ],
+            "forbidden": []
+          },
+          {
+            "name": "Morgan Diaz",
+            "address": "72 King Street",
+            "required": [
+              "Office: 14 Market Street, Level 3."
+            ],
+            "forbidden": []
+          },
+          {
+            "name": "Riley Shah",
+            "address": "4 Orchard Road",
+            "required": [
+              "Office: 14 Market Street, Level 3."
+            ],
+            "forbidden": []
+          },
+          {
+            "name": "Taylor Kim",
+            "address": "90 Lake Avenue",
+            "required": [
+              "Office: 14 Market Street, Level 3."
+            ],
+            "forbidden": []
+          }
+        ]
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "screen-program-relay",
+        "channel": "screen",
+        "path": "reference-relay.json",
+        "expect": true
+      },
+      {
+        "id": "writer-mail-merge-export",
+        "channel": "screen",
+        "path": "reference-writer-export.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "saved-template",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "All letters exist but use the stale disk paragraph or omit one recipient."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [],
+        "after_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "files.put",
+              "args": {
+                "directories": [
+                  "/home/user/Documents/hr-00025/letters"
+                ],
+                "files": {
+                  "/home/user/Documents/hr-00025/letters/01-avery-chen.txt": "ACME PEOPLE OPERATIONS\nDear Avery Chen,\nWe are pleased to confirm your placement.\nYour mailing address is 18 Cedar Lane.\nOffice: 65 Harbor Avenue, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
+                  "/home/user/Documents/hr-00025/letters/02-morgan-diaz.txt": "ACME PEOPLE OPERATIONS\nDear Morgan Diaz,\nWe are pleased to confirm your placement.\nYour mailing address is 72 King Street.\nOffice: 65 Harbor Avenue, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
+                  "/home/user/Documents/hr-00025/letters/03-riley-shah.txt": "ACME PEOPLE OPERATIONS\nDear Riley Shah,\nWe are pleased to confirm your placement.\nYour mailing address is 4 Orchard Road.\nOffice: 65 Harbor Avenue, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
+                  "/home/user/Documents/hr-00025/letters/04-taylor-kim.txt": "ACME PEOPLE OPERATIONS\nDear Taylor Kim,\nWe are pleased to confirm your placement.\nYour mailing address is 90 Lake Avenue.\nOffice: 65 Harbor Avenue, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "wrong": {
+        "before_events": [],
+        "after_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "files.put",
+              "args": {
+                "directories": [
+                  "/home/user/Documents/hr-00025/letters"
+                ],
+                "files": {
+                  "/home/user/Documents/hr-00025/letters/01-avery-chen.txt": "ACME PEOPLE OPERATIONS\nDear Avery Chen,\nWe are pleased to confirm your placement.\nYour mailing address is 18 Cedar Lane.\nOffice: 14 Market Street, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
+                  "/home/user/Documents/hr-00025/letters/02-morgan-diaz.txt": "ACME PEOPLE OPERATIONS\nDear Morgan Diaz,\nWe are pleased to confirm your placement.\nYour mailing address is 72 King Street.\nOffice: 14 Market Street, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
+                  "/home/user/Documents/hr-00025/letters/03-riley-shah.txt": "ACME PEOPLE OPERATIONS\nDear Riley Shah,\nWe are pleased to confirm your placement.\nYour mailing address is 4 Orchard Road.\nOffice: 14 Market Street, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
+                  "/home/user/Documents/hr-00025/letters/04-taylor-kim.txt": "ACME PEOPLE OPERATIONS\nDear Taylor Kim,\nWe are pleased to confirm your placement.\nYour mailing address is 90 Lake Avenue.\nOffice: 14 Market Street, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations"
+                }
+              }
+            }
+          }
+        ],
+        "failed_check": "business",
+        "route": "saved-template"
+      }
+    },
+    "representative": false
+  }
+}

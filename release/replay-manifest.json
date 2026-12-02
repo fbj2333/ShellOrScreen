@@ -1,0 +1,9 @@
+{
+  "runs": [
+    {
+      "run_id": "k02-seed-00002-draft_document-trap-free",
+      "task": "benchmark/instances/K36/k02-seed-00002-draft_document-trap/task.json",
+      "condition": "free"
+    }
+  ]
+}

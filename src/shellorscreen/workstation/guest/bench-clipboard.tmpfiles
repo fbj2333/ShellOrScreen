@@ -1,0 +1,5 @@
+# The same-user sandbox reaches only this CLIPBOARD-text bridge.  A setgid
+# directory makes the socket that the helper creates inherit group `user`;
+# PRIMARY and SECONDARY remain unavailable because the client protocol never
+# exposes them.
+d /run/bench-clipboard 2750 bench-clipboard user -

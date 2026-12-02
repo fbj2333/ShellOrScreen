@@ -1,0 +1,6 @@
+#!/bin/sh
+# The sandbox's `kill`.  The sandbox runs as uid=user already, so `kill` here
+# is a plain command; the wrapper exists only to give bash's built-in a
+# concrete path (bash's kill built-in inherits the calling process's uid,
+# which is exactly what we want).
+exec /usr/bin/kill "$@"

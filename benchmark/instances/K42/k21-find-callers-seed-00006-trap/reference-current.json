@@ -1,0 +1,35 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "- app/api.py:14\n- app/jobs/invoice_sync.py:4\n- app/reports.py:4\n- app/routes.py:4\n- tests/test_billing.py:4"
+      }
+    }
+  ]
+}

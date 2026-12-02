@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import pathlib,sys\nfrom PIL import Image\nroot=pathlib.Path(sys.argv[1]);photos=list(root.glob('\"'\"'*.jpg'\"'\"'))\nfor path in photos:\n with Image.open(path) as image:day=image.getexif()[36867][:10].replace('\"'\"':'\"'\"','\"'\"'-'\"'\"')\n folder=root/day;folder.mkdir(exist_ok=True);path.rename(folder/path.name)\nprint('\"'\"'Grouped '\"'\"'+str(len(photos))+'\"'\"' school-fair photos into dated folders.'\"'\"')' '/home/user/NAS/School fair photos'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

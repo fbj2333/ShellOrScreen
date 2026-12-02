@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys\np=pathlib.Path(sys.argv[1]);v=json.loads(p.read_text());v.setdefault('\"'\"'session'\"'\"',{})['\"'\"'restore_on_startup'\"'\"']=int(sys.argv[2]);p.write_text(json.dumps(v,separators=('\"'\"','\"'\"','\"'\"':'\"'\"')))\nprint(json.dumps(v['\"'\"'session'\"'\"']['\"'\"'restore_on_startup'\"'\"']))' /home/user/.config/google-chrome/Default/Preferences 1"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

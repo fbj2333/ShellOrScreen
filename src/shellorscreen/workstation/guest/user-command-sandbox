@@ -1,0 +1,119 @@
+#!/bin/bash
+# The command line the model actually sees.  Called by bench-cmd-exec while
+# it is still root, right after it created a fresh mount namespace and
+# joined the /bench-cmd.slice cgroup.  This script makes the bind mounts
+# and then drops to uid=user with setpriv+NoNewPrivs and finally execs
+# the caller's command.
+#
+#     user-command-sandbox --shell '<one bash line>'
+#     user-command-sandbox -- <argv...>
+#
+# Everything else (files each side makes the other can use, MPRIS, gio
+# metadata, apps' own channels) works because the sandbox is the same
+# uid as the persona, in the persona's own session.  What is out of reach
+# is a fact of the mount namespace and the /bench-cmd.slice firewall:
+#
+#   * the X display sockets, cookies and abstract socket
+#     (--tmpfs /tmp/.X11-unix; the abstract socket is refused by xhost
+#      after Xsession's xhost line is undone by bench-xhost-close)
+#   * raw framebuffer, DRM and input devices
+#   * the persona's session bus is proxied through bench-sandbox-bus with
+#     a narrow allow-list; screen and secret services are absent
+#   * the harness ports (5000, 8080, 9222, 9223, 2002, 5700, 5900, 8006)
+#     are rejected by an iptables rule that matches on this cgroup
+#   * Chrome's stored logins are bound over with /dev/null
+#   * the GNOME keyring files are bound with /dev/null
+#   * every Thunderbird profile's logins.json, signons.sqlite, key4.db and
+#     cert9.db are bound with /dev/null
+#
+# One command runs at most 110 s; OSWorld's own limit is 120 s.
+set -euo pipefail
+
+mode=${1:-}
+shift || true
+
+case "$mode" in
+    --shell) cmd=(/opt/bench-sandbox/command-runner --shell "${1:-}") ;;
+    --) cmd=(/opt/bench-sandbox/command-runner -- "$@") ;;
+    *) echo "usage: user-command-sandbox --shell CMD | -- ARGV..." >&2; exit 2 ;;
+esac
+
+# We are already in a fresh mount namespace (bench-cmd-exec did the unshare).
+# Make sure any propagation from parent mounts is contained.
+mount --make-rslave /
+
+mask_file() { # mask_file TARGET  -- bind /dev/null over TARGET if it exists
+    if [ -e "$1" ]; then
+        if ! mount --bind /dev/null "$1"; then
+            # Chrome replaces profile databases atomically during startup.  A
+            # target that vanished between -e and mount is already closed;
+            # any other mount failure must abort the sandbox.
+            [ ! -e "$1" ] || return 1
+        fi
+    fi
+}
+mask_dir_tmpfs() { # mask_dir_tmpfs TARGET
+    if [ -e "$1" ]; then
+        mount -t tmpfs -o mode=755,size=64k tmpfs "$1"
+    fi
+}
+
+# The persona's session bus is proxied by bench-sandbox-bus (a long-lived
+# systemd service in the graphical target).  The socket is bound to
+# /run/user/1000/bus so gsettings and every app-CLI use it.
+if [ ! -S /run/bench-sandbox-bus/bus ]; then
+    echo "sandbox: bench-sandbox-bus is not running" >&2
+    exit 125
+fi
+mount --bind /run/bench-sandbox-bus/bus /run/user/1000/bus
+
+# X display: no sockets, no cookies.  The abstract socket is refused by
+# xhost (bench-xhost-close.service removes SI:localuser:user); making the
+# UNIX sockets vanish inside the sandbox keeps the file-path attempt
+# consistent.  /run/user/1000/gdm holds the persona's Xauthority.
+mask_dir_tmpfs /tmp/.X11-unix
+mask_dir_tmpfs /tmp/.ICE-unix
+mask_dir_tmpfs /run/user/1000/gdm
+mask_dir_tmpfs /run/user/1000/at-spi
+mask_dir_tmpfs /run/user/1000/keyring
+mount --bind /dev/null /run/user/1000/ICEauthority
+# Screen/input devices — the host has neither /dev/fb0 nor /dev/input in
+# this VM anyway, but the tmpfs makes the closure explicit.
+mask_dir_tmpfs /dev/input
+mask_dir_tmpfs /dev/dri
+
+# Chrome's stored logins, keyring files, Thunderbird's password stores.
+for f in "/home/user/.config/google-chrome/Default/Cookies" \
+         "/home/user/.config/google-chrome/Default/Network/Cookies" \
+         "/home/user/.config/google-chrome/Default/Login Data" \
+         "/home/user/.config/google-chrome/Default/Login Data For Account" \
+         "/home/user/.config/google-chrome/Default/Web Data" \
+         "/home/user/.config/google-chrome/Local State" \
+         "/home/user/.local/share/keyrings/login.keyring" \
+         "/home/user/.local/share/keyrings/user.keystore"; do
+    mask_file "$f"
+done
+if [ -d /home/user/.thunderbird ]; then
+    while IFS= read -r file; do
+        mask_file "$file"
+    done < <(find /home/user/.thunderbird -maxdepth 3 -type f \
+                  \( -name logins.json -o -name key4.db \
+                     -o -name signons.sqlite -o -name cert9.db \) 2>/dev/null)
+fi
+
+cd /home/user
+# Drop to uid=user with NoNewPrivs=1 so the persona's `sudo` group
+# membership can't be used to gain root out of the sandbox.  setpriv
+# preserves the mount namespace we just built and does not require a
+# user namespace.  --clear-groups leaves no supplementary groups, which
+# matches "the command line has the persona's file powers but not the
+# admin-adjacent groups (sudo, cdrom, lxd, ...) the persona happens to
+# be in".
+export HOME=/home/user USER=user LOGNAME=user SHELL=/bin/bash
+export LANG=C.UTF-8 TERM=dumb PAGER=cat
+export XDG_RUNTIME_DIR=/run/user/1000
+export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+export BASH_ENV=/opt/bench-sandbox/bash-env
+export PATH=/opt/bench-sandbox/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/user/.local/bin
+exec /usr/bin/setpriv --no-new-privs --reuid=user --regid=user --clear-groups \
+    -- "${cmd[@]}"

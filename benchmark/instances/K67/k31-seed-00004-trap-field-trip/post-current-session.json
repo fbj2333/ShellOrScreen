@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "gui",
+      "arguments": {
+        "code": {
+          "$ref": "values.catalog_moodle_identity.current_gui_code"
+        }
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

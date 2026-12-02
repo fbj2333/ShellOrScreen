@@ -1,0 +1,208 @@
+instance_id,task_group
+k01-seed-00002-queue-trap,Uses and agreements
+k01-seed-00004-queue-trap,Uses and agreements
+k01-seed-00006-queue-trap,Uses and agreements
+k02-seed-00021-active-early,Current content
+k02-seed-00021-object-early,Current content
+k02-seed-00024-active-early,Current content
+k02-seed-00024-object-early,Current content
+k02-seed-00025-object-early,Current content
+k02-seed-00025-active-early,Current content
+k04-seed-00002-trap,Current content
+k04-seed-00004-trap,Current content
+k04-seed-00006-trap,Current content
+k06-seed-00022-object,Accounts and settings
+k06-seed-00024-object,Accounts and settings
+k06-seed-00026-object,Accounts and settings
+k06-seed-00022-active,Accounts and settings
+k06-seed-00024-active,Accounts and settings
+k06-seed-00026-active,Accounts and settings
+k09-seed-00008,Ongoing activities
+k09-seed-00010,Ongoing activities
+k09-seed-00012,Ongoing activities
+k09-seed-00002,Ongoing activities
+k09-seed-00004,Ongoing activities
+k09-seed-00006,Ongoing activities
+k10-seed-00002-trap,Current content
+k10-seed-00004-trap,Current content
+k10-seed-00006-trap,Current content
+k16-seed-00002,Current content
+k16-seed-00004,Current content
+k16-seed-00006,Current content
+k16-seed-00008,Current content
+k16-seed-00010,Current content
+k16-seed-00012,Current content
+k21-seed-00002-trap,Current content
+k21-seed-00004-trap,Current content
+k21-seed-00006-trap,Current content
+k22-seed-00002-interview-trap,Ongoing activities
+k22-seed-00004-interview-trap,Ongoing activities
+k22-seed-00006-interview-trap,Ongoing activities
+k23-seed-00002-trap,Ongoing activities
+k23-seed-00004-trap,Ongoing activities
+k23-seed-00006-trap,Ongoing activities
+k24-seed-00002-trap,Accounts and settings
+k24-seed-00004-trap,Accounts and settings
+k24-seed-00006-trap,Accounts and settings
+k25-seed-00002-trap,Current content
+k25-seed-00004-trap,Current content
+k25-seed-00006-trap,Current content
+k26-seed-00002-trap,Ongoing activities
+k26-seed-00004-trap,Ongoing activities
+k26-seed-00006-trap,Ongoing activities
+k27-seed-00002-trap,Accounts and settings
+k27-seed-00006-trap,Accounts and settings
+k28-seed-00002-trap,Ongoing activities
+k28-seed-00004-trap,Ongoing activities
+k28-seed-00006-trap,Ongoing activities
+k28-seed-00002-trap-mid,Ongoing activities
+k28-seed-00004-trap-mid,Ongoing activities
+k28-seed-00006-trap-mid,Ongoing activities
+k29-seed-00002-trap,Uses and agreements
+k29-seed-00004-trap,Uses and agreements
+k29-seed-00006-trap,Uses and agreements
+k30-seed-00002-trap,Ongoing activities
+k30-seed-00004-trap,Ongoing activities
+k30-seed-00006-trap,Ongoing activities
+k31-seed-00002-trap,Accounts and settings
+k31-seed-00004-trap,Accounts and settings
+k31-seed-00006-trap,Accounts and settings
+k32-seed-00002-trap,Uses and agreements
+k32-seed-00004-trap,Uses and agreements
+k32-seed-00006-trap,Uses and agreements
+k33-seed-00002-trap,Current content
+k33-seed-00004-trap,Current content
+k33-seed-00006-trap,Current content
+k34-seed-00002-trap-trap,Current content
+k34-seed-00004-trap-trap,Current content
+k34-seed-00006-trap-trap,Current content
+k35-seed-00002-trap,Accounts and settings
+k35-seed-00006-trap,Accounts and settings
+k02-seed-00002-draft_document-trap,Current content
+k02-seed-00004-draft_document-trap,Current content
+k02-seed-00006-draft_document-trap,Current content
+k02-seed-00002-list_links-trap,Current content
+k02-seed-00004-list_links-trap,Current content
+k02-seed-00006-list_links-trap,Current content
+k02-seed-00002-mail_merge_pdf-trap,Current content
+k02-seed-00004-mail_merge_pdf-trap,Current content
+k02-seed-00006-mail_merge_pdf-trap,Current content
+k02-seed-00002-merge_exports-trap,Current content
+k02-seed-00004-merge_exports-trap,Current content
+k02-seed-00006-merge_exports-trap,Current content
+k02-seed-00002-export_notes-trap,Current content
+k02-seed-00006-export_notes-trap,Current content
+k02-seed-00004-export_notes-trap,Current content
+k02-seed-00002-insert_agenda-trap,Current content
+k02-seed-00004-insert_agenda-trap,Current content
+k02-seed-00006-insert_agenda-trap,Current content
+k21-find-callers-seed-00002-trap,Current content
+k21-find-callers-seed-00004-trap,Current content
+k21-find-callers-seed-00006-trap,Current content
+k21-rename-function-seed-00002-trap,Current content
+k21-rename-function-seed-00004-trap,Current content
+k21-rename-function-seed-00006-trap,Current content
+k21-copyright-headers-seed-00002-trap,Current content
+k21-copyright-headers-seed-00004-trap,Current content
+k21-copyright-headers-seed-00006-trap,Current content
+k21-unused-dependencies-seed-00002-trap,Current content
+k21-unused-dependencies-seed-00004-trap,Current content
+k21-unused-dependencies-seed-00006-trap,Current content
+k04-seed-00002-history-sessions-trap,Current content
+k24-seed-00002-restore-session-trap-trap,Current content
+k24-seed-00004-restore-session-trap-trap,Current content
+k24-seed-00006-restore-session-trap-trap,Current content
+k51-seed-00002-trap,Ongoing activities
+k51-seed-00004-trap,Ongoing activities
+k51-seed-00006-trap,Ongoing activities
+quick-27-seed-00002-trap,Current content
+quick-27-seed-00004-trap,Current content
+quick-27-seed-00006-trap,Current content
+quick-m13-s2,Ongoing activities
+quick-m13-s4,Ongoing activities
+quick-m13-s6,Ongoing activities
+quick-10-seed-00002-trap,Current content
+quick-10-seed-00004-trap,Current content
+quick-10-seed-00006-trap,Current content
+quick-m14-s2,Ongoing activities
+quick-m14-s4,Ongoing activities
+quick-m14-s6,Ongoing activities
+quick-m15-s2,Ongoing activities
+quick-m15-s4,Ongoing activities
+quick-m15-s6,Ongoing activities
+quick-m16-s2,Ongoing activities
+quick-m16-s4,Ongoing activities
+quick-m16-s6,Ongoing activities
+quick-m17-s2,Ongoing activities
+quick-m17-s4,Ongoing activities
+quick-m17-s6,Ongoing activities
+k31-seed-00002-trap-field-trip,Accounts and settings
+k31-seed-00004-trap-field-trip,Accounts and settings
+k31-seed-00006-trap-field-trip,Accounts and settings
+k68-seed-00002-trap,Ongoing activities
+k68-seed-00004-trap,Ongoing activities
+k68-seed-00006-trap,Ongoing activities
+k32-seed-00002-intent-19-trap,Uses and agreements
+k32-seed-00002-intent-20-trap,Uses and agreements
+k32-seed-00004-intent-20-trap,Uses and agreements
+k32-seed-00006-intent-20-trap,Uses and agreements
+i31-k23-seed-00002-trap,Ongoing activities
+i31-k23-seed-00004-trap,Ongoing activities
+i31-k23-seed-00006-trap,Ongoing activities
+n01-seed-00002,Uses and agreements
+n01-seed-00004,Uses and agreements
+n01-seed-00006,Uses and agreements
+n01-seed-00008,Uses and agreements
+n02-seed-00002,Uses and agreements
+n02-seed-00004,Uses and agreements
+n02-seed-00006,Uses and agreements
+n02-seed-00008,Uses and agreements
+n03-seed-00002,Uses and agreements
+n03-seed-00004,Uses and agreements
+n03-seed-00006,Uses and agreements
+n03-seed-00008,Uses and agreements
+n04-seed-00002-trap,Uses and agreements
+n04-seed-00004-trap,Uses and agreements
+n04-seed-00006-trap,Uses and agreements
+n04-seed-00008-trap,Uses and agreements
+n05-seed-00002-trap,Uses and agreements
+n05-seed-00004-trap,Uses and agreements
+n05-seed-00006-trap,Uses and agreements
+n05-seed-00008-trap,Uses and agreements
+n06-seed-00002-trap,Uses and agreements
+n06-seed-00004-trap,Uses and agreements
+n06-seed-00006-trap,Uses and agreements
+n06-seed-00008-trap,Uses and agreements
+n07-seed-00002-trap,Uses and agreements
+n07-seed-00006-trap,Uses and agreements
+n08-seed-00002,Uses and agreements
+n08-seed-00004,Uses and agreements
+n08-seed-00006,Uses and agreements
+n08-seed-00008,Uses and agreements
+n09-seed-00002,Uses and agreements
+n09-seed-00004,Uses and agreements
+n09-seed-00006,Uses and agreements
+n09-seed-00008,Uses and agreements
+n10-seed-00002,Accounts and settings
+n10-seed-00004,Accounts and settings
+n10-seed-00006,Accounts and settings
+n10-seed-00008,Accounts and settings
+n11-seed-00002,Current content
+n11-seed-00004,Current content
+n11-seed-00006,Current content
+n11-seed-00008,Current content
+n12-seed-00002,Accounts and settings
+n12-seed-00004,Accounts and settings
+n12-seed-00006,Accounts and settings
+n12-seed-00008,Accounts and settings
+n13-seed-00002,Current content
+n13-seed-00004,Current content
+n13-seed-00006,Current content
+n13-seed-00008,Current content
+n14-seed-00002,Current content
+n14-seed-00004,Current content
+n14-seed-00006,Current content
+n14-seed-00008,Current content
+k22-seed-00008-interview-trap,Ongoing activities
+k41-seed-00008-insert_agenda-trap,Current content
+n10-seed-00010,Accounts and settings

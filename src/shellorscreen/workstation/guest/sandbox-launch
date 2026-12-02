@@ -1,0 +1,96 @@
+#!/usr/bin/python3
+"""The wrapper for every persona command the sandbox is allowed to spawn.
+
+Installed at /opt/bench-sandbox/bin/<name> for every allowed command
+(soffice, thunderbird, vlc, evince, gedit, code, ...).  It forwards its
+argv to the launcher over /run/bench-sandbox-launcher/socket, forwards
+stdin, streams the child's stdout and stderr back, and returns the exit
+code.  This preserves every option: `soffice --convert-to pdf …`, `vlc
+--sub-file …`, `thunderbird -compose "…"` all reach the real binary
+unchanged, so their user-shell behavior stands.
+
+xdg-open is a special case: op="open" so the launcher can enforce the
+"no .desktop path" rule.
+"""
+from __future__ import annotations
+
+import json
+import os
+import socket
+import sys
+
+SOCK = "/run/bench-sandbox-launcher/socket"
+
+
+def main() -> int:
+    argv = sys.argv[:]
+    argv[0] = os.path.basename(argv[0])
+    op = "open" if argv[0] == "xdg-open" else "run"
+    stdin_bytes = b""
+    if not sys.stdin.isatty():
+        try:
+            stdin_bytes = sys.stdin.buffer.read()
+        except OSError:
+            stdin_bytes = b""
+    header = json.dumps({
+        "op": op,
+        "argv": argv if op == "run" else argv[1:],
+        "cwd": os.getcwd(),
+        "stdin_bytes": len(stdin_bytes),
+    }).encode()
+
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        s.connect(SOCK)
+    except OSError as exc:
+        sys.stderr.write(f"{argv[0]}: launcher not reachable: {exc}\n")
+        return 127
+    s.sendall(header + b"\n" + stdin_bytes)
+    try:
+        s.shutdown(socket.SHUT_WR)
+    except OSError:
+        pass
+
+    rc = 1
+    buf = b""
+    while True:
+        chunk = s.recv(65536)
+        if not chunk:
+            break
+        buf += chunk
+        while True:
+            nl = buf.find(b"\n")
+            if nl < 0:
+                break
+            header_line = buf[:nl].decode("utf-8", "replace")
+            body_start = nl + 1
+            tag, _, count = header_line.partition(":")
+            try:
+                n = int(count)
+            except ValueError:
+                sys.stderr.write(f"{argv[0]}: bad launcher framing: {header_line!r}\n")
+                return 1
+            if tag == "exit":
+                return n
+            if len(buf) - body_start < n:
+                # Wait for the whole body.
+                break
+            body = buf[body_start:body_start + n]
+            if tag == "stdout":
+                try:
+                    sys.stdout.buffer.write(body)
+                    sys.stdout.buffer.flush()
+                except OSError:
+                    pass
+            elif tag == "stderr":
+                try:
+                    sys.stderr.buffer.write(body)
+                    sys.stderr.buffer.flush()
+                except OSError:
+                    pass
+            buf = buf[body_start + n:]
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

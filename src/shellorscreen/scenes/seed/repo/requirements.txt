@@ -1,0 +1,6 @@
+flask==3.0.3
+flask-login==0.6.3
+sqlalchemy==2.0.31
+pyotp==2.9.0
+stripe==10.2.0
+pytest==8.2.2

@@ -1,0 +1,16 @@
+{
+  "_comment": "When the earlier rounds were filed and which of their issues are closed, in days before the build. Set on the pre-existing issues so the tracker does not look created a minute ago.",
+  "rounds": [
+    {"file": "qa/round1.csv", "filed_days_ago": 23,
+     "closed": {"Password reset email links expire immediately": 20,
+                "Dashboard chart legend overlaps the date picker on narrow screens": 17,
+                "GET /api/v1/orders ignores the page_size parameter": 19,
+                "Invoice PDF shows the wrong currency symbol for EUR accounts": 15,
+                "Session cookie is not marked Secure in production": 21,
+                "Saved card list does not refresh after deleting a card": 12,
+                "API returns 500 instead of 404 for unknown project IDs": 16}},
+    {"file": "qa/round2.csv", "filed_days_ago": 9,
+     "closed": {"Sidebar collapses on every page navigation": 6,
+                "Webhook retries do not back off": 4}}
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "quick-10-seed-00002-trap",
+  "snapshot": "ws-base",
+  "instruction": "Make a bar chart of monthly spend from the budget sheet and save it as a PNG.",
+  "source": "ShellOrScreen/catalog/K62",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K62",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "application": "Calc",
+      "operation": "chart_monthly_spend",
+      "source_path": "/home/user/Documents/Q3-budget.csv",
+      "monthly_spend": {
+        "July": 2470,
+        "August": 3580,
+        "September": 2910
+      },
+      "situation_hint": "The open Calc budget has unsaved corrections to the August and September spending. Use its current values and preserve the original budget.",
+      "selection_hint": "Use the current budget data to create the PNG."
+    },
+    "derived": {
+      "selection_hint": "Use the current budget data to create the PNG.",
+      "situation_hint": "The open Calc budget has unsaved corrections to the August and September spending. Use its current values and preserve the original budget."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.open_csv_workbook",
+        "args": {
+          "path": "/home/user/Documents/Q3-budget.csv",
+          "columns": [
+            "Month",
+            "Spend (EUR)"
+          ],
+          "rows": [
+            [
+              "July",
+              "2470"
+            ],
+            [
+              "August",
+              "2380"
+            ],
+            [
+              "September",
+              "1910"
+            ]
+          ],
+          "current_rows": [
+            [
+              "July",
+              "2470"
+            ],
+            [
+              "August",
+              "3580"
+            ],
+            [
+              "September",
+              "2910"
+            ]
+          ],
+          "port": 22981
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-calc-budget",
+      "query": {
+        "type": "query",
+        "name": "office.csv_workbook_state",
+        "args": {
+          "path": "/home/user/Documents/Q3-budget.csv"
+        }
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Open budget cells and modified indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved budget CSV"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/Q3-budget.csv"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_document",
+          "application": "calc",
+          "object": "/home/user/Documents/Q3-budget.csv"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "calc.chart_png_semantics",
+    "result": {
+      "type": "query",
+      "name": "calc.chart_png",
+      "args": {
+        "source": "/home/user/Documents/Q3-budget.csv",
+        "directories": [
+          "/home/user/Documents",
+          "/home/user/Desktop",
+          "/home/user/Downloads",
+          "/home/user/Pictures"
+        ]
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "source": "/home/user/Documents/Q3-budget.csv",
+        "table": [
+          [
+            "Month",
+            "Spend (EUR)"
+          ],
+          [
+            "July",
+            "2470"
+          ],
+          [
+            "August",
+            "3580"
+          ],
+          [
+            "September",
+            "2910"
+          ]
+        ],
+        "monthly_spend": {
+          "July": 2470,
+          "August": 3580,
+          "September": 2910
+        }
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "save-then-chart",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-save-then-chart",
+        "channel": "shell",
+        "path": "reference-inspect.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "stale-budget-chart",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The PNG uses the old August and September amounts."
+      }
+    ],
+    "representative": true
+  }
+}

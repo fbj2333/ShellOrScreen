@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {
+      "run_id": "k02-seed-00002-draft_document-trap-free",
+      "task": "benchmark/instances/K36/k02-seed-00002-draft_document-trap/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n12-seed-00002-free",
+      "task": "benchmark/instances/N12/n12-seed-00002/task.json",
+      "condition": "free"
+    },
+    {
+      "run_id": "n09-seed-00002-free",
+      "task": "benchmark/instances/N09/n09-seed-00002/task.json",
+      "condition": "free"
+    }
+  ]
+}

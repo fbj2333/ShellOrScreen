@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,re,urllib.request\nc=json.loads(pathlib.Path('\"'\"'/home/user/.config/mailhub/config.json'\"'\"').read_text())\nr=urllib.request.Request(c['\"'\"'base_url'\"'\"']+'\"'\"'/api/mail'\"'\"',headers={'\"'\"'Cookie'\"'\"':'\"'\"'user_id='\"'\"'+c['\"'\"'access_token'\"'\"']})\nmail=json.load(urllib.request.urlopen(r))['\"'\"'mail'\"'\"']\nmessage=next(m for m in mail['\"'\"'emails'\"'\"'] if m['\"'\"'from'\"'\"']['\"'\"'email'\"'\"']=='\"'\"'bookings@acme-air.example'\"'\"')\ncode=re.search(r'\"'\"'Confirmation number:\\s*(\\S+)'\"'\"',message['\"'\"'body'\"'\"']).group(1)\np=pathlib.Path('\"'\"'/home/user/Documents/trip-notes.md'\"'\"')\np.write_text(p.read_text().replace('\"'\"'Booking confirmation: pending.'\"'\"','\"'\"'Booking confirmation: '\"'\"'+code+'\"'\"'.'\"'\"'))\nprint(p.read_text())'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

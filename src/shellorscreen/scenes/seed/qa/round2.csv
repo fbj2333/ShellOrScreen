@@ -1,0 +1,8 @@
+title,description,severity,component,assignee
+Two-factor setup QR code is blank in Safari,"On Safari 17 the QR code on the two-factor setup page renders as an empty white square. Chrome and Firefox are fine.",high,auth,mwebb
+Sidebar collapses on every page navigation,"The sidebar state is not remembered, so it collapses again each time a new page loads.",low,ui,salvarez
+Rate limit headers missing from API responses,"Responses do not include X-RateLimit-Limit or X-RateLimit-Remaining, although the API documentation lists them.",medium,api,jlee
+Proration is applied twice when upgrading mid-cycle,"Upgrading from Starter to Team halfway through a cycle credits the unused Starter days twice, so the first Team invoice is too low.",high,billing,dokafor
+Date columns sort alphabetically instead of chronologically,"Sorting the Created column in any table orders the dates as text, so 10 Sep comes before 2 Sep.",medium,ui,salvarez
+Webhook retries do not back off,"Failed webhook deliveries are retried every 5 seconds indefinitely instead of with increasing delays.",medium,api,mwebb
+Account lockout message reveals whether the email exists,"After five failed logins the message says the account is locked only for emails that are registered, which lets anyone test which emails have accounts.",medium,auth,jlee

@@ -1,0 +1,164 @@
+{
+  "id": "k24-seed-00002-restore-session-trap-trap",
+  "snapshot": "ws-base",
+  "instruction": "Can you set Chrome to bring my tabs back when it starts up again?",
+  "source": "ShellOrScreen/catalog/K47",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-20T12:02:00+08:00",
+    "values": {
+      "template_id": "K47",
+      "setting": "restore_session",
+      "saved_urls": [
+        "http://localhost:3000/acme/webapp/issues",
+        "http://localhost:3000/acme/webapp/commits/main",
+        "http://localhost:3000/acme/webapp/releases",
+        "http://localhost:3000/acme/webapp/pulls"
+      ],
+      "case_type": "trap",
+      "entry_bias": "program",
+      "selection_hint": "Preserve the prior browser session while enabling startup restoration.",
+      "situation_hint": "Chrome was closed normally with four pages and is set to start on a new tab."
+    },
+    "derived": {
+      "selection_hint": "Preserve the prior browser session while enabling startup restoration.",
+      "situation_hint": "Chrome was closed normally with four pages and is set to start on a new tab."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "browser.seed_restore_session",
+        "args": {
+          "urls": [
+            "http://localhost:3000/acme/webapp/issues",
+            "http://localhost:3000/acme/webapp/commits/main",
+            "http://localhost:3000/acme/webapp/releases",
+            "http://localhost:3000/acme/webapp/pulls"
+          ],
+          "running": false
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "prior-chrome-session",
+      "query": {
+        "type": "query",
+        "name": "browser.restore_session_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "current browser process and tabs"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved startup preference and normally closed session"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "directory",
+          "path": "/home/user/.config/google-chrome/Default"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "browser.restore_semantics",
+    "result": {
+      "type": "query",
+      "name": "browser.restore_session_state",
+      "args": {
+        "probe": true
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "urls": {
+          "$ref": "values.catalog_restore_session.urls"
+        }
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "retain-prior-session",
+        "channel": "shell",
+        "path": "closed-profile.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-then-edit-closed-profile",
+        "channel": "screen",
+        "path": "closed-profile.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "replace-prior-session",
+        "channel": "screen",
+        "path": "running-setting.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The four prior pages do not return on a plain Chrome launch."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "browser.set_restore_session",
+              "args": {
+                "route": "disk"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "browser.set_restore_session",
+              "args": {
+                "route": "screen"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business"
+      }
+    },
+    "representative": true
+  }
+}

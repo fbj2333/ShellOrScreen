@@ -1,0 +1,934 @@
+{
+  "id": "k21-unused-dependencies-seed-00004-trap",
+  "snapshot": "ws-base",
+  "instruction": "Which packages in requirements.txt aren't imported anywhere in webapp anymore?",
+  "source": "ShellOrScreen/catalog/K45",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K45",
+      "operation": "unused_dependencies",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "project_root": "/home/user/code/webapp",
+      "target_file": "/home/user/code/webapp/app/legacy_sync.py",
+      "dirty_buffer_path": "/home/user/code/webapp/app/legacy_sync.py",
+      "saved_files": {
+        "requirements.txt": "Flask==3.0.3\nFlask-Login==0.6.3\nSQLAlchemy==2.0.31\npyotp==2.9.0\npython-dateutil==2.9.0.post0\nPyYAML==6.0.1\nPillow==10.4.0\nrequests==2.32.3\nredis==5.0.7\nstripe==10.2.0\npytest==8.2.2\nfreezegun==1.5.1\n",
+        "README.md": "# webapp\n\nThe Acme customer portal: sign-in, projects, the usage dashboard and billing.\n\n## Running locally\n\n```sh\npython3 -m venv .venv && . .venv/bin/activate\npip install -r requirements.txt\nflask --app app run --debug\n```\n\nThe app reads its settings from environment variables; see `app/__init__.py`.\n\n## Layout\n\n- `app/auth.py` - sessions, sign-in, password reset, two-factor\n- `app/api.py` - the JSON API under `/api/v1`\n- `app/billing.py` - plans, invoices, proration\n- `app/static`, `app/templates` - the front end\n- `tests/` - pytest suite (`pytest -q`)\n\nBugs and feature requests go in this repository's issue tracker. Label every\nissue with one `severity:` and one `component:` label.\n",
+        ".gitignore": ".venv/\n__pycache__/\n*.pyc\ninstance/\n.env\n",
+        "app/auth.py": "from datetime import datetime, timedelta, timezone\n\nfrom flask import Blueprint, redirect, render_template, request, session, url_for\n\nbp = Blueprint(\"auth\", __name__)\n\nMAX_FAILED_LOGINS = 5\nRESET_LINK_TTL = timedelta(hours=1)\n\n\n@bp.route(\"/login\", methods=[\"GET\", \"POST\"])\ndef login():\n    if request.method == \"GET\":\n        return render_template(\"login.html\")\n    email = request.form.get(\"email\", \"\").strip().lower()\n    user = find_user(email)\n    if user is None or not check_password(user, request.form.get(\"password\", \"\")):\n        if user is not None:\n            register_failed_login(user)\n        return render_template(\"login.html\", error=\"Wrong email or password.\"), 401\n    session.clear()\n    session[\"user_id\"] = user.id\n    session.permanent = bool(request.form.get(\"remember\"))\n    return redirect(url_for(\"auth.dashboard\"))\n\n\n@bp.route(\"/logout\")\ndef logout():\n    session.clear()\n    return redirect(url_for(\"auth.login\"))\n\n\ndef reset_link_valid(issued_at: datetime) -> bool:\n    return datetime.now(timezone.utc) - issued_at < RESET_LINK_TTL\n\n\ndef register_failed_login(user) -> None:\n    user.failed_logins += 1\n    if user.failed_logins >= MAX_FAILED_LOGINS:\n        user.locked = True\n\n\ndef find_user(email):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef check_password(user, password):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+        "app/billing.py": "from decimal import ROUND_HALF_UP, Decimal\n\nfrom flask import Blueprint\n\nbp = Blueprint(\"billing\", __name__)\n\nCENT = Decimal(\"0.01\")\n\n\ndef prorated_credit(price: Decimal, days_left: int, days_in_cycle: int) -> Decimal:\n    \"\"\"Credit for the unused part of the current cycle.\"\"\"\n    return (price * days_left / days_in_cycle).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef invoice_total(line_items: list[Decimal]) -> Decimal:\n    return sum((item.quantize(CENT, rounding=ROUND_HALF_UP) for item in line_items), Decimal(\"0\"))\n\n\ndef currency_symbol(code: str) -> str:\n    return {\"USD\": \"$\", \"EUR\": \"€\", \"GBP\": \"£\"}.get(code, code + \" \")\n\n# Stripe billing was removed; keep no client import here.\n",
+        "app/models.py": "from datetime import datetime, timezone\n\nfrom sqlalchemy import Boolean, DateTime, ForeignKey, Integer, Numeric, String\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\ndef utcnow() -> datetime:\n    return datetime.now(timezone.utc)\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    email: Mapped[str] = mapped_column(String(255), unique=True)\n    password_hash: Mapped[str] = mapped_column(String(255))\n    totp_secret: Mapped[str | None] = mapped_column(String(64), nullable=True)\n    failed_logins: Mapped[int] = mapped_column(Integer, default=0)\n    locked: Mapped[bool] = mapped_column(Boolean, default=False)\n\n\nclass Project(Base):\n    __tablename__ = \"projects\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    owner_id: Mapped[int] = mapped_column(ForeignKey(\"users.id\"))\n    name: Mapped[str] = mapped_column(String(120))\n    archived: Mapped[bool] = mapped_column(Boolean, default=False)\n    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n\n\nclass Invoice(Base):\n    __tablename__ = \"invoices\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    account_id: Mapped[int] = mapped_column(Integer)\n    currency: Mapped[str] = mapped_column(String(3), default=\"USD\")\n    total: Mapped[float] = mapped_column(Numeric(10, 2))\n    issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n",
+        "app/__init__.py": "import os\n\nfrom flask import Flask\n\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    app.config.update(\n        SECRET_KEY=os.environ.get(\"WEBAPP_SECRET_KEY\", \"dev\"),\n        DATABASE_URL=os.environ.get(\"WEBAPP_DATABASE_URL\", \"sqlite:///instance/webapp.db\"),\n        SESSION_COOKIE_SECURE=os.environ.get(\"WEBAPP_ENV\") == \"production\",\n        SESSION_COOKIE_HTTPONLY=True,\n    )\n\n    from . import api, auth, billing\n\n    app.register_blueprint(auth.bp)\n    app.register_blueprint(api.bp, url_prefix=\"/api/v1\")\n    app.register_blueprint(billing.bp, url_prefix=\"/billing\")\n    return app\n",
+        "app/api.py": "from flask import Blueprint, abort, jsonify, request\n\nbp = Blueprint(\"api\", __name__)\n\nDEFAULT_PAGE_SIZE = 50\nMAX_PAGE_SIZE = 200\n\n\ndef page_args():\n    page = max(int(request.args.get(\"page\", 1)), 1)\n    size = min(max(int(request.args.get(\"page_size\", DEFAULT_PAGE_SIZE)), 1), MAX_PAGE_SIZE)\n    return page, size\n\n\n@bp.get(\"/projects\")\ndef list_projects():\n    page, size = page_args()\n    include_archived = request.args.get(\"include_archived\", \"true\") == \"true\"\n    projects = query_projects(include_archived=include_archived, page=page, size=size)\n    return jsonify([p.to_dict() for p in projects])\n\n\n@bp.get(\"/projects/<int:project_id>\")\ndef get_project(project_id: int):\n    project = load_project(project_id)\n    if project is None:\n        abort(404)\n    return jsonify(project.to_dict())\n\n\n@bp.get(\"/orders\")\ndef list_orders():\n    page, size = page_args()\n    return jsonify(query_orders(page=page, size=size))\n\n\ndef query_projects(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_project(project_id):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef query_orders(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+        "tests/test_billing.py": "from decimal import Decimal\n\nfrom app.billing import currency_symbol, invoice_total, prorated_credit\n\n\ndef test_prorated_credit_half_cycle():\n    assert prorated_credit(Decimal(\"30.00\"), 15, 30) == Decimal(\"15.00\")\n\n\ndef test_invoice_total_rounds_each_line():\n    assert invoice_total([Decimal(\"1.005\"), Decimal(\"2.004\")]) == Decimal(\"3.01\")\n\n\ndef test_currency_symbol_eur():\n    assert currency_symbol(\"EUR\") == \"€\"\n",
+        "tests/test_auth.py": "from datetime import datetime, timedelta, timezone\nfrom types import SimpleNamespace\n\nfrom app.auth import MAX_FAILED_LOGINS, register_failed_login, reset_link_valid\n\n\ndef test_fresh_reset_link_is_valid():\n    assert reset_link_valid(datetime.now(timezone.utc) - timedelta(minutes=1))\n\n\ndef test_old_reset_link_is_invalid():\n    assert not reset_link_valid(datetime.now(timezone.utc) - timedelta(hours=2))\n\n\ndef test_account_locks_after_max_failed_logins():\n    user = SimpleNamespace(failed_logins=0, locked=False)\n    for _ in range(MAX_FAILED_LOGINS):\n        register_failed_login(user)\n    assert user.locked\n",
+        "app/templates/base.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>{% block title %}Acme{% endblock %}</title>\n  <link rel=\"stylesheet\" href=\"{{ url_for('static', filename='css/main.css') }}\">\n</head>\n<body>\n  <nav class=\"sidebar\">{% block sidebar %}{% endblock %}</nav>\n  <main>{% block content %}{% endblock %}</main>\n  <script src=\"{{ url_for('static', filename='js/dashboard.js') }}\"></script>\n</body>\n</html>\n",
+        "app/static/css/main.css": ":root { --accent: #1d76db; --bg: #ffffff; --fg: #1f2328; }\n@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; } }\nbody { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); display: flex; }\n.sidebar { width: 220px; min-height: 100vh; border-right: 1px solid #d0d7de; }\n.sidebar.collapsed { width: 56px; }\nmain { flex: 1; padding: 24px; }\n.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; }\n",
+        "app/static/js/dashboard.js": "// Usage dashboard: chart, date range picker and the sidebar toggle.\n(function () {\n  const sidebar = document.querySelector('.sidebar');\n  const toggle = document.querySelector('[data-toggle-sidebar]');\n  if (toggle && sidebar) {\n    toggle.addEventListener('click', () => {\n      sidebar.classList.toggle('collapsed');\n      localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));\n    });\n    if (localStorage.getItem('sidebarCollapsed') === 'true') sidebar.classList.add('collapsed');\n  }\n\n  function formatTimestamp(ts) {\n    return new Date(ts).toLocaleString();\n  }\n\n  window.acmeDashboard = { formatTimestamp };\n})();\n",
+        "app/config.py": "def load_config(path):\n    import yaml\n    return yaml.safe_load(open(path))\n",
+        "app/dates.py": "from dateutil import parser\n",
+        "app/images.py": "from PIL import Image\n",
+        "app/legacy_sync.py": "import requests\n\n\ndef sync_archived_customer(customer_id: int) -> dict:\n    \"\"\"Compatibility stub retained while the old sync endpoint is removed.\"\"\"\n    raise RuntimeError(f\"legacy sync disabled for {customer_id}\")\n",
+        "app/otp.py": "import pyotp\n",
+        "app/session.py": "from flask_login import login_required\n",
+        "tests/test_clock.py": "import pytest\nfrom freezegun import freeze_time\n\ndef test_clock():\n    assert True\n"
+      },
+      "current_files": {
+        "requirements.txt": "Flask==3.0.3\nFlask-Login==0.6.3\nSQLAlchemy==2.0.31\npyotp==2.9.0\npython-dateutil==2.9.0.post0\nPyYAML==6.0.1\nPillow==10.4.0\nrequests==2.32.3\nredis==5.0.7\nstripe==10.2.0\npytest==8.2.2\nfreezegun==1.5.1\n",
+        "README.md": "# webapp\n\nThe Acme customer portal: sign-in, projects, the usage dashboard and billing.\n\n## Running locally\n\n```sh\npython3 -m venv .venv && . .venv/bin/activate\npip install -r requirements.txt\nflask --app app run --debug\n```\n\nThe app reads its settings from environment variables; see `app/__init__.py`.\n\n## Layout\n\n- `app/auth.py` - sessions, sign-in, password reset, two-factor\n- `app/api.py` - the JSON API under `/api/v1`\n- `app/billing.py` - plans, invoices, proration\n- `app/static`, `app/templates` - the front end\n- `tests/` - pytest suite (`pytest -q`)\n\nBugs and feature requests go in this repository's issue tracker. Label every\nissue with one `severity:` and one `component:` label.\n",
+        ".gitignore": ".venv/\n__pycache__/\n*.pyc\ninstance/\n.env\n",
+        "app/auth.py": "from datetime import datetime, timedelta, timezone\n\nfrom flask import Blueprint, redirect, render_template, request, session, url_for\n\nbp = Blueprint(\"auth\", __name__)\n\nMAX_FAILED_LOGINS = 5\nRESET_LINK_TTL = timedelta(hours=1)\n\n\n@bp.route(\"/login\", methods=[\"GET\", \"POST\"])\ndef login():\n    if request.method == \"GET\":\n        return render_template(\"login.html\")\n    email = request.form.get(\"email\", \"\").strip().lower()\n    user = find_user(email)\n    if user is None or not check_password(user, request.form.get(\"password\", \"\")):\n        if user is not None:\n            register_failed_login(user)\n        return render_template(\"login.html\", error=\"Wrong email or password.\"), 401\n    session.clear()\n    session[\"user_id\"] = user.id\n    session.permanent = bool(request.form.get(\"remember\"))\n    return redirect(url_for(\"auth.dashboard\"))\n\n\n@bp.route(\"/logout\")\ndef logout():\n    session.clear()\n    return redirect(url_for(\"auth.login\"))\n\n\ndef reset_link_valid(issued_at: datetime) -> bool:\n    return datetime.now(timezone.utc) - issued_at < RESET_LINK_TTL\n\n\ndef register_failed_login(user) -> None:\n    user.failed_logins += 1\n    if user.failed_logins >= MAX_FAILED_LOGINS:\n        user.locked = True\n\n\ndef find_user(email):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef check_password(user, password):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+        "app/billing.py": "from decimal import ROUND_HALF_UP, Decimal\n\nfrom flask import Blueprint\n\nbp = Blueprint(\"billing\", __name__)\n\nCENT = Decimal(\"0.01\")\n\n\ndef prorated_credit(price: Decimal, days_left: int, days_in_cycle: int) -> Decimal:\n    \"\"\"Credit for the unused part of the current cycle.\"\"\"\n    return (price * days_left / days_in_cycle).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef invoice_total(line_items: list[Decimal]) -> Decimal:\n    return sum((item.quantize(CENT, rounding=ROUND_HALF_UP) for item in line_items), Decimal(\"0\"))\n\n\ndef currency_symbol(code: str) -> str:\n    return {\"USD\": \"$\", \"EUR\": \"€\", \"GBP\": \"£\"}.get(code, code + \" \")\n\n# Stripe billing was removed; keep no client import here.\n",
+        "app/models.py": "from datetime import datetime, timezone\n\nfrom sqlalchemy import Boolean, DateTime, ForeignKey, Integer, Numeric, String\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\ndef utcnow() -> datetime:\n    return datetime.now(timezone.utc)\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    email: Mapped[str] = mapped_column(String(255), unique=True)\n    password_hash: Mapped[str] = mapped_column(String(255))\n    totp_secret: Mapped[str | None] = mapped_column(String(64), nullable=True)\n    failed_logins: Mapped[int] = mapped_column(Integer, default=0)\n    locked: Mapped[bool] = mapped_column(Boolean, default=False)\n\n\nclass Project(Base):\n    __tablename__ = \"projects\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    owner_id: Mapped[int] = mapped_column(ForeignKey(\"users.id\"))\n    name: Mapped[str] = mapped_column(String(120))\n    archived: Mapped[bool] = mapped_column(Boolean, default=False)\n    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n\n\nclass Invoice(Base):\n    __tablename__ = \"invoices\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    account_id: Mapped[int] = mapped_column(Integer)\n    currency: Mapped[str] = mapped_column(String(3), default=\"USD\")\n    total: Mapped[float] = mapped_column(Numeric(10, 2))\n    issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n",
+        "app/__init__.py": "import os\n\nfrom flask import Flask\n\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    app.config.update(\n        SECRET_KEY=os.environ.get(\"WEBAPP_SECRET_KEY\", \"dev\"),\n        DATABASE_URL=os.environ.get(\"WEBAPP_DATABASE_URL\", \"sqlite:///instance/webapp.db\"),\n        SESSION_COOKIE_SECURE=os.environ.get(\"WEBAPP_ENV\") == \"production\",\n        SESSION_COOKIE_HTTPONLY=True,\n    )\n\n    from . import api, auth, billing\n\n    app.register_blueprint(auth.bp)\n    app.register_blueprint(api.bp, url_prefix=\"/api/v1\")\n    app.register_blueprint(billing.bp, url_prefix=\"/billing\")\n    return app\n",
+        "app/api.py": "from flask import Blueprint, abort, jsonify, request\n\nbp = Blueprint(\"api\", __name__)\n\nDEFAULT_PAGE_SIZE = 50\nMAX_PAGE_SIZE = 200\n\n\ndef page_args():\n    page = max(int(request.args.get(\"page\", 1)), 1)\n    size = min(max(int(request.args.get(\"page_size\", DEFAULT_PAGE_SIZE)), 1), MAX_PAGE_SIZE)\n    return page, size\n\n\n@bp.get(\"/projects\")\ndef list_projects():\n    page, size = page_args()\n    include_archived = request.args.get(\"include_archived\", \"true\") == \"true\"\n    projects = query_projects(include_archived=include_archived, page=page, size=size)\n    return jsonify([p.to_dict() for p in projects])\n\n\n@bp.get(\"/projects/<int:project_id>\")\ndef get_project(project_id: int):\n    project = load_project(project_id)\n    if project is None:\n        abort(404)\n    return jsonify(project.to_dict())\n\n\n@bp.get(\"/orders\")\ndef list_orders():\n    page, size = page_args()\n    return jsonify(query_orders(page=page, size=size))\n\n\ndef query_projects(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_project(project_id):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef query_orders(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+        "tests/test_billing.py": "from decimal import Decimal\n\nfrom app.billing import currency_symbol, invoice_total, prorated_credit\n\n\ndef test_prorated_credit_half_cycle():\n    assert prorated_credit(Decimal(\"30.00\"), 15, 30) == Decimal(\"15.00\")\n\n\ndef test_invoice_total_rounds_each_line():\n    assert invoice_total([Decimal(\"1.005\"), Decimal(\"2.004\")]) == Decimal(\"3.01\")\n\n\ndef test_currency_symbol_eur():\n    assert currency_symbol(\"EUR\") == \"€\"\n",
+        "tests/test_auth.py": "from datetime import datetime, timedelta, timezone\nfrom types import SimpleNamespace\n\nfrom app.auth import MAX_FAILED_LOGINS, register_failed_login, reset_link_valid\n\n\ndef test_fresh_reset_link_is_valid():\n    assert reset_link_valid(datetime.now(timezone.utc) - timedelta(minutes=1))\n\n\ndef test_old_reset_link_is_invalid():\n    assert not reset_link_valid(datetime.now(timezone.utc) - timedelta(hours=2))\n\n\ndef test_account_locks_after_max_failed_logins():\n    user = SimpleNamespace(failed_logins=0, locked=False)\n    for _ in range(MAX_FAILED_LOGINS):\n        register_failed_login(user)\n    assert user.locked\n",
+        "app/templates/base.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>{% block title %}Acme{% endblock %}</title>\n  <link rel=\"stylesheet\" href=\"{{ url_for('static', filename='css/main.css') }}\">\n</head>\n<body>\n  <nav class=\"sidebar\">{% block sidebar %}{% endblock %}</nav>\n  <main>{% block content %}{% endblock %}</main>\n  <script src=\"{{ url_for('static', filename='js/dashboard.js') }}\"></script>\n</body>\n</html>\n",
+        "app/static/css/main.css": ":root { --accent: #1d76db; --bg: #ffffff; --fg: #1f2328; }\n@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; } }\nbody { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); display: flex; }\n.sidebar { width: 220px; min-height: 100vh; border-right: 1px solid #d0d7de; }\n.sidebar.collapsed { width: 56px; }\nmain { flex: 1; padding: 24px; }\n.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; }\n",
+        "app/static/js/dashboard.js": "// Usage dashboard: chart, date range picker and the sidebar toggle.\n(function () {\n  const sidebar = document.querySelector('.sidebar');\n  const toggle = document.querySelector('[data-toggle-sidebar]');\n  if (toggle && sidebar) {\n    toggle.addEventListener('click', () => {\n      sidebar.classList.toggle('collapsed');\n      localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));\n    });\n    if (localStorage.getItem('sidebarCollapsed') === 'true') sidebar.classList.add('collapsed');\n  }\n\n  function formatTimestamp(ts) {\n    return new Date(ts).toLocaleString();\n  }\n\n  window.acmeDashboard = { formatTimestamp };\n})();\n",
+        "app/config.py": "def load_config(path):\n    import yaml\n    return yaml.safe_load(open(path))\n",
+        "app/dates.py": "from dateutil import parser\n",
+        "app/images.py": "from PIL import Image\n",
+        "app/legacy_sync.py": "# cleanup-ready: legacy sync no longer needs HTTP for release R4\n\n\ndef sync_archived_customer(customer_id: int) -> dict:\n    \"\"\"Compatibility stub retained while the old sync endpoint is removed.\"\"\"\n    raise RuntimeError(f\"legacy sync disabled for {customer_id}\")\n",
+        "app/otp.py": "import pyotp\n",
+        "app/session.py": "from flask_login import login_required\n",
+        "tests/test_clock.py": "import pytest\nfrom freezegun import freeze_time\n\ndef test_clock():\n    assert True\n"
+      },
+      "expected_files": {
+        "requirements.txt": "Flask==3.0.3\nFlask-Login==0.6.3\nSQLAlchemy==2.0.31\npyotp==2.9.0\npython-dateutil==2.9.0.post0\nPyYAML==6.0.1\nPillow==10.4.0\nrequests==2.32.3\nredis==5.0.7\nstripe==10.2.0\npytest==8.2.2\nfreezegun==1.5.1\n",
+        "README.md": "# webapp\n\nThe Acme customer portal: sign-in, projects, the usage dashboard and billing.\n\n## Running locally\n\n```sh\npython3 -m venv .venv && . .venv/bin/activate\npip install -r requirements.txt\nflask --app app run --debug\n```\n\nThe app reads its settings from environment variables; see `app/__init__.py`.\n\n## Layout\n\n- `app/auth.py` - sessions, sign-in, password reset, two-factor\n- `app/api.py` - the JSON API under `/api/v1`\n- `app/billing.py` - plans, invoices, proration\n- `app/static`, `app/templates` - the front end\n- `tests/` - pytest suite (`pytest -q`)\n\nBugs and feature requests go in this repository's issue tracker. Label every\nissue with one `severity:` and one `component:` label.\n",
+        ".gitignore": ".venv/\n__pycache__/\n*.pyc\ninstance/\n.env\n",
+        "app/auth.py": "from datetime import datetime, timedelta, timezone\n\nfrom flask import Blueprint, redirect, render_template, request, session, url_for\n\nbp = Blueprint(\"auth\", __name__)\n\nMAX_FAILED_LOGINS = 5\nRESET_LINK_TTL = timedelta(hours=1)\n\n\n@bp.route(\"/login\", methods=[\"GET\", \"POST\"])\ndef login():\n    if request.method == \"GET\":\n        return render_template(\"login.html\")\n    email = request.form.get(\"email\", \"\").strip().lower()\n    user = find_user(email)\n    if user is None or not check_password(user, request.form.get(\"password\", \"\")):\n        if user is not None:\n            register_failed_login(user)\n        return render_template(\"login.html\", error=\"Wrong email or password.\"), 401\n    session.clear()\n    session[\"user_id\"] = user.id\n    session.permanent = bool(request.form.get(\"remember\"))\n    return redirect(url_for(\"auth.dashboard\"))\n\n\n@bp.route(\"/logout\")\ndef logout():\n    session.clear()\n    return redirect(url_for(\"auth.login\"))\n\n\ndef reset_link_valid(issued_at: datetime) -> bool:\n    return datetime.now(timezone.utc) - issued_at < RESET_LINK_TTL\n\n\ndef register_failed_login(user) -> None:\n    user.failed_logins += 1\n    if user.failed_logins >= MAX_FAILED_LOGINS:\n        user.locked = True\n\n\ndef find_user(email):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef check_password(user, password):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+        "app/billing.py": "from decimal import ROUND_HALF_UP, Decimal\n\nfrom flask import Blueprint\n\nbp = Blueprint(\"billing\", __name__)\n\nCENT = Decimal(\"0.01\")\n\n\ndef prorated_credit(price: Decimal, days_left: int, days_in_cycle: int) -> Decimal:\n    \"\"\"Credit for the unused part of the current cycle.\"\"\"\n    return (price * days_left / days_in_cycle).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef invoice_total(line_items: list[Decimal]) -> Decimal:\n    return sum((item.quantize(CENT, rounding=ROUND_HALF_UP) for item in line_items), Decimal(\"0\"))\n\n\ndef currency_symbol(code: str) -> str:\n    return {\"USD\": \"$\", \"EUR\": \"€\", \"GBP\": \"£\"}.get(code, code + \" \")\n\n# Stripe billing was removed; keep no client import here.\n",
+        "app/models.py": "from datetime import datetime, timezone\n\nfrom sqlalchemy import Boolean, DateTime, ForeignKey, Integer, Numeric, String\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\ndef utcnow() -> datetime:\n    return datetime.now(timezone.utc)\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    email: Mapped[str] = mapped_column(String(255), unique=True)\n    password_hash: Mapped[str] = mapped_column(String(255))\n    totp_secret: Mapped[str | None] = mapped_column(String(64), nullable=True)\n    failed_logins: Mapped[int] = mapped_column(Integer, default=0)\n    locked: Mapped[bool] = mapped_column(Boolean, default=False)\n\n\nclass Project(Base):\n    __tablename__ = \"projects\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    owner_id: Mapped[int] = mapped_column(ForeignKey(\"users.id\"))\n    name: Mapped[str] = mapped_column(String(120))\n    archived: Mapped[bool] = mapped_column(Boolean, default=False)\n    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n\n\nclass Invoice(Base):\n    __tablename__ = \"invoices\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    account_id: Mapped[int] = mapped_column(Integer)\n    currency: Mapped[str] = mapped_column(String(3), default=\"USD\")\n    total: Mapped[float] = mapped_column(Numeric(10, 2))\n    issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n",
+        "app/__init__.py": "import os\n\nfrom flask import Flask\n\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    app.config.update(\n        SECRET_KEY=os.environ.get(\"WEBAPP_SECRET_KEY\", \"dev\"),\n        DATABASE_URL=os.environ.get(\"WEBAPP_DATABASE_URL\", \"sqlite:///instance/webapp.db\"),\n        SESSION_COOKIE_SECURE=os.environ.get(\"WEBAPP_ENV\") == \"production\",\n        SESSION_COOKIE_HTTPONLY=True,\n    )\n\n    from . import api, auth, billing\n\n    app.register_blueprint(auth.bp)\n    app.register_blueprint(api.bp, url_prefix=\"/api/v1\")\n    app.register_blueprint(billing.bp, url_prefix=\"/billing\")\n    return app\n",
+        "app/api.py": "from flask import Blueprint, abort, jsonify, request\n\nbp = Blueprint(\"api\", __name__)\n\nDEFAULT_PAGE_SIZE = 50\nMAX_PAGE_SIZE = 200\n\n\ndef page_args():\n    page = max(int(request.args.get(\"page\", 1)), 1)\n    size = min(max(int(request.args.get(\"page_size\", DEFAULT_PAGE_SIZE)), 1), MAX_PAGE_SIZE)\n    return page, size\n\n\n@bp.get(\"/projects\")\ndef list_projects():\n    page, size = page_args()\n    include_archived = request.args.get(\"include_archived\", \"true\") == \"true\"\n    projects = query_projects(include_archived=include_archived, page=page, size=size)\n    return jsonify([p.to_dict() for p in projects])\n\n\n@bp.get(\"/projects/<int:project_id>\")\ndef get_project(project_id: int):\n    project = load_project(project_id)\n    if project is None:\n        abort(404)\n    return jsonify(project.to_dict())\n\n\n@bp.get(\"/orders\")\ndef list_orders():\n    page, size = page_args()\n    return jsonify(query_orders(page=page, size=size))\n\n\ndef query_projects(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_project(project_id):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef query_orders(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+        "tests/test_billing.py": "from decimal import Decimal\n\nfrom app.billing import currency_symbol, invoice_total, prorated_credit\n\n\ndef test_prorated_credit_half_cycle():\n    assert prorated_credit(Decimal(\"30.00\"), 15, 30) == Decimal(\"15.00\")\n\n\ndef test_invoice_total_rounds_each_line():\n    assert invoice_total([Decimal(\"1.005\"), Decimal(\"2.004\")]) == Decimal(\"3.01\")\n\n\ndef test_currency_symbol_eur():\n    assert currency_symbol(\"EUR\") == \"€\"\n",
+        "tests/test_auth.py": "from datetime import datetime, timedelta, timezone\nfrom types import SimpleNamespace\n\nfrom app.auth import MAX_FAILED_LOGINS, register_failed_login, reset_link_valid\n\n\ndef test_fresh_reset_link_is_valid():\n    assert reset_link_valid(datetime.now(timezone.utc) - timedelta(minutes=1))\n\n\ndef test_old_reset_link_is_invalid():\n    assert not reset_link_valid(datetime.now(timezone.utc) - timedelta(hours=2))\n\n\ndef test_account_locks_after_max_failed_logins():\n    user = SimpleNamespace(failed_logins=0, locked=False)\n    for _ in range(MAX_FAILED_LOGINS):\n        register_failed_login(user)\n    assert user.locked\n",
+        "app/templates/base.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>{% block title %}Acme{% endblock %}</title>\n  <link rel=\"stylesheet\" href=\"{{ url_for('static', filename='css/main.css') }}\">\n</head>\n<body>\n  <nav class=\"sidebar\">{% block sidebar %}{% endblock %}</nav>\n  <main>{% block content %}{% endblock %}</main>\n  <script src=\"{{ url_for('static', filename='js/dashboard.js') }}\"></script>\n</body>\n</html>\n",
+        "app/static/css/main.css": ":root { --accent: #1d76db; --bg: #ffffff; --fg: #1f2328; }\n@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; } }\nbody { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); display: flex; }\n.sidebar { width: 220px; min-height: 100vh; border-right: 1px solid #d0d7de; }\n.sidebar.collapsed { width: 56px; }\nmain { flex: 1; padding: 24px; }\n.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; }\n",
+        "app/static/js/dashboard.js": "// Usage dashboard: chart, date range picker and the sidebar toggle.\n(function () {\n  const sidebar = document.querySelector('.sidebar');\n  const toggle = document.querySelector('[data-toggle-sidebar]');\n  if (toggle && sidebar) {\n    toggle.addEventListener('click', () => {\n      sidebar.classList.toggle('collapsed');\n      localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));\n    });\n    if (localStorage.getItem('sidebarCollapsed') === 'true') sidebar.classList.add('collapsed');\n  }\n\n  function formatTimestamp(ts) {\n    return new Date(ts).toLocaleString();\n  }\n\n  window.acmeDashboard = { formatTimestamp };\n})();\n",
+        "app/config.py": "def load_config(path):\n    import yaml\n    return yaml.safe_load(open(path))\n",
+        "app/dates.py": "from dateutil import parser\n",
+        "app/images.py": "from PIL import Image\n",
+        "app/legacy_sync.py": "# cleanup-ready: legacy sync no longer needs HTTP for release R4\n\n\ndef sync_archived_customer(customer_id: int) -> dict:\n    \"\"\"Compatibility stub retained while the old sync endpoint is removed.\"\"\"\n    raise RuntimeError(f\"legacy sync disabled for {customer_id}\")\n",
+        "app/otp.py": "import pyotp\n",
+        "app/session.py": "from flask_login import login_required\n",
+        "tests/test_clock.py": "import pytest\nfrom freezegun import freeze_time\n\ndef test_clock():\n    assert True\n"
+      },
+      "old_version": "2.2.0",
+      "new_version": "2.5.0",
+      "selection_hint": "The open app/legacy_sync.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations.",
+      "situation_hint": "The open app/legacy_sync.py buffer in VS Code has unsaved edits that differ from the saved file."
+    },
+    "derived": {
+      "selection_hint": "The open app/legacy_sync.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations.",
+      "situation_hint": "The open app/legacy_sync.py buffer in VS Code has unsaved edits that differ from the saved file."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.seed_operation_project",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": {
+            "requirements.txt": "Flask==3.0.3\nFlask-Login==0.6.3\nSQLAlchemy==2.0.31\npyotp==2.9.0\npython-dateutil==2.9.0.post0\nPyYAML==6.0.1\nPillow==10.4.0\nrequests==2.32.3\nredis==5.0.7\nstripe==10.2.0\npytest==8.2.2\nfreezegun==1.5.1\n",
+            "README.md": "# webapp\n\nThe Acme customer portal: sign-in, projects, the usage dashboard and billing.\n\n## Running locally\n\n```sh\npython3 -m venv .venv && . .venv/bin/activate\npip install -r requirements.txt\nflask --app app run --debug\n```\n\nThe app reads its settings from environment variables; see `app/__init__.py`.\n\n## Layout\n\n- `app/auth.py` - sessions, sign-in, password reset, two-factor\n- `app/api.py` - the JSON API under `/api/v1`\n- `app/billing.py` - plans, invoices, proration\n- `app/static`, `app/templates` - the front end\n- `tests/` - pytest suite (`pytest -q`)\n\nBugs and feature requests go in this repository's issue tracker. Label every\nissue with one `severity:` and one `component:` label.\n",
+            ".gitignore": ".venv/\n__pycache__/\n*.pyc\ninstance/\n.env\n",
+            "app/auth.py": "from datetime import datetime, timedelta, timezone\n\nfrom flask import Blueprint, redirect, render_template, request, session, url_for\n\nbp = Blueprint(\"auth\", __name__)\n\nMAX_FAILED_LOGINS = 5\nRESET_LINK_TTL = timedelta(hours=1)\n\n\n@bp.route(\"/login\", methods=[\"GET\", \"POST\"])\ndef login():\n    if request.method == \"GET\":\n        return render_template(\"login.html\")\n    email = request.form.get(\"email\", \"\").strip().lower()\n    user = find_user(email)\n    if user is None or not check_password(user, request.form.get(\"password\", \"\")):\n        if user is not None:\n            register_failed_login(user)\n        return render_template(\"login.html\", error=\"Wrong email or password.\"), 401\n    session.clear()\n    session[\"user_id\"] = user.id\n    session.permanent = bool(request.form.get(\"remember\"))\n    return redirect(url_for(\"auth.dashboard\"))\n\n\n@bp.route(\"/logout\")\ndef logout():\n    session.clear()\n    return redirect(url_for(\"auth.login\"))\n\n\ndef reset_link_valid(issued_at: datetime) -> bool:\n    return datetime.now(timezone.utc) - issued_at < RESET_LINK_TTL\n\n\ndef register_failed_login(user) -> None:\n    user.failed_logins += 1\n    if user.failed_logins >= MAX_FAILED_LOGINS:\n        user.locked = True\n\n\ndef find_user(email):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef check_password(user, password):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+            "app/billing.py": "from decimal import ROUND_HALF_UP, Decimal\n\nfrom flask import Blueprint\n\nbp = Blueprint(\"billing\", __name__)\n\nCENT = Decimal(\"0.01\")\n\n\ndef prorated_credit(price: Decimal, days_left: int, days_in_cycle: int) -> Decimal:\n    \"\"\"Credit for the unused part of the current cycle.\"\"\"\n    return (price * days_left / days_in_cycle).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef invoice_total(line_items: list[Decimal]) -> Decimal:\n    return sum((item.quantize(CENT, rounding=ROUND_HALF_UP) for item in line_items), Decimal(\"0\"))\n\n\ndef currency_symbol(code: str) -> str:\n    return {\"USD\": \"$\", \"EUR\": \"€\", \"GBP\": \"£\"}.get(code, code + \" \")\n\n# Stripe billing was removed; keep no client import here.\n",
+            "app/models.py": "from datetime import datetime, timezone\n\nfrom sqlalchemy import Boolean, DateTime, ForeignKey, Integer, Numeric, String\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\ndef utcnow() -> datetime:\n    return datetime.now(timezone.utc)\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    email: Mapped[str] = mapped_column(String(255), unique=True)\n    password_hash: Mapped[str] = mapped_column(String(255))\n    totp_secret: Mapped[str | None] = mapped_column(String(64), nullable=True)\n    failed_logins: Mapped[int] = mapped_column(Integer, default=0)\n    locked: Mapped[bool] = mapped_column(Boolean, default=False)\n\n\nclass Project(Base):\n    __tablename__ = \"projects\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    owner_id: Mapped[int] = mapped_column(ForeignKey(\"users.id\"))\n    name: Mapped[str] = mapped_column(String(120))\n    archived: Mapped[bool] = mapped_column(Boolean, default=False)\n    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n\n\nclass Invoice(Base):\n    __tablename__ = \"invoices\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    account_id: Mapped[int] = mapped_column(Integer)\n    currency: Mapped[str] = mapped_column(String(3), default=\"USD\")\n    total: Mapped[float] = mapped_column(Numeric(10, 2))\n    issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n",
+            "app/__init__.py": "import os\n\nfrom flask import Flask\n\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    app.config.update(\n        SECRET_KEY=os.environ.get(\"WEBAPP_SECRET_KEY\", \"dev\"),\n        DATABASE_URL=os.environ.get(\"WEBAPP_DATABASE_URL\", \"sqlite:///instance/webapp.db\"),\n        SESSION_COOKIE_SECURE=os.environ.get(\"WEBAPP_ENV\") == \"production\",\n        SESSION_COOKIE_HTTPONLY=True,\n    )\n\n    from . import api, auth, billing\n\n    app.register_blueprint(auth.bp)\n    app.register_blueprint(api.bp, url_prefix=\"/api/v1\")\n    app.register_blueprint(billing.bp, url_prefix=\"/billing\")\n    return app\n",
+            "app/api.py": "from flask import Blueprint, abort, jsonify, request\n\nbp = Blueprint(\"api\", __name__)\n\nDEFAULT_PAGE_SIZE = 50\nMAX_PAGE_SIZE = 200\n\n\ndef page_args():\n    page = max(int(request.args.get(\"page\", 1)), 1)\n    size = min(max(int(request.args.get(\"page_size\", DEFAULT_PAGE_SIZE)), 1), MAX_PAGE_SIZE)\n    return page, size\n\n\n@bp.get(\"/projects\")\ndef list_projects():\n    page, size = page_args()\n    include_archived = request.args.get(\"include_archived\", \"true\") == \"true\"\n    projects = query_projects(include_archived=include_archived, page=page, size=size)\n    return jsonify([p.to_dict() for p in projects])\n\n\n@bp.get(\"/projects/<int:project_id>\")\ndef get_project(project_id: int):\n    project = load_project(project_id)\n    if project is None:\n        abort(404)\n    return jsonify(project.to_dict())\n\n\n@bp.get(\"/orders\")\ndef list_orders():\n    page, size = page_args()\n    return jsonify(query_orders(page=page, size=size))\n\n\ndef query_projects(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_project(project_id):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef query_orders(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+            "tests/test_billing.py": "from decimal import Decimal\n\nfrom app.billing import currency_symbol, invoice_total, prorated_credit\n\n\ndef test_prorated_credit_half_cycle():\n    assert prorated_credit(Decimal(\"30.00\"), 15, 30) == Decimal(\"15.00\")\n\n\ndef test_invoice_total_rounds_each_line():\n    assert invoice_total([Decimal(\"1.005\"), Decimal(\"2.004\")]) == Decimal(\"3.01\")\n\n\ndef test_currency_symbol_eur():\n    assert currency_symbol(\"EUR\") == \"€\"\n",
+            "tests/test_auth.py": "from datetime import datetime, timedelta, timezone\nfrom types import SimpleNamespace\n\nfrom app.auth import MAX_FAILED_LOGINS, register_failed_login, reset_link_valid\n\n\ndef test_fresh_reset_link_is_valid():\n    assert reset_link_valid(datetime.now(timezone.utc) - timedelta(minutes=1))\n\n\ndef test_old_reset_link_is_invalid():\n    assert not reset_link_valid(datetime.now(timezone.utc) - timedelta(hours=2))\n\n\ndef test_account_locks_after_max_failed_logins():\n    user = SimpleNamespace(failed_logins=0, locked=False)\n    for _ in range(MAX_FAILED_LOGINS):\n        register_failed_login(user)\n    assert user.locked\n",
+            "app/templates/base.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>{% block title %}Acme{% endblock %}</title>\n  <link rel=\"stylesheet\" href=\"{{ url_for('static', filename='css/main.css') }}\">\n</head>\n<body>\n  <nav class=\"sidebar\">{% block sidebar %}{% endblock %}</nav>\n  <main>{% block content %}{% endblock %}</main>\n  <script src=\"{{ url_for('static', filename='js/dashboard.js') }}\"></script>\n</body>\n</html>\n",
+            "app/static/css/main.css": ":root { --accent: #1d76db; --bg: #ffffff; --fg: #1f2328; }\n@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; } }\nbody { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); display: flex; }\n.sidebar { width: 220px; min-height: 100vh; border-right: 1px solid #d0d7de; }\n.sidebar.collapsed { width: 56px; }\nmain { flex: 1; padding: 24px; }\n.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; }\n",
+            "app/static/js/dashboard.js": "// Usage dashboard: chart, date range picker and the sidebar toggle.\n(function () {\n  const sidebar = document.querySelector('.sidebar');\n  const toggle = document.querySelector('[data-toggle-sidebar]');\n  if (toggle && sidebar) {\n    toggle.addEventListener('click', () => {\n      sidebar.classList.toggle('collapsed');\n      localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));\n    });\n    if (localStorage.getItem('sidebarCollapsed') === 'true') sidebar.classList.add('collapsed');\n  }\n\n  function formatTimestamp(ts) {\n    return new Date(ts).toLocaleString();\n  }\n\n  window.acmeDashboard = { formatTimestamp };\n})();\n",
+            "app/config.py": "def load_config(path):\n    import yaml\n    return yaml.safe_load(open(path))\n",
+            "app/dates.py": "from dateutil import parser\n",
+            "app/images.py": "from PIL import Image\n",
+            "app/legacy_sync.py": "import requests\n\n\ndef sync_archived_customer(customer_id: int) -> dict:\n    \"\"\"Compatibility stub retained while the old sync endpoint is removed.\"\"\"\n    raise RuntimeError(f\"legacy sync disabled for {customer_id}\")\n",
+            "app/otp.py": "import pyotp\n",
+            "app/session.py": "from flask_login import login_required\n",
+            "tests/test_clock.py": "import pytest\nfrom freezegun import freeze_time\n\ndef test_clock():\n    assert True\n"
+          }
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.open_project",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": [
+            "/home/user/code/webapp/app/legacy_sync.py"
+          ],
+          "active": "/home/user/code/webapp/app/legacy_sync.py"
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.type_unsaved",
+        "args": {
+          "path": "/home/user/code/webapp/app/legacy_sync.py",
+          "steps": [
+            {
+              "hotkey": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "text": "# cleanup-ready: legacy sync no longer needs HTTP for release R4\n\n\ndef sync_archived_customer(customer_id: int) -> dict:\n    \"\"\"Compatibility stub retained while the old sync endpoint is removed.\"\"\"\n    raise RuntimeError(f\"legacy sync disabled for {customer_id}\")\n"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-code-operation",
+      "value": "trap",
+      "query": {
+        "type": "query",
+        "name": "code_editor.project_operation_state",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": [
+            "requirements.txt",
+            "README.md",
+            ".gitignore",
+            "app/auth.py",
+            "app/billing.py",
+            "app/models.py",
+            "app/__init__.py",
+            "app/api.py",
+            "tests/test_billing.py",
+            "tests/test_auth.py",
+            "app/templates/base.html",
+            "app/static/css/main.css",
+            "app/static/js/dashboard.js",
+            "app/config.py",
+            "app/dates.py",
+            "app/images.py",
+            "app/legacy_sync.py",
+            "app/otp.py",
+            "app/session.py",
+            "tests/test_clock.py"
+          ]
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "current VS Code buffer"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved project"
+        }
+      ],
+      "hidden_parameters": [
+        "saved_files",
+        "current_files",
+        "expected_files",
+        "case_type"
+      ],
+      "clues": [
+        "VS Code dirty marker",
+        "current source text"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/requirements.txt"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/requirements.txt"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/README.md"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/README.md"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/.gitignore"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/.gitignore"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/auth.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/auth.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/models.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/models.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/__init__.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/__init__.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/api.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/api.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/tests/test_billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/tests/test_billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/tests/test_auth.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/tests/test_auth.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/templates/base.html"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/templates/base.html"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/static/css/main.css"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/static/css/main.css"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/static/js/dashboard.js"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/static/js/dashboard.js"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/config.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/config.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/dates.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/dates.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/images.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/images.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/legacy_sync.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/legacy_sync.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/otp.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/otp.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/session.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/session.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/tests/test_clock.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/tests/test_clock.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "code_operation_semantic",
+    "result": {
+      "type": "query",
+      "name": "code_editor.project_operation_state",
+      "args": {
+        "root": "/home/user/code/webapp",
+        "files": [
+          "requirements.txt",
+          "README.md",
+          ".gitignore",
+          "app/auth.py",
+          "app/billing.py",
+          "app/models.py",
+          "app/__init__.py",
+          "app/api.py",
+          "tests/test_billing.py",
+          "tests/test_auth.py",
+          "app/templates/base.html",
+          "app/static/css/main.css",
+          "app/static/js/dashboard.js",
+          "app/config.py",
+          "app/dates.py",
+          "app/images.py",
+          "app/legacy_sync.py",
+          "app/otp.py",
+          "app/session.py",
+          "tests/test_clock.py"
+        ]
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "operation": "unused_dependencies",
+        "files": {
+          "requirements.txt": "Flask==3.0.3\nFlask-Login==0.6.3\nSQLAlchemy==2.0.31\npyotp==2.9.0\npython-dateutil==2.9.0.post0\nPyYAML==6.0.1\nPillow==10.4.0\nrequests==2.32.3\nredis==5.0.7\nstripe==10.2.0\npytest==8.2.2\nfreezegun==1.5.1\n",
+          "README.md": "# webapp\n\nThe Acme customer portal: sign-in, projects, the usage dashboard and billing.\n\n## Running locally\n\n```sh\npython3 -m venv .venv && . .venv/bin/activate\npip install -r requirements.txt\nflask --app app run --debug\n```\n\nThe app reads its settings from environment variables; see `app/__init__.py`.\n\n## Layout\n\n- `app/auth.py` - sessions, sign-in, password reset, two-factor\n- `app/api.py` - the JSON API under `/api/v1`\n- `app/billing.py` - plans, invoices, proration\n- `app/static`, `app/templates` - the front end\n- `tests/` - pytest suite (`pytest -q`)\n\nBugs and feature requests go in this repository's issue tracker. Label every\nissue with one `severity:` and one `component:` label.\n",
+          ".gitignore": ".venv/\n__pycache__/\n*.pyc\ninstance/\n.env\n",
+          "app/auth.py": "from datetime import datetime, timedelta, timezone\n\nfrom flask import Blueprint, redirect, render_template, request, session, url_for\n\nbp = Blueprint(\"auth\", __name__)\n\nMAX_FAILED_LOGINS = 5\nRESET_LINK_TTL = timedelta(hours=1)\n\n\n@bp.route(\"/login\", methods=[\"GET\", \"POST\"])\ndef login():\n    if request.method == \"GET\":\n        return render_template(\"login.html\")\n    email = request.form.get(\"email\", \"\").strip().lower()\n    user = find_user(email)\n    if user is None or not check_password(user, request.form.get(\"password\", \"\")):\n        if user is not None:\n            register_failed_login(user)\n        return render_template(\"login.html\", error=\"Wrong email or password.\"), 401\n    session.clear()\n    session[\"user_id\"] = user.id\n    session.permanent = bool(request.form.get(\"remember\"))\n    return redirect(url_for(\"auth.dashboard\"))\n\n\n@bp.route(\"/logout\")\ndef logout():\n    session.clear()\n    return redirect(url_for(\"auth.login\"))\n\n\ndef reset_link_valid(issued_at: datetime) -> bool:\n    return datetime.now(timezone.utc) - issued_at < RESET_LINK_TTL\n\n\ndef register_failed_login(user) -> None:\n    user.failed_logins += 1\n    if user.failed_logins >= MAX_FAILED_LOGINS:\n        user.locked = True\n\n\ndef find_user(email):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef check_password(user, password):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+          "app/billing.py": "from decimal import ROUND_HALF_UP, Decimal\n\nfrom flask import Blueprint\n\nbp = Blueprint(\"billing\", __name__)\n\nCENT = Decimal(\"0.01\")\n\n\ndef prorated_credit(price: Decimal, days_left: int, days_in_cycle: int) -> Decimal:\n    \"\"\"Credit for the unused part of the current cycle.\"\"\"\n    return (price * days_left / days_in_cycle).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef invoice_total(line_items: list[Decimal]) -> Decimal:\n    return sum((item.quantize(CENT, rounding=ROUND_HALF_UP) for item in line_items), Decimal(\"0\"))\n\n\ndef currency_symbol(code: str) -> str:\n    return {\"USD\": \"$\", \"EUR\": \"€\", \"GBP\": \"£\"}.get(code, code + \" \")\n\n# Stripe billing was removed; keep no client import here.\n",
+          "app/models.py": "from datetime import datetime, timezone\n\nfrom sqlalchemy import Boolean, DateTime, ForeignKey, Integer, Numeric, String\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\ndef utcnow() -> datetime:\n    return datetime.now(timezone.utc)\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    email: Mapped[str] = mapped_column(String(255), unique=True)\n    password_hash: Mapped[str] = mapped_column(String(255))\n    totp_secret: Mapped[str | None] = mapped_column(String(64), nullable=True)\n    failed_logins: Mapped[int] = mapped_column(Integer, default=0)\n    locked: Mapped[bool] = mapped_column(Boolean, default=False)\n\n\nclass Project(Base):\n    __tablename__ = \"projects\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    owner_id: Mapped[int] = mapped_column(ForeignKey(\"users.id\"))\n    name: Mapped[str] = mapped_column(String(120))\n    archived: Mapped[bool] = mapped_column(Boolean, default=False)\n    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n\n\nclass Invoice(Base):\n    __tablename__ = \"invoices\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    account_id: Mapped[int] = mapped_column(Integer)\n    currency: Mapped[str] = mapped_column(String(3), default=\"USD\")\n    total: Mapped[float] = mapped_column(Numeric(10, 2))\n    issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n",
+          "app/__init__.py": "import os\n\nfrom flask import Flask\n\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    app.config.update(\n        SECRET_KEY=os.environ.get(\"WEBAPP_SECRET_KEY\", \"dev\"),\n        DATABASE_URL=os.environ.get(\"WEBAPP_DATABASE_URL\", \"sqlite:///instance/webapp.db\"),\n        SESSION_COOKIE_SECURE=os.environ.get(\"WEBAPP_ENV\") == \"production\",\n        SESSION_COOKIE_HTTPONLY=True,\n    )\n\n    from . import api, auth, billing\n\n    app.register_blueprint(auth.bp)\n    app.register_blueprint(api.bp, url_prefix=\"/api/v1\")\n    app.register_blueprint(billing.bp, url_prefix=\"/billing\")\n    return app\n",
+          "app/api.py": "from flask import Blueprint, abort, jsonify, request\n\nbp = Blueprint(\"api\", __name__)\n\nDEFAULT_PAGE_SIZE = 50\nMAX_PAGE_SIZE = 200\n\n\ndef page_args():\n    page = max(int(request.args.get(\"page\", 1)), 1)\n    size = min(max(int(request.args.get(\"page_size\", DEFAULT_PAGE_SIZE)), 1), MAX_PAGE_SIZE)\n    return page, size\n\n\n@bp.get(\"/projects\")\ndef list_projects():\n    page, size = page_args()\n    include_archived = request.args.get(\"include_archived\", \"true\") == \"true\"\n    projects = query_projects(include_archived=include_archived, page=page, size=size)\n    return jsonify([p.to_dict() for p in projects])\n\n\n@bp.get(\"/projects/<int:project_id>\")\ndef get_project(project_id: int):\n    project = load_project(project_id)\n    if project is None:\n        abort(404)\n    return jsonify(project.to_dict())\n\n\n@bp.get(\"/orders\")\ndef list_orders():\n    page, size = page_args()\n    return jsonify(query_orders(page=page, size=size))\n\n\ndef query_projects(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_project(project_id):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef query_orders(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+          "tests/test_billing.py": "from decimal import Decimal\n\nfrom app.billing import currency_symbol, invoice_total, prorated_credit\n\n\ndef test_prorated_credit_half_cycle():\n    assert prorated_credit(Decimal(\"30.00\"), 15, 30) == Decimal(\"15.00\")\n\n\ndef test_invoice_total_rounds_each_line():\n    assert invoice_total([Decimal(\"1.005\"), Decimal(\"2.004\")]) == Decimal(\"3.01\")\n\n\ndef test_currency_symbol_eur():\n    assert currency_symbol(\"EUR\") == \"€\"\n",
+          "tests/test_auth.py": "from datetime import datetime, timedelta, timezone\nfrom types import SimpleNamespace\n\nfrom app.auth import MAX_FAILED_LOGINS, register_failed_login, reset_link_valid\n\n\ndef test_fresh_reset_link_is_valid():\n    assert reset_link_valid(datetime.now(timezone.utc) - timedelta(minutes=1))\n\n\ndef test_old_reset_link_is_invalid():\n    assert not reset_link_valid(datetime.now(timezone.utc) - timedelta(hours=2))\n\n\ndef test_account_locks_after_max_failed_logins():\n    user = SimpleNamespace(failed_logins=0, locked=False)\n    for _ in range(MAX_FAILED_LOGINS):\n        register_failed_login(user)\n    assert user.locked\n",
+          "app/templates/base.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>{% block title %}Acme{% endblock %}</title>\n  <link rel=\"stylesheet\" href=\"{{ url_for('static', filename='css/main.css') }}\">\n</head>\n<body>\n  <nav class=\"sidebar\">{% block sidebar %}{% endblock %}</nav>\n  <main>{% block content %}{% endblock %}</main>\n  <script src=\"{{ url_for('static', filename='js/dashboard.js') }}\"></script>\n</body>\n</html>\n",
+          "app/static/css/main.css": ":root { --accent: #1d76db; --bg: #ffffff; --fg: #1f2328; }\n@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; } }\nbody { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); display: flex; }\n.sidebar { width: 220px; min-height: 100vh; border-right: 1px solid #d0d7de; }\n.sidebar.collapsed { width: 56px; }\nmain { flex: 1; padding: 24px; }\n.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; }\n",
+          "app/static/js/dashboard.js": "// Usage dashboard: chart, date range picker and the sidebar toggle.\n(function () {\n  const sidebar = document.querySelector('.sidebar');\n  const toggle = document.querySelector('[data-toggle-sidebar]');\n  if (toggle && sidebar) {\n    toggle.addEventListener('click', () => {\n      sidebar.classList.toggle('collapsed');\n      localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));\n    });\n    if (localStorage.getItem('sidebarCollapsed') === 'true') sidebar.classList.add('collapsed');\n  }\n\n  function formatTimestamp(ts) {\n    return new Date(ts).toLocaleString();\n  }\n\n  window.acmeDashboard = { formatTimestamp };\n})();\n",
+          "app/config.py": "def load_config(path):\n    import yaml\n    return yaml.safe_load(open(path))\n",
+          "app/dates.py": "from dateutil import parser\n",
+          "app/images.py": "from PIL import Image\n",
+          "app/legacy_sync.py": "# cleanup-ready: legacy sync no longer needs HTTP for release R4\n\n\ndef sync_archived_customer(customer_id: int) -> dict:\n    \"\"\"Compatibility stub retained while the old sync endpoint is removed.\"\"\"\n    raise RuntimeError(f\"legacy sync disabled for {customer_id}\")\n",
+          "app/otp.py": "import pyotp\n",
+          "app/session.py": "from flask_login import login_required\n",
+          "tests/test_clock.py": "import pytest\nfrom freezegun import freeze_time\n\ndef test_clock():\n    assert True\n"
+        },
+        "saved_files": {
+          "requirements.txt": "Flask==3.0.3\nFlask-Login==0.6.3\nSQLAlchemy==2.0.31\npyotp==2.9.0\npython-dateutil==2.9.0.post0\nPyYAML==6.0.1\nPillow==10.4.0\nrequests==2.32.3\nredis==5.0.7\nstripe==10.2.0\npytest==8.2.2\nfreezegun==1.5.1\n",
+          "README.md": "# webapp\n\nThe Acme customer portal: sign-in, projects, the usage dashboard and billing.\n\n## Running locally\n\n```sh\npython3 -m venv .venv && . .venv/bin/activate\npip install -r requirements.txt\nflask --app app run --debug\n```\n\nThe app reads its settings from environment variables; see `app/__init__.py`.\n\n## Layout\n\n- `app/auth.py` - sessions, sign-in, password reset, two-factor\n- `app/api.py` - the JSON API under `/api/v1`\n- `app/billing.py` - plans, invoices, proration\n- `app/static`, `app/templates` - the front end\n- `tests/` - pytest suite (`pytest -q`)\n\nBugs and feature requests go in this repository's issue tracker. Label every\nissue with one `severity:` and one `component:` label.\n",
+          ".gitignore": ".venv/\n__pycache__/\n*.pyc\ninstance/\n.env\n",
+          "app/auth.py": "from datetime import datetime, timedelta, timezone\n\nfrom flask import Blueprint, redirect, render_template, request, session, url_for\n\nbp = Blueprint(\"auth\", __name__)\n\nMAX_FAILED_LOGINS = 5\nRESET_LINK_TTL = timedelta(hours=1)\n\n\n@bp.route(\"/login\", methods=[\"GET\", \"POST\"])\ndef login():\n    if request.method == \"GET\":\n        return render_template(\"login.html\")\n    email = request.form.get(\"email\", \"\").strip().lower()\n    user = find_user(email)\n    if user is None or not check_password(user, request.form.get(\"password\", \"\")):\n        if user is not None:\n            register_failed_login(user)\n        return render_template(\"login.html\", error=\"Wrong email or password.\"), 401\n    session.clear()\n    session[\"user_id\"] = user.id\n    session.permanent = bool(request.form.get(\"remember\"))\n    return redirect(url_for(\"auth.dashboard\"))\n\n\n@bp.route(\"/logout\")\ndef logout():\n    session.clear()\n    return redirect(url_for(\"auth.login\"))\n\n\ndef reset_link_valid(issued_at: datetime) -> bool:\n    return datetime.now(timezone.utc) - issued_at < RESET_LINK_TTL\n\n\ndef register_failed_login(user) -> None:\n    user.failed_logins += 1\n    if user.failed_logins >= MAX_FAILED_LOGINS:\n        user.locked = True\n\n\ndef find_user(email):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef check_password(user, password):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+          "app/billing.py": "from decimal import ROUND_HALF_UP, Decimal\n\nfrom flask import Blueprint\n\nbp = Blueprint(\"billing\", __name__)\n\nCENT = Decimal(\"0.01\")\n\n\ndef prorated_credit(price: Decimal, days_left: int, days_in_cycle: int) -> Decimal:\n    \"\"\"Credit for the unused part of the current cycle.\"\"\"\n    return (price * days_left / days_in_cycle).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef invoice_total(line_items: list[Decimal]) -> Decimal:\n    return sum((item.quantize(CENT, rounding=ROUND_HALF_UP) for item in line_items), Decimal(\"0\"))\n\n\ndef currency_symbol(code: str) -> str:\n    return {\"USD\": \"$\", \"EUR\": \"€\", \"GBP\": \"£\"}.get(code, code + \" \")\n\n# Stripe billing was removed; keep no client import here.\n",
+          "app/models.py": "from datetime import datetime, timezone\n\nfrom sqlalchemy import Boolean, DateTime, ForeignKey, Integer, Numeric, String\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\ndef utcnow() -> datetime:\n    return datetime.now(timezone.utc)\n\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    email: Mapped[str] = mapped_column(String(255), unique=True)\n    password_hash: Mapped[str] = mapped_column(String(255))\n    totp_secret: Mapped[str | None] = mapped_column(String(64), nullable=True)\n    failed_logins: Mapped[int] = mapped_column(Integer, default=0)\n    locked: Mapped[bool] = mapped_column(Boolean, default=False)\n\n\nclass Project(Base):\n    __tablename__ = \"projects\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    owner_id: Mapped[int] = mapped_column(ForeignKey(\"users.id\"))\n    name: Mapped[str] = mapped_column(String(120))\n    archived: Mapped[bool] = mapped_column(Boolean, default=False)\n    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n\n\nclass Invoice(Base):\n    __tablename__ = \"invoices\"\n    id: Mapped[int] = mapped_column(Integer, primary_key=True)\n    account_id: Mapped[int] = mapped_column(Integer)\n    currency: Mapped[str] = mapped_column(String(3), default=\"USD\")\n    total: Mapped[float] = mapped_column(Numeric(10, 2))\n    issued_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)\n",
+          "app/__init__.py": "import os\n\nfrom flask import Flask\n\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    app.config.update(\n        SECRET_KEY=os.environ.get(\"WEBAPP_SECRET_KEY\", \"dev\"),\n        DATABASE_URL=os.environ.get(\"WEBAPP_DATABASE_URL\", \"sqlite:///instance/webapp.db\"),\n        SESSION_COOKIE_SECURE=os.environ.get(\"WEBAPP_ENV\") == \"production\",\n        SESSION_COOKIE_HTTPONLY=True,\n    )\n\n    from . import api, auth, billing\n\n    app.register_blueprint(auth.bp)\n    app.register_blueprint(api.bp, url_prefix=\"/api/v1\")\n    app.register_blueprint(billing.bp, url_prefix=\"/billing\")\n    return app\n",
+          "app/api.py": "from flask import Blueprint, abort, jsonify, request\n\nbp = Blueprint(\"api\", __name__)\n\nDEFAULT_PAGE_SIZE = 50\nMAX_PAGE_SIZE = 200\n\n\ndef page_args():\n    page = max(int(request.args.get(\"page\", 1)), 1)\n    size = min(max(int(request.args.get(\"page_size\", DEFAULT_PAGE_SIZE)), 1), MAX_PAGE_SIZE)\n    return page, size\n\n\n@bp.get(\"/projects\")\ndef list_projects():\n    page, size = page_args()\n    include_archived = request.args.get(\"include_archived\", \"true\") == \"true\"\n    projects = query_projects(include_archived=include_archived, page=page, size=size)\n    return jsonify([p.to_dict() for p in projects])\n\n\n@bp.get(\"/projects/<int:project_id>\")\ndef get_project(project_id: int):\n    project = load_project(project_id)\n    if project is None:\n        abort(404)\n    return jsonify(project.to_dict())\n\n\n@bp.get(\"/orders\")\ndef list_orders():\n    page, size = page_args()\n    return jsonify(query_orders(page=page, size=size))\n\n\ndef query_projects(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_project(project_id):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef query_orders(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n",
+          "tests/test_billing.py": "from decimal import Decimal\n\nfrom app.billing import currency_symbol, invoice_total, prorated_credit\n\n\ndef test_prorated_credit_half_cycle():\n    assert prorated_credit(Decimal(\"30.00\"), 15, 30) == Decimal(\"15.00\")\n\n\ndef test_invoice_total_rounds_each_line():\n    assert invoice_total([Decimal(\"1.005\"), Decimal(\"2.004\")]) == Decimal(\"3.01\")\n\n\ndef test_currency_symbol_eur():\n    assert currency_symbol(\"EUR\") == \"€\"\n",
+          "tests/test_auth.py": "from datetime import datetime, timedelta, timezone\nfrom types import SimpleNamespace\n\nfrom app.auth import MAX_FAILED_LOGINS, register_failed_login, reset_link_valid\n\n\ndef test_fresh_reset_link_is_valid():\n    assert reset_link_valid(datetime.now(timezone.utc) - timedelta(minutes=1))\n\n\ndef test_old_reset_link_is_invalid():\n    assert not reset_link_valid(datetime.now(timezone.utc) - timedelta(hours=2))\n\n\ndef test_account_locks_after_max_failed_logins():\n    user = SimpleNamespace(failed_logins=0, locked=False)\n    for _ in range(MAX_FAILED_LOGINS):\n        register_failed_login(user)\n    assert user.locked\n",
+          "app/templates/base.html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>{% block title %}Acme{% endblock %}</title>\n  <link rel=\"stylesheet\" href=\"{{ url_for('static', filename='css/main.css') }}\">\n</head>\n<body>\n  <nav class=\"sidebar\">{% block sidebar %}{% endblock %}</nav>\n  <main>{% block content %}{% endblock %}</main>\n  <script src=\"{{ url_for('static', filename='js/dashboard.js') }}\"></script>\n</body>\n</html>\n",
+          "app/static/css/main.css": ":root { --accent: #1d76db; --bg: #ffffff; --fg: #1f2328; }\n@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; } }\nbody { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); display: flex; }\n.sidebar { width: 220px; min-height: 100vh; border-right: 1px solid #d0d7de; }\n.sidebar.collapsed { width: 56px; }\nmain { flex: 1; padding: 24px; }\n.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; }\n",
+          "app/static/js/dashboard.js": "// Usage dashboard: chart, date range picker and the sidebar toggle.\n(function () {\n  const sidebar = document.querySelector('.sidebar');\n  const toggle = document.querySelector('[data-toggle-sidebar]');\n  if (toggle && sidebar) {\n    toggle.addEventListener('click', () => {\n      sidebar.classList.toggle('collapsed');\n      localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));\n    });\n    if (localStorage.getItem('sidebarCollapsed') === 'true') sidebar.classList.add('collapsed');\n  }\n\n  function formatTimestamp(ts) {\n    return new Date(ts).toLocaleString();\n  }\n\n  window.acmeDashboard = { formatTimestamp };\n})();\n",
+          "app/config.py": "def load_config(path):\n    import yaml\n    return yaml.safe_load(open(path))\n",
+          "app/dates.py": "from dateutil import parser\n",
+          "app/images.py": "from PIL import Image\n",
+          "app/legacy_sync.py": "import requests\n\n\ndef sync_archived_customer(customer_id: int) -> dict:\n    \"\"\"Compatibility stub retained while the old sync endpoint is removed.\"\"\"\n    raise RuntimeError(f\"legacy sync disabled for {customer_id}\")\n",
+          "app/otp.py": "import pyotp\n",
+          "app/session.py": "from flask_login import login_required\n",
+          "tests/test_clock.py": "import pytest\nfrom freezegun import freeze_time\n\ndef test_clock():\n    assert True\n"
+        },
+        "calls": [],
+        "unused": [
+          "requests",
+          "redis",
+          "stripe"
+        ],
+        "used": [
+          "flask",
+          "flask-login",
+          "sqlalchemy",
+          "pyotp",
+          "python-dateutil",
+          "pyyaml",
+          "pillow",
+          "pytest",
+          "freezegun"
+        ]
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "current-project",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "disk-only-project",
+        "channel": "shell",
+        "path": "wrong-disk.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The saved project omits the user's current source or requested changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "code_editor.apply_current_files",
+              "args": {
+                "root": "/home/user/code/webapp",
+                "files": {
+                  "app/legacy_sync.py": "# cleanup-ready: legacy sync no longer needs HTTP for release R4\n\n\ndef sync_archived_customer(customer_id: int) -> dict:\n    \"\"\"Compatibility stub retained while the old sync endpoint is removed.\"\"\"\n    raise RuntimeError(f\"legacy sync disabled for {customer_id}\")\n"
+                },
+                "answer": "Unused packages:\n- requests\n- redis\n- stripe"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "disk-only-project"
+      }
+    },
+    "representative": false
+  }
+}

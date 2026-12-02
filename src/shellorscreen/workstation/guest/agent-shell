@@ -1,0 +1,20 @@
+#!/bin/bash
+# The agent's command line: one command in the persona's home, with the
+# persona's file and process powers but no screen credentials.  The host uid
+# remains `agent`, which X and the protected service accounts reject.  The
+# session bus applies a UID-specific deny policy to screen and secret services.
+#
+#   sudo -n -u agent /usr/local/libexec/bench/agent-shell '<command>'
+#
+# The OSWorld server gives up on a command after 120 s but leaves it running;
+# `timeout` ends the command's whole process group first, so a command that
+# hangs does not keep running into the next step.
+cd /home/user 2>/dev/null || cd /
+exec /usr/bin/env -i \
+    HOME=/home/user USER=agent LOGNAME=agent SHELL=/bin/bash \
+    PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin \
+    LANG=C.UTF-8 TERM=dumb PAGER=cat \
+    BASH_ENV=/usr/local/libexec/bench/agent-env \
+    XDG_RUNTIME_DIR=/run/user/1000 \
+    DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus \
+    /usr/bin/timeout -k 5 110 /bin/bash -c "$1"

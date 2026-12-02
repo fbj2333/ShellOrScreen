@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "image": "K24.png",
+      "request": "Click the Change button next to the download location.",
+      "target_bounds": [
+        1237,
+        249,
+        1315,
+        285
+      ]
+    }
+  ]
+}

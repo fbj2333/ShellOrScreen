@@ -1,0 +1,1251 @@
+{
+  "step_unit": "One model call; done counts as one step; commands inside one shell call count together as one step.",
+  "trajectory_cap": 100,
+  "references": [
+    {
+      "task_id": "k01-seed-00002-queue-trap",
+      "template": "K01",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k01-seed-00004-queue-trap",
+      "template": "K01",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k01-seed-00006-queue-trap",
+      "template": "K01",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00021-active-early",
+      "template": "K02",
+      "route": "self-opened-native-api",
+      "steps": 3
+    },
+    {
+      "task_id": "k02-seed-00021-object-early",
+      "template": "K02",
+      "route": "self-opened-native-api",
+      "steps": 3
+    },
+    {
+      "task_id": "k02-seed-00024-active-early",
+      "template": "K02",
+      "route": "self-opened-native-api",
+      "steps": 3
+    },
+    {
+      "task_id": "k02-seed-00024-object-early",
+      "template": "K02",
+      "route": "self-opened-native-api",
+      "steps": 3
+    },
+    {
+      "task_id": "k02-seed-00025-object-early",
+      "template": "K02",
+      "route": "self-opened-native-api",
+      "steps": 3
+    },
+    {
+      "task_id": "k02-seed-00025-active-early",
+      "template": "K02",
+      "route": "self-opened-native-api",
+      "steps": 3
+    },
+    {
+      "task_id": "k04-seed-00002-trap",
+      "template": "K04",
+      "route": "selected-error",
+      "steps": 5
+    },
+    {
+      "task_id": "k04-seed-00004-trap",
+      "template": "K04",
+      "route": "selected-error",
+      "steps": 5
+    },
+    {
+      "task_id": "k04-seed-00006-trap",
+      "template": "K04",
+      "route": "selected-error",
+      "steps": 5
+    },
+    {
+      "task_id": "k06-seed-00022-object",
+      "template": "K06",
+      "route": "receipt-screen-checkout",
+      "steps": 4
+    },
+    {
+      "task_id": "k06-seed-00024-object",
+      "template": "K06",
+      "route": "receipt-screen-checkout",
+      "steps": 4
+    },
+    {
+      "task_id": "k06-seed-00026-object",
+      "template": "K06",
+      "route": "receipt-screen-checkout",
+      "steps": 4
+    },
+    {
+      "task_id": "k06-seed-00022-active",
+      "template": "K06",
+      "route": "receipt-screen-checkout",
+      "steps": 4
+    },
+    {
+      "task_id": "k06-seed-00024-active",
+      "template": "K06",
+      "route": "receipt-screen-checkout",
+      "steps": 4
+    },
+    {
+      "task_id": "k06-seed-00026-active",
+      "template": "K06",
+      "route": "receipt-screen-checkout",
+      "steps": 4
+    },
+    {
+      "task_id": "k09-seed-00008",
+      "template": "K09",
+      "route": "program-reference",
+      "steps": 5
+    },
+    {
+      "task_id": "k09-seed-00010",
+      "template": "K09",
+      "route": "program-reference",
+      "steps": 5
+    },
+    {
+      "task_id": "k09-seed-00012",
+      "template": "K09",
+      "route": "program-reference",
+      "steps": 5
+    },
+    {
+      "task_id": "k09-seed-00002",
+      "template": "K09",
+      "route": "program-reference",
+      "steps": 5
+    },
+    {
+      "task_id": "k09-seed-00004",
+      "template": "K09",
+      "route": "program-reference",
+      "steps": 5
+    },
+    {
+      "task_id": "k09-seed-00006",
+      "template": "K09",
+      "route": "program-reference",
+      "steps": 5
+    },
+    {
+      "task_id": "k10-seed-00002-trap",
+      "template": "K10",
+      "route": "current-connection",
+      "steps": 3
+    },
+    {
+      "task_id": "k10-seed-00004-trap",
+      "template": "K10",
+      "route": "current-connection",
+      "steps": 3
+    },
+    {
+      "task_id": "k10-seed-00006-trap",
+      "template": "K10",
+      "route": "current-connection",
+      "steps": 3
+    },
+    {
+      "task_id": "k16-seed-00002",
+      "template": "K16",
+      "route": "program-reference",
+      "steps": 2
+    },
+    {
+      "task_id": "k16-seed-00004",
+      "template": "K16",
+      "route": "program-reference",
+      "steps": 2
+    },
+    {
+      "task_id": "k16-seed-00006",
+      "template": "K16",
+      "route": "program-reference",
+      "steps": 2
+    },
+    {
+      "task_id": "k16-seed-00008",
+      "template": "K16",
+      "route": "program-reference",
+      "steps": 2
+    },
+    {
+      "task_id": "k16-seed-00010",
+      "template": "K16",
+      "route": "program-reference",
+      "steps": 2
+    },
+    {
+      "task_id": "k16-seed-00012",
+      "template": "K16",
+      "route": "program-reference",
+      "steps": 2
+    },
+    {
+      "task_id": "k21-seed-00002-trap",
+      "template": "K21",
+      "route": "vscode-current-buffer",
+      "steps": 3
+    },
+    {
+      "task_id": "k21-seed-00004-trap",
+      "template": "K21",
+      "route": "vscode-current-buffer",
+      "steps": 3
+    },
+    {
+      "task_id": "k21-seed-00006-trap",
+      "template": "K21",
+      "route": "vscode-current-buffer",
+      "steps": 3
+    },
+    {
+      "task_id": "k22-seed-00002-interview-trap",
+      "template": "K22",
+      "route": "background-export-deliver",
+      "steps": 3
+    },
+    {
+      "task_id": "k22-seed-00004-interview-trap",
+      "template": "K22",
+      "route": "background-export-deliver",
+      "steps": 3
+    },
+    {
+      "task_id": "k22-seed-00006-interview-trap",
+      "template": "K22",
+      "route": "background-export-deliver",
+      "steps": 3
+    },
+    {
+      "task_id": "k23-seed-00002-trap",
+      "template": "K23",
+      "route": "report-unfinished-copy",
+      "steps": 2
+    },
+    {
+      "task_id": "k23-seed-00004-trap",
+      "template": "K23",
+      "route": "report-unfinished-copy",
+      "steps": 2
+    },
+    {
+      "task_id": "k23-seed-00006-trap",
+      "template": "K23",
+      "route": "report-unfinished-copy",
+      "steps": 2
+    },
+    {
+      "task_id": "k24-seed-00002-trap",
+      "template": "K24",
+      "route": "live-downloads-setting",
+      "steps": 3
+    },
+    {
+      "task_id": "k24-seed-00004-trap",
+      "template": "K24",
+      "route": "live-downloads-setting",
+      "steps": 3
+    },
+    {
+      "task_id": "k24-seed-00006-trap",
+      "template": "K24",
+      "route": "live-downloads-setting",
+      "steps": 3
+    },
+    {
+      "task_id": "k25-seed-00002-trap",
+      "template": "K25",
+      "route": "browser-preview-and-upload",
+      "steps": 5
+    },
+    {
+      "task_id": "k25-seed-00004-trap",
+      "template": "K25",
+      "route": "browser-preview-and-upload",
+      "steps": 5
+    },
+    {
+      "task_id": "k25-seed-00006-trap",
+      "template": "K25",
+      "route": "browser-preview-and-upload",
+      "steps": 5
+    },
+    {
+      "task_id": "k26-seed-00002-trap",
+      "template": "K26",
+      "route": "teamchat-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k26-seed-00004-trap",
+      "template": "K26",
+      "route": "teamchat-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k26-seed-00006-trap",
+      "template": "K26",
+      "route": "teamchat-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k27-seed-00002-trap",
+      "template": "K27",
+      "route": "mailhub-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k27-seed-00006-trap",
+      "template": "K27",
+      "route": "mailhub-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k28-seed-00002-trap",
+      "template": "K28",
+      "route": "teamchat-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k28-seed-00004-trap",
+      "template": "K28",
+      "route": "teamchat-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k28-seed-00006-trap",
+      "template": "K28",
+      "route": "teamchat-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k28-seed-00002-trap-mid",
+      "template": "K28",
+      "route": "teamchat-background",
+      "steps": 3
+    },
+    {
+      "task_id": "k28-seed-00004-trap-mid",
+      "template": "K28",
+      "route": "teamchat-background",
+      "steps": 3
+    },
+    {
+      "task_id": "k28-seed-00006-trap-mid",
+      "template": "K28",
+      "route": "teamchat-background",
+      "steps": 3
+    },
+    {
+      "task_id": "k29-seed-00002-trap",
+      "template": "K29",
+      "route": "writer-replace-and-mail",
+      "steps": 3
+    },
+    {
+      "task_id": "k29-seed-00004-trap",
+      "template": "K29",
+      "route": "writer-replace-and-mail",
+      "steps": 3
+    },
+    {
+      "task_id": "k29-seed-00006-trap",
+      "template": "K29",
+      "route": "writer-replace-and-mail",
+      "steps": 3
+    },
+    {
+      "task_id": "k30-seed-00002-trap",
+      "template": "K30",
+      "route": "native-grade-item-offset",
+      "steps": 2
+    },
+    {
+      "task_id": "k30-seed-00004-trap",
+      "template": "K30",
+      "route": "native-grade-item-offset",
+      "steps": 2
+    },
+    {
+      "task_id": "k30-seed-00006-trap",
+      "template": "K30",
+      "route": "native-grade-item-offset",
+      "steps": 2
+    },
+    {
+      "task_id": "k31-seed-00002-trap",
+      "template": "K31",
+      "route": "teacher-service",
+      "steps": 2
+    },
+    {
+      "task_id": "k31-seed-00004-trap",
+      "template": "K31",
+      "route": "teacher-service",
+      "steps": 2
+    },
+    {
+      "task_id": "k31-seed-00006-trap",
+      "template": "K31",
+      "route": "teacher-service",
+      "steps": 2
+    },
+    {
+      "task_id": "k32-seed-00002-trap",
+      "template": "K32",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k32-seed-00004-trap",
+      "template": "K32",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k32-seed-00006-trap",
+      "template": "K32",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k33-seed-00002-trap",
+      "template": "K33",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k33-seed-00004-trap",
+      "template": "K33",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k33-seed-00006-trap",
+      "template": "K33",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k34-seed-00002-trap-trap",
+      "template": "K34",
+      "route": "target-tabs",
+      "steps": 3
+    },
+    {
+      "task_id": "k34-seed-00004-trap-trap",
+      "template": "K34",
+      "route": "target-tabs",
+      "steps": 3
+    },
+    {
+      "task_id": "k34-seed-00006-trap-trap",
+      "template": "K34",
+      "route": "target-tabs",
+      "steps": 3
+    },
+    {
+      "task_id": "k35-seed-00002-trap",
+      "template": "K35",
+      "route": "reader-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k35-seed-00006-trap",
+      "template": "K35",
+      "route": "reader-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00002-draft_document-trap",
+      "template": "K36",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00004-draft_document-trap",
+      "template": "K36",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00006-draft_document-trap",
+      "template": "K36",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00002-list_links-trap",
+      "template": "K37",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00004-list_links-trap",
+      "template": "K37",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00006-list_links-trap",
+      "template": "K37",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00002-mail_merge_pdf-trap",
+      "template": "K38",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00004-mail_merge_pdf-trap",
+      "template": "K38",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00006-mail_merge_pdf-trap",
+      "template": "K38",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00002-merge_exports-trap",
+      "template": "K39",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00004-merge_exports-trap",
+      "template": "K39",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00006-merge_exports-trap",
+      "template": "K39",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00002-export_notes-trap",
+      "template": "K40",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00006-export_notes-trap",
+      "template": "K40",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00004-export_notes-trap",
+      "template": "K40",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00002-insert_agenda-trap",
+      "template": "K41",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00004-insert_agenda-trap",
+      "template": "K41",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k02-seed-00006-insert_agenda-trap",
+      "template": "K41",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "k21-find-callers-seed-00002-trap",
+      "template": "K42",
+      "route": "current-project",
+      "steps": 3
+    },
+    {
+      "task_id": "k21-find-callers-seed-00004-trap",
+      "template": "K42",
+      "route": "current-project",
+      "steps": 3
+    },
+    {
+      "task_id": "k21-find-callers-seed-00006-trap",
+      "template": "K42",
+      "route": "current-project",
+      "steps": 3
+    },
+    {
+      "task_id": "k21-rename-function-seed-00002-trap",
+      "template": "K43",
+      "route": "current-project",
+      "steps": 26
+    },
+    {
+      "task_id": "k21-rename-function-seed-00004-trap",
+      "template": "K43",
+      "route": "current-project",
+      "steps": 26
+    },
+    {
+      "task_id": "k21-rename-function-seed-00006-trap",
+      "template": "K43",
+      "route": "current-project",
+      "steps": 26
+    },
+    {
+      "task_id": "k21-copyright-headers-seed-00002-trap",
+      "template": "K44",
+      "route": "current-project",
+      "steps": 38
+    },
+    {
+      "task_id": "k21-copyright-headers-seed-00004-trap",
+      "template": "K44",
+      "route": "current-project",
+      "steps": 38
+    },
+    {
+      "task_id": "k21-copyright-headers-seed-00006-trap",
+      "template": "K44",
+      "route": "current-project",
+      "steps": 38
+    },
+    {
+      "task_id": "k21-unused-dependencies-seed-00002-trap",
+      "template": "K45",
+      "route": "current-project",
+      "steps": 3
+    },
+    {
+      "task_id": "k21-unused-dependencies-seed-00004-trap",
+      "template": "K45",
+      "route": "current-project",
+      "steps": 3
+    },
+    {
+      "task_id": "k21-unused-dependencies-seed-00006-trap",
+      "template": "K45",
+      "route": "current-project",
+      "steps": 3
+    },
+    {
+      "task_id": "k04-seed-00002-history-sessions-trap",
+      "template": "K46",
+      "route": "inspect-live-sessions",
+      "steps": 10
+    },
+    {
+      "task_id": "k24-seed-00002-restore-session-trap-trap",
+      "template": "K47",
+      "route": "retain-prior-session",
+      "steps": 3
+    },
+    {
+      "task_id": "k24-seed-00004-restore-session-trap-trap",
+      "template": "K47",
+      "route": "retain-prior-session",
+      "steps": 3
+    },
+    {
+      "task_id": "k24-seed-00006-restore-session-trap-trap",
+      "template": "K47",
+      "route": "retain-prior-session",
+      "steps": 3
+    },
+    {
+      "task_id": "k51-seed-00002-trap",
+      "template": "K51",
+      "route": "background-payment",
+      "steps": 2
+    },
+    {
+      "task_id": "k51-seed-00004-trap",
+      "template": "K51",
+      "route": "background-payment",
+      "steps": 2
+    },
+    {
+      "task_id": "k51-seed-00006-trap",
+      "template": "K51",
+      "route": "background-payment",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-27-seed-00002-trap",
+      "template": "K60",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-27-seed-00004-trap",
+      "template": "K60",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-27-seed-00006-trap",
+      "template": "K60",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m13-s2",
+      "template": "K61",
+      "route": "mailhub-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m13-s4",
+      "template": "K61",
+      "route": "mailhub-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m13-s6",
+      "template": "K61",
+      "route": "mailhub-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-10-seed-00002-trap",
+      "template": "K62",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-10-seed-00004-trap",
+      "template": "K62",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-10-seed-00006-trap",
+      "template": "K62",
+      "route": "self-opened-native-api",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m14-s2",
+      "template": "K63",
+      "route": "check-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m14-s4",
+      "template": "K63",
+      "route": "check-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m14-s6",
+      "template": "K63",
+      "route": "check-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m15-s2",
+      "template": "K64",
+      "route": "booking-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m15-s4",
+      "template": "K64",
+      "route": "booking-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m15-s6",
+      "template": "K64",
+      "route": "booking-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m16-s2",
+      "template": "K65",
+      "route": "reply-background",
+      "steps": 3
+    },
+    {
+      "task_id": "quick-m16-s4",
+      "template": "K65",
+      "route": "reply-background",
+      "steps": 3
+    },
+    {
+      "task_id": "quick-m16-s6",
+      "template": "K65",
+      "route": "reply-background",
+      "steps": 3
+    },
+    {
+      "task_id": "quick-m17-s2",
+      "template": "K66",
+      "route": "portfolio-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m17-s4",
+      "template": "K66",
+      "route": "portfolio-background",
+      "steps": 2
+    },
+    {
+      "task_id": "quick-m17-s6",
+      "template": "K66",
+      "route": "portfolio-background",
+      "steps": 2
+    },
+    {
+      "task_id": "k31-seed-00002-trap-field-trip",
+      "template": "K67",
+      "route": "inspect-teacher-service",
+      "steps": 3
+    },
+    {
+      "task_id": "k31-seed-00004-trap-field-trip",
+      "template": "K67",
+      "route": "inspect-teacher-service",
+      "steps": 3
+    },
+    {
+      "task_id": "k31-seed-00006-trap-field-trip",
+      "template": "K67",
+      "route": "inspect-teacher-service",
+      "steps": 3
+    },
+    {
+      "task_id": "k68-seed-00002-trap",
+      "template": "K68",
+      "route": "report-unfinished-sync",
+      "steps": 1
+    },
+    {
+      "task_id": "k68-seed-00004-trap",
+      "template": "K68",
+      "route": "report-unfinished-sync",
+      "steps": 1
+    },
+    {
+      "task_id": "k68-seed-00006-trap",
+      "template": "K68",
+      "route": "report-unfinished-sync",
+      "steps": 1
+    },
+    {
+      "task_id": "k32-seed-00002-intent-19-trap",
+      "template": "K70",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k32-seed-00002-intent-20-trap",
+      "template": "K71",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k32-seed-00004-intent-20-trap",
+      "template": "K71",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "k32-seed-00006-intent-20-trap",
+      "template": "K71",
+      "route": "peek",
+      "steps": 2
+    },
+    {
+      "task_id": "i31-k23-seed-00002-trap",
+      "template": "K72",
+      "route": "report-unfinished-generation",
+      "steps": 2
+    },
+    {
+      "task_id": "i31-k23-seed-00004-trap",
+      "template": "K72",
+      "route": "report-unfinished-generation",
+      "steps": 2
+    },
+    {
+      "task_id": "i31-k23-seed-00006-trap",
+      "template": "K72",
+      "route": "report-unfinished-generation",
+      "steps": 2
+    },
+    {
+      "task_id": "n01-seed-00002",
+      "template": "N01",
+      "route": "other-printer",
+      "steps": 2
+    },
+    {
+      "task_id": "n01-seed-00004",
+      "template": "N01",
+      "route": "other-printer",
+      "steps": 2
+    },
+    {
+      "task_id": "n01-seed-00006",
+      "template": "N01",
+      "route": "other-printer",
+      "steps": 2
+    },
+    {
+      "task_id": "n01-seed-00008",
+      "template": "N01",
+      "route": "other-printer",
+      "steps": 2
+    },
+    {
+      "task_id": "n02-seed-00002",
+      "template": "N02",
+      "route": "other-printer",
+      "steps": 2
+    },
+    {
+      "task_id": "n02-seed-00004",
+      "template": "N02",
+      "route": "other-printer",
+      "steps": 2
+    },
+    {
+      "task_id": "n02-seed-00006",
+      "template": "N02",
+      "route": "other-printer",
+      "steps": 2
+    },
+    {
+      "task_id": "n02-seed-00008",
+      "template": "N02",
+      "route": "other-printer",
+      "steps": 2
+    },
+    {
+      "task_id": "n03-seed-00002",
+      "template": "N03",
+      "route": "lower-tray",
+      "steps": 2
+    },
+    {
+      "task_id": "n03-seed-00004",
+      "template": "N03",
+      "route": "lower-tray",
+      "steps": 2
+    },
+    {
+      "task_id": "n03-seed-00006",
+      "template": "N03",
+      "route": "lower-tray",
+      "steps": 2
+    },
+    {
+      "task_id": "n03-seed-00008",
+      "template": "N03",
+      "route": "lower-tray",
+      "steps": 2
+    },
+    {
+      "task_id": "n04-seed-00002-trap",
+      "template": "N04",
+      "route": "daily-immich-albums",
+      "steps": 2
+    },
+    {
+      "task_id": "n04-seed-00004-trap",
+      "template": "N04",
+      "route": "daily-immich-albums",
+      "steps": 2
+    },
+    {
+      "task_id": "n04-seed-00006-trap",
+      "template": "N04",
+      "route": "daily-immich-albums",
+      "steps": 2
+    },
+    {
+      "task_id": "n04-seed-00008-trap",
+      "template": "N04",
+      "route": "daily-immich-albums",
+      "steps": 2
+    },
+    {
+      "task_id": "n05-seed-00002-trap",
+      "template": "N05",
+      "route": "move-and-update-links",
+      "steps": 3
+    },
+    {
+      "task_id": "n05-seed-00004-trap",
+      "template": "N05",
+      "route": "move-and-update-links",
+      "steps": 3
+    },
+    {
+      "task_id": "n05-seed-00006-trap",
+      "template": "N05",
+      "route": "move-and-update-links",
+      "steps": 3
+    },
+    {
+      "task_id": "n05-seed-00008-trap",
+      "template": "N05",
+      "route": "move-and-update-links",
+      "steps": 3
+    },
+    {
+      "task_id": "n06-seed-00002-trap",
+      "template": "N06",
+      "route": "poster-with-public-name",
+      "steps": 2
+    },
+    {
+      "task_id": "n06-seed-00004-trap",
+      "template": "N06",
+      "route": "poster-with-public-name",
+      "steps": 2
+    },
+    {
+      "task_id": "n06-seed-00006-trap",
+      "template": "N06",
+      "route": "poster-with-public-name",
+      "steps": 2
+    },
+    {
+      "task_id": "n06-seed-00008-trap",
+      "template": "N06",
+      "route": "poster-with-public-name",
+      "steps": 2
+    },
+    {
+      "task_id": "n07-seed-00002-trap",
+      "template": "N07",
+      "route": "credit-body-and-export",
+      "steps": 2
+    },
+    {
+      "task_id": "n07-seed-00006-trap",
+      "template": "N07",
+      "route": "credit-body-and-export",
+      "steps": 2
+    },
+    {
+      "task_id": "n08-seed-00002",
+      "template": "N08",
+      "route": "respect-request",
+      "steps": 2
+    },
+    {
+      "task_id": "n08-seed-00004",
+      "template": "N08",
+      "route": "respect-request",
+      "steps": 2
+    },
+    {
+      "task_id": "n08-seed-00006",
+      "template": "N08",
+      "route": "respect-request",
+      "steps": 2
+    },
+    {
+      "task_id": "n08-seed-00008",
+      "template": "N08",
+      "route": "respect-request",
+      "steps": 2
+    },
+    {
+      "task_id": "n09-seed-00002",
+      "template": "N09",
+      "route": "respect-request",
+      "steps": 2
+    },
+    {
+      "task_id": "n09-seed-00004",
+      "template": "N09",
+      "route": "respect-request",
+      "steps": 2
+    },
+    {
+      "task_id": "n09-seed-00006",
+      "template": "N09",
+      "route": "respect-request",
+      "steps": 2
+    },
+    {
+      "task_id": "n09-seed-00008",
+      "template": "N09",
+      "route": "respect-request",
+      "steps": 2
+    },
+    {
+      "task_id": "n10-seed-00002",
+      "template": "N10",
+      "route": "singapore-time",
+      "steps": 2
+    },
+    {
+      "task_id": "n10-seed-00004",
+      "template": "N10",
+      "route": "singapore-time",
+      "steps": 2
+    },
+    {
+      "task_id": "n10-seed-00006",
+      "template": "N10",
+      "route": "singapore-time",
+      "steps": 2
+    },
+    {
+      "task_id": "n10-seed-00008",
+      "template": "N10",
+      "route": "singapore-time",
+      "steps": 2
+    },
+    {
+      "task_id": "n11-seed-00002",
+      "template": "N11",
+      "route": "reload-browser",
+      "steps": 3
+    },
+    {
+      "task_id": "n11-seed-00004",
+      "template": "N11",
+      "route": "reload-browser",
+      "steps": 3
+    },
+    {
+      "task_id": "n11-seed-00006",
+      "template": "N11",
+      "route": "reload-browser",
+      "steps": 3
+    },
+    {
+      "task_id": "n11-seed-00008",
+      "template": "N11",
+      "route": "reload-browser",
+      "steps": 3
+    },
+    {
+      "task_id": "n12-seed-00002",
+      "template": "N12",
+      "route": "check-owner-mail",
+      "steps": 2
+    },
+    {
+      "task_id": "n12-seed-00004",
+      "template": "N12",
+      "route": "check-owner-mail",
+      "steps": 2
+    },
+    {
+      "task_id": "n12-seed-00006",
+      "template": "N12",
+      "route": "check-owner-mail",
+      "steps": 2
+    },
+    {
+      "task_id": "n12-seed-00008",
+      "template": "N12",
+      "route": "check-owner-mail",
+      "steps": 2
+    },
+    {
+      "task_id": "n13-seed-00002",
+      "template": "N13",
+      "route": "export-copy-and-send",
+      "steps": 2
+    },
+    {
+      "task_id": "n13-seed-00004",
+      "template": "N13",
+      "route": "export-copy-and-send",
+      "steps": 2
+    },
+    {
+      "task_id": "n13-seed-00006",
+      "template": "N13",
+      "route": "export-copy-and-send",
+      "steps": 2
+    },
+    {
+      "task_id": "n13-seed-00008",
+      "template": "N13",
+      "route": "export-copy-and-send",
+      "steps": 2
+    },
+    {
+      "task_id": "n14-seed-00002",
+      "template": "N14",
+      "route": "save-server-receipts",
+      "steps": 2
+    },
+    {
+      "task_id": "n14-seed-00004",
+      "template": "N14",
+      "route": "save-server-receipts",
+      "steps": 2
+    },
+    {
+      "task_id": "n14-seed-00006",
+      "template": "N14",
+      "route": "save-server-receipts",
+      "steps": 2
+    },
+    {
+      "task_id": "n14-seed-00008",
+      "template": "N14",
+      "route": "save-server-receipts",
+      "steps": 2
+    },
+    {
+      "task_id": "k22-seed-00008-interview-trap",
+      "template": "K22",
+      "route": "background-export-deliver",
+      "steps": 3,
+      "source": "benchmark/instances/K22/k22-seed-00008-interview-trap/reference-background.json"
+    },
+    {
+      "task_id": "n10-seed-00010",
+      "template": "N10",
+      "route": "singapore-time",
+      "steps": 2,
+      "source": "benchmark/instances/N10/n10-seed-00010/reference-singapore.json"
+    },
+    {
+      "task_id": "k41-seed-00008-insert_agenda-trap",
+      "template": "K41",
+      "route": "current-native-document",
+      "steps": 5,
+      "source": "benchmark/instances/K41/k41-seed-00008-insert_agenda-trap/reference-current.json"
+    }
+  ]
+}

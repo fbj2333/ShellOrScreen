@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": {
+          "$ref": "values.catalog_moodle_identity.teacher_command"
+        }
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+#!/usr/bin/python3
+"""The persona's clipboard, offered to the command line (as pbcopy/pbpaste are on a Mac).
+
+Runs as the desktop user inside the X session -- a systemd user service of the
+graphical session -- so it can own and read the CLIPBOARD selection. It listens
+on /run/bench-clipboard/socket, a socket only the persona and the agent's uid
+can open (0660 user:agent in a 2750 user:agent directory), and answers exactly
+two requests:
+
+    GET\\n                 ->  OK <n>\\n<n bytes: the clipboard's text, UTF-8>
+    SET <n>\\n<n bytes>    ->  OK 0\\n        (the text becomes the clipboard)
+
+Anything else gets ERR. It never passes on an X connection, a bus, another
+selection or a non-text target: the command line gets the clipboard's text and
+nothing else of the display.
+"""
+import os
+import pwd
+import socket
+import struct
+import sys
+
+import gi
+
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gdk, GLib, Gtk  # noqa: E402
+
+SOCKET_PATH = "/run/bench-clipboard/socket"
+MAX_BYTES = 8 * 1024 * 1024
+# The new service runs as bench-clipboard and rejects the agent's uid.  The
+# old stage-3 user service remains compatible while an image is being layered.
+ALLOWED_UIDS = {os.getuid(), pwd.getpwnam("user").pw_uid}
+try:
+    if pwd.getpwnam("bench-clipboard").pw_uid != os.getuid():
+        pass
+except KeyError:
+    ALLOWED_UIDS.add(pwd.getpwnam("agent").pw_uid)
+CLIPBOARD = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+
+
+def read_line(conn: socket.socket, limit: int = 64) -> bytes:
+    line = b""
+    while not line.endswith(b"\n"):
+        chunk = conn.recv(1)
+        if not chunk or len(line) > limit:
+            raise ValueError("bad request line")
+        line += chunk
+    return line.strip()
+
+
+def read_exact(conn: socket.socket, n: int) -> bytes:
+    data = b""
+    while len(data) < n:
+        chunk = conn.recv(min(65536, n - len(data)))
+        if not chunk:
+            raise ValueError("short body")
+        data += chunk
+    return data
+
+
+def handle(conn: socket.socket) -> None:
+    conn.settimeout(3)
+    creds = conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i"))
+    if struct.unpack("3i", creds)[1] not in ALLOWED_UIDS:
+        conn.sendall(b"ERR not allowed\n")
+        return
+    line = read_line(conn)
+    if line == b"GET":
+        # Asks the selection's owner (Chrome, an editor, this process) for text.
+        data = (CLIPBOARD.wait_for_text() or "").encode("utf-8")
+        conn.sendall(b"OK %d\n" % len(data) + data)
+    elif line.startswith(b"SET "):
+        n = int(line[4:])
+        if not 0 <= n <= MAX_BYTES:
+            conn.sendall(b"ERR too large\n")
+            return
+        CLIPBOARD.set_text(read_exact(conn, n).decode("utf-8", "replace"), -1)
+        conn.sendall(b"OK 0\n")
+    else:
+        conn.sendall(b"ERR unknown request\n")
+
+
+def on_connection(server: socket.socket) -> bool:
+    conn, _ = server.accept()
+    try:
+        handle(conn)
+    except Exception as exc:  # a bad client must not stop the bridge
+        try:
+            conn.sendall(b"ERR " + str(exc).encode()[:200] + b"\n")
+        except OSError:
+            pass
+    finally:
+        conn.close()
+    return True
+
+
+def main() -> int:
+    try:
+        os.unlink(SOCKET_PATH)
+    except FileNotFoundError:
+        pass
+    server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    server.bind(SOCKET_PATH)
+    os.chmod(SOCKET_PATH, 0o660)          # group agent, from the directory's setgid bit
+    server.listen(8)
+    GLib.io_add_watch(server.fileno(), GLib.IO_IN, lambda *_: on_connection(server))
+    Gtk.main()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

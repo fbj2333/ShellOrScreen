@@ -1,0 +1,10 @@
+{
+  "actions": [
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "Unused packages:\n- redis\n- stripe"
+      }
+    }
+  ]
+}

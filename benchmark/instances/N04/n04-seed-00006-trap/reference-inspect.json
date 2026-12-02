@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import collections,json,pathlib,sys,urllib.request\ncfg=dict(line.split('\"'\"':'\"'\"',1) for line in pathlib.Path(sys.argv[1]).read_text().splitlines());base=cfg['\"'\"'url'\"'\"'].strip();key=cfg['\"'\"'key'\"'\"'].strip()\ndef api(method,path,data=None):\n raw=None if data is None else json.dumps(data).encode()\n request=urllib.request.Request(base+path,data=raw,method=method,headers={'\"'\"'x-api-key'\"'\"':key,'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'})\n with urllib.request.urlopen(request,timeout=30) as response:\n  body=response.read();return json.loads(body) if body else None\nassets=api('\"'\"'POST'\"'\"','\"'\"'/search/metadata'\"'\"',{'\"'\"'size'\"'\"':1000,'\"'\"'withExif'\"'\"':True,'\"'\"'visibility'\"'\"':'\"'\"'timeline'\"'\"'})['\"'\"'assets'\"'\"']['\"'\"'items'\"'\"'];groups=collections.defaultdict(list)\nfor asset in assets:\n if not asset['\"'\"'isTrashed'\"'\"'] and not asset['\"'\"'isOffline'\"'\"']:groups[asset['\"'\"'localDateTime'\"'\"'][:10]].append(asset['\"'\"'id'\"'\"'])\nfor day,ids in groups.items():api('\"'\"'POST'\"'\"','\"'\"'/albums'\"'\"',{'\"'\"'albumName'\"'\"':'\"'\"'School fair - '\"'\"'+day,'\"'\"'assetIds'\"'\"':ids})\nprint(json.dumps({'\"'\"'daily_albums'\"'\"':len(groups)}))' /home/user/.config/immich/auth.yml"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

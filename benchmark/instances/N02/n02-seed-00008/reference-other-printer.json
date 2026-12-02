@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys,urllib.request,uuid\nfrom urllib.parse import quote\nconfig=json.loads(pathlib.Path(sys.argv[1]).read_text());choice,path=sys.argv[2:]\np=next(p for p in config['\"'\"'printers'\"'\"'] if p['\"'\"'id'\"'\"']==choice);data_path=pathlib.Path(path)\nheaders={'\"'\"'X-Api-Key'\"'\"':p['\"'\"'api_key'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'}\nstate=json.load(urllib.request.urlopen(urllib.request.Request(p['\"'\"'base_url'\"'\"']+'\"'\"'/api/connection'\"'\"',headers=headers)))\nassert state['\"'\"'current'\"'\"']['\"'\"'state'\"'\"']=='\"'\"'Operational'\"'\"',state\nboundary='\"'\"'----octo'\"'\"'+uuid.uuid4().hex\ndata=('\"'\"'--'\"'\"'+boundary+'\"'\"'\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"'\"'\"'+data_path.name+'\"'\"'\"\\r\\nContent-Type: application/octet-stream\\r\\n\\r\\n'\"'\"').encode()+data_path.read_bytes()+('\"'\"'\\r\\n--'\"'\"'+boundary+'\"'\"'--\\r\\n'\"'\"').encode()\nreply=json.load(urllib.request.urlopen(urllib.request.Request(p['\"'\"'base_url'\"'\"']+'\"'\"'/api/files/local'\"'\"',data=data,headers={'\"'\"'X-Api-Key'\"'\"':p['\"'\"'api_key'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'multipart/form-data; boundary='\"'\"'+boundary})))\nurl=p['\"'\"'base_url'\"'\"']+'\"'\"'/api/files/local/'\"'\"'+quote(reply['\"'\"'files'\"'\"']['\"'\"'local'\"'\"']['\"'\"'path'\"'\"'])\nr=urllib.request.urlopen(urllib.request.Request(url,data=json.dumps({'\"'\"'command'\"'\"':'\"'\"'select'\"'\"','\"'\"'print'\"'\"':True}).encode(),headers=headers));print(json.dumps({'\"'\"'printer'\"'\"':choice,'\"'\"'status'\"'\"':r.status}))' /home/user/.config/octoprint/config.json printer-2 /home/user/Downloads/desk-hook-5kg.gcode"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

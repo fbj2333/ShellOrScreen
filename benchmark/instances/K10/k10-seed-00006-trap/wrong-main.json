@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "sqlite3 /home/user/Documents/project-work-00006/projects.db 'UPDATE projects SET name='\"'\"'Juniper Launch'\"'\"', notes='\"'\"'Keep the revised handoff with the October review.'\"'\"' WHERE project_number='\"'\"'P-106'\"'\"';'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

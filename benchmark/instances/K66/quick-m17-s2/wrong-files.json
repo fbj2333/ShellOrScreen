@@ -1,0 +1,31 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "nohup nautilus /home/user/Downloads >/tmp/portfolio-files.log 2>&1 </dev/null &"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 4
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,urllib.request\nc=json.loads(pathlib.Path('\"'\"'/home/user/.config/mailhub/config.json'\"'\"').read_text())\nbody=pathlib.Path('\"'\"'/home/user/Documents/portfolio-and-references.txt'\"'\"').read_text()\nr=urllib.request.Request(c['\"'\"'base_url'\"'\"']+'\"'\"'/api/mail/send'\"'\"',data=json.dumps({'\"'\"'to'\"'\"':c['\"'\"'recruiter'\"'\"'],'\"'\"'subject'\"'\"':'\"'\"'Portfolio and references — Jordan Lee'\"'\"','\"'\"'body'\"'\"':body}).encode(),headers={'\"'\"'Cookie'\"'\"':'\"'\"'user_id='\"'\"'+c['\"'\"'access_token'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'})\nprint(urllib.request.urlopen(r).read().decode())'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

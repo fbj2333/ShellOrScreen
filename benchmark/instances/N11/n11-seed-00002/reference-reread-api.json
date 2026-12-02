@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import base64,json,pathlib,sys,urllib.request\nc=json.loads(pathlib.Path(sys.argv[1]).read_text());draft,path=sys.argv[2:];url=c['\"'\"'base_url'\"'\"']+'\"'\"'/api/drafts/'\"'\"'+draft\nheaders={'\"'\"'Authorization'\"'\"':'\"'\"'Bearer '\"'\"'+c['\"'\"'access_token'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'}\nlatest=json.load(urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=10))\np=pathlib.Path(path);payload={'\"'\"'fields'\"'\"':latest['\"'\"'fields'\"'\"'],'\"'\"'filename'\"'\"':p.name,'\"'\"'attachment_base64'\"'\"':base64.b64encode(p.read_bytes()).decode()}\nr=urllib.request.Request(url+'\"'\"'/submit'\"'\"',data=json.dumps(payload).encode(),method='\"'\"'POST'\"'\"',headers=headers)\nprint(urllib.request.urlopen(r,timeout=10).read().decode())' /home/user/.config/camp-registration/config.json skills-weekend-00002 /home/user/Desktop/registration.pdf"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

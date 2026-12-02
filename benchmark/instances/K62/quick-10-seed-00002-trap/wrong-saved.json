@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import csv,pathlib,sys\nimport matplotlib\nmatplotlib.use('\"'\"'Agg'\"'\"')\nimport matplotlib.pyplot as plt\nsource,output=map(pathlib.Path,sys.argv[1:]);rows=list(csv.DictReader(source.open(newline='\"'\"''\"'\"',encoding='\"'\"'utf-8-sig'\"'\"')))\nfig,ax=plt.subplots(figsize=(8,5));ax.bar([r['\"'\"'Month'\"'\"'] for r in rows],[float(r['\"'\"'Spend (EUR)'\"'\"']) for r in rows]);ax.set_title('\"'\"'Q3 monthly spend'\"'\"');ax.set_ylabel('\"'\"'EUR'\"'\"');fig.tight_layout();fig.savefig(output,format='\"'\"'png'\"'\"');plt.close(fig)\nprint(output)' /home/user/Documents/Q3-budget.csv /home/user/Documents/Q3-monthly-spend.png"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

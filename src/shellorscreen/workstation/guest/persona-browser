@@ -1,0 +1,10 @@
+#!/bin/sh
+# The persona's browser at login: Chrome on the Gitea dashboard, once Gitea
+# answers. Started from ~/.config/autostart, so a cold-booted workstation comes
+# up the way a snapshot of it looks.
+for i in $(seq 1 120); do
+    curl -fs -o /dev/null http://localhost:3000/api/healthz && break
+    sleep 1
+done
+exec /usr/bin/google-chrome-stable --start-maximized --no-first-run \
+    --no-default-browser-check http://localhost:3000/

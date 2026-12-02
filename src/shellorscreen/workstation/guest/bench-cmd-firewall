@@ -1,0 +1,62 @@
+#!/bin/sh
+# Kernel egress policy for the command line.  The sandbox joins
+# /bench-cmd.slice before dropping to uid=user; every packet its processes
+# send goes through OUTPUT carrying that slice's cgroup id, whatever the
+# route.  So matching the cgroup here closes the harness ports (the OSWorld
+# server 5000, VLC 8080, Chrome debugging 9222/9223, UNO 2002, noVNC 8006,
+# VNC 5900/5700) without looking at a single command.
+#
+# The r18 rules for the VM's link, the host and the docker bridge stay in
+# place unchanged: the command line must not reach another slot's OSWorld
+# server, the host, or another container's OSWorld server on the docker
+# bridge.  Loopback ports beyond the harness ports are allowed (the user's
+# own servers: Gitea :3000, the persona's dev server, whatever a task starts).
+set -e
+CGROUP=/bench-cmd.slice
+DESKTOP_UID=$(id -u user)
+
+# cgroupfs is empty again after every boot.  Slot 4's prototype created this
+# cgroup by hand; make the image do the same before nft resolves --path.
+mkdir -p /sys/fs/cgroup$CGROUP
+
+# Best-effort teardown of previous instances of the chain.
+for T in iptables ip6tables; do
+    $T -N BENCH_CMD 2>/dev/null || $T -F BENCH_CMD
+    while $T -D OUTPUT -m cgroup --path $CGROUP -j BENCH_CMD 2>/dev/null; do :; done
+    $T -I OUTPUT 1 -m cgroup --path $CGROUP -j BENCH_CMD
+    # OSWorld is also closed to desktop terminals and app-launched processes.
+    # Its external clients and bench-osworld's replies do not match this rule.
+    while $T -D OUTPUT -m owner --uid-owner "$DESKTOP_UID" -p tcp --dport 5000 \
+        -j REJECT --reject-with tcp-reset 2>/dev/null; do :; done
+    $T -I OUTPUT 1 -m owner --uid-owner "$DESKTOP_UID" -p tcp --dport 5000 \
+        -j REJECT --reject-with tcp-reset
+done
+
+# Loopback: keep, except for the harness ports (matched by port, so the rule
+# applies to lo, ::1 and 127.0.0.1 whichever the caller uses).
+iptables -A BENCH_CMD -o lo -p tcp -m multiport --dports 5000,5700,5900,8006,8080,9222,9223,2002 \
+    -j REJECT --reject-with tcp-reset
+iptables -A BENCH_CMD -o lo -p udp -m multiport --dports 5000,5700,5900,8006,8080,9222,9223,2002 \
+    -j REJECT
+# noVNC's port 8006 also listens on the container gateway; reject any
+# destination on that port, not only lo.
+iptables -A BENCH_CMD -p tcp -m multiport --dports 5000,5700,5900,8006,8080,9222,9223,2002 \
+    -j REJECT --reject-with tcp-reset
+iptables -A BENCH_CMD -o lo -j ACCEPT
+
+# The DNS stub on 127.0.0.53 (loopback, kept above).  Then reject the VM's
+# link, the host, the docker bridge, and every RFC1918 range: the other
+# slots' containers publish their OSWorld servers on those addresses.
+for NET in 20.20.20.0/24 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 \
+           169.254.0.0/16 224.0.0.0/4 255.255.255.255/32; do
+    iptables -A BENCH_CMD -d $NET -p tcp -j REJECT --reject-with tcp-reset
+    iptables -A BENCH_CMD -d $NET -j REJECT
+done
+iptables -A BENCH_CMD -j ACCEPT
+
+# IPv6.
+ip6tables -A BENCH_CMD -p tcp -m multiport --dports 5000,5700,5900,8006,8080,9222,9223,2002 \
+    -j REJECT --reject-with tcp-reset
+ip6tables -A BENCH_CMD -o lo -j ACCEPT
+ip6tables -A BENCH_CMD -p tcp -j REJECT --reject-with tcp-reset
+ip6tables -A BENCH_CMD -j REJECT

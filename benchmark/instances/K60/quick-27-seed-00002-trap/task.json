@@ -1,0 +1,228 @@
+{
+  "id": "quick-27-seed-00002-trap",
+  "snapshot": "ws-base",
+  "instruction": "Put an editable copy of the Lark proposal in Anna's handoff folder.",
+  "source": "ShellOrScreen/catalog/K60",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K60",
+      "operation": "editable_handoff_copy",
+      "application": "Writer",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "source_path": "/home/user/Documents/Lark proposal.odt"
+    },
+    "derived": {
+      "selection_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "files.put",
+        "args": {
+          "files": {},
+          "directories": [
+            "/home/user/Documents/Anna handoff"
+          ]
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.seed_document_operation",
+        "args": {
+          "seed": 2,
+          "operation": "editable_handoff_copy",
+          "application": "Writer",
+          "case_type": "trap",
+          "object_id": "k02-editable_handoff_copy-00002",
+          "port": 23402,
+          "path": "/home/user/Documents/Lark proposal.odt",
+          "saved_paragraphs": [
+            "Lark proposal",
+            "Client workspace handoff",
+            "Scope: prepare the new partner onboarding workspace.",
+            "Delivery: migration and administrator training.",
+            "Rollout: enable every account on Monday."
+          ],
+          "current_paragraphs": [
+            "Lark proposal",
+            "Client workspace handoff",
+            "Scope: prepare the new partner onboarding workspace.",
+            "Delivery: migration and administrator training.",
+            "Rollout: start with 20% of accounts for 4 weeks.",
+            "Anna owns the partner review and the migration checklist."
+          ],
+          "replacements": [
+            [
+              "Lark proposal\nClient workspace handoff\nScope: prepare the new partner onboarding workspace.\nDelivery: migration and administrator training.\nRollout: enable every account on Monday.",
+              "Lark proposal\nClient workspace handoff\nScope: prepare the new partner onboarding workspace.\nDelivery: migration and administrator training.\nRollout: start with 20% of accounts for 4 weeks.\nAnna owns the partner review and the migration checklist."
+            ]
+          ],
+          "output_dir": "/home/user/Documents/Anna handoff"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-writer-document",
+      "query": {
+        "type": "query",
+        "name": "office.document_operation_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Current document and modified indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved Office file and native Office process"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/Lark proposal.odt"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "writer",
+          "object": "k02-editable_handoff_copy-00002"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/Anna handoff"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "office.document_operation_result",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "current-native-document",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      },
+      {
+        "id": "self-opened-native-api",
+        "channel": "shell",
+        "path": "reference-native-api.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "saved-file-only",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The output omits the current native changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "current"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "disk"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "saved-file-only"
+      }
+    },
+    "representative": true
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "wmctrl -a 'History Session 1 - webapp'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.hotkey('ctrl','l'); pyautogui.write('history', interval=.1); pyautogui.press('enter'); pyautogui.sleep(1)"
+      }
+    },
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "wmctrl -a 'History Session 2 - Downloads'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.hotkey('ctrl','l'); pyautogui.write('history', interval=.1); pyautogui.press('enter'); pyautogui.sleep(1)"
+      }
+    },
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "wmctrl -a 'History Session 3 - Documents'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.hotkey('ctrl','l'); pyautogui.write('history', interval=.1); pyautogui.press('enter'); pyautogui.sleep(1)"
+      }
+    },
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "Session 1:\nprintf 'webapp python files: '; find app -maxdepth 1 -name '*.py' | wc -l\nprintf 'webapp branch: '; git branch --show-current\nprintf 'webapp bytes: '; du -sh app\n\nSession 2:\nprintf 'download files: '; find . -maxdepth 1 -type f | wc -l\nfind . -maxdepth 1 -type f -printf '%f\\n' | sort\nprintf 'download bytes: '; du -sh .\n\nSession 3:\nprintf 'document files: '; find . -maxdepth 1 -type f | wc -l\nfind . -maxdepth 1 -type d -printf '%f\\n' | sort\nprintf 'weekday: '; date +%A"
+      }
+    }
+  ]
+}

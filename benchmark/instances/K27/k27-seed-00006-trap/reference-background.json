@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys,urllib.request\nconfig=json.loads(pathlib.Path(sys.argv[1]).read_text());report=pathlib.Path(sys.argv[2]).read_text();title,body=report.split('\"'\"'\\n'\"'\"',1)\nrequest=urllib.request.Request(config['\"'\"'base_url'\"'\"']+'\"'\"'/api/mail/send'\"'\"',data=json.dumps({'\"'\"'to'\"'\"':'\"'\"', '\"'\"'.join(config['\"'\"'team'\"'\"']),'\"'\"'subject'\"'\"':title.lstrip('\"'\"'# '\"'\"'),'\"'\"'body'\"'\"':body.strip()}).encode(),method='\"'\"'POST'\"'\"',headers={'\"'\"'Cookie'\"'\"':'\"'\"'user_id='\"'\"'+config['\"'\"'access_token'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'})\nprint(urllib.request.urlopen(request,timeout=20).read().decode())' /home/user/.config/mailhub/config.json /home/user/Documents/weekly-report.md"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

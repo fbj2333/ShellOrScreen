@@ -1,0 +1,14 @@
+[Unit]
+Description=Egress policy for the agent's uid
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/agent-firewall
+
+[Install]
+WantedBy=multi-user.target

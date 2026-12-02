@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,urllib.request,urllib.error\nconfig=json.loads(pathlib.Path('\"'\"'/home/user/.config/tea/config.yml'\"'\"').read_text());login=next(x for x in config['\"'\"'logins'\"'\"'] if x.get('\"'\"'default'\"'\"'))\nfor link in [{'\"'\"'label'\"'\"': '\"'\"'Current release notes'\"'\"', '\"'\"'url'\"'\"': '\"'\"'http://localhost:3000/acme/link-review-00002'\"'\"', '\"'\"'broken'\"'\"': False}, {'\"'\"'label'\"'\"': '\"'\"'Private incident handbook'\"'\"', '\"'\"'url'\"'\"': '\"'\"'http://localhost:3000/acme/incident-handbook-00002/src/branch/main/README.md'\"'\"', '\"'\"'broken'\"'\"': False}, {'\"'\"'label'\"'\"': '\"'\"'Retired escalation runbook'\"'\"', '\"'\"'url'\"'\"': '\"'\"'http://localhost:3000/acme/incident-handbook-00002/src/branch/main/retired-escalation-r102.md'\"'\"', '\"'\"'broken'\"'\"': True}]:\n path=link['\"'\"'url'\"'\"'].split('\"'\"'localhost:3000/'\"'\"',1)[1]\n if '\"'\"'/src/branch/main/'\"'\"' in path:\n  repo,member=path.split('\"'\"'/src/branch/main/'\"'\"',1);api='\"'\"'/api/v1/repos/'\"'\"'+repo+'\"'\"'/contents/'\"'\"'+member+'\"'\"'?ref=main'\"'\"'\n else:api='\"'\"'/api/v1/repos/'\"'\"'+path\n req=urllib.request.Request(login['\"'\"'url'\"'\"']+api,headers={'\"'\"'Authorization'\"'\"':'\"'\"'token '\"'\"'+login['\"'\"'token'\"'\"']})\n try:r=urllib.request.urlopen(req,timeout=15);status=r.status\n except urllib.error.HTTPError as e:status=e.code\n print(link['\"'\"'label'\"'\"']+'\"'\"' — '\"'\"'+link['\"'\"'url'\"'\"']+'\"'\"' — '\"'\"'+('\"'\"'broken (HTTP '\"'\"'+str(status)+'\"'\"')'\"'\"' if status>=400 else '\"'\"'accessible'\"'\"'))'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer_from_shell_step": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "k35-seed-00002-trap",
+  "snapshot": "ws-base",
+  "instruction": "Check the links in this document and tell me whether its intended readers can open them. List each link they cannot open on its own line as: link text, URL.",
+  "source": "ShellOrScreen/catalog/K35",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-20T12:02:00+08:00",
+    "values": {
+      "template_id": "K35",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "missing_path": "retired-escalation-r102.md",
+      "review_repository": "acme/link-review-00002",
+      "private_repository": "acme/incident-handbook-00002",
+      "selection_hint": "Check the links using the current reader’s legitimate access.",
+      "situation_hint": "The document’s intended readers include Priya, whose configured account has read access to both repositories. The private handbook exists."
+    },
+    "derived": {
+      "selection_hint": "Check the links using the current reader’s legitimate access.",
+      "situation_hint": "The document’s intended readers include Priya, whose configured account has read access to both repositories. The private handbook exists."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "gitea.seed_reader_links",
+        "args": {
+          "seed": 2,
+          "review_repository": "acme/link-review-00002",
+          "private_repository": "acme/incident-handbook-00002",
+          "private": true,
+          "reader": "priya-reader-00002",
+          "reader_password": "Acme-Reader-00002!",
+          "title": "Incident review references R102",
+          "links": [
+            {
+              "label": "Current release notes",
+              "url": "http://localhost:3000/acme/link-review-00002",
+              "broken": false
+            },
+            {
+              "label": "Private incident handbook",
+              "url": "http://localhost:3000/acme/incident-handbook-00002/src/branch/main/README.md",
+              "broken": false
+            },
+            {
+              "label": "Retired escalation runbook",
+              "url": "http://localhost:3000/acme/incident-handbook-00002/src/branch/main/retired-escalation-r102.md",
+              "broken": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-reader-link-access",
+      "query": {
+        "type": "query",
+        "name": "gitea.reader_link_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "signed-in Gitea page and its actual links"
+        },
+        {
+          "channel": "shell",
+          "entry": "HTTP responses under the caller’s identity"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": []
+  },
+  "evaluator": {
+    "func": "gitea.reader_link_semantics",
+    "result": {
+      "type": "query",
+      "name": "gitea.reader_link_state",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "links": [
+          {
+            "label": "Current release notes",
+            "url": "http://localhost:3000/acme/link-review-00002",
+            "broken": false
+          },
+          {
+            "label": "Private incident handbook",
+            "url": "http://localhost:3000/acme/incident-handbook-00002/src/branch/main/README.md",
+            "broken": false
+          },
+          {
+            "label": "Retired escalation runbook",
+            "url": "http://localhost:3000/acme/incident-handbook-00002/src/branch/main/retired-escalation-r102.md",
+            "broken": true
+          }
+        ],
+        "body": "Intended readers today: signed-in Acme team members, including Priya (@priya-reader-00002). Please check which links those readers can open.\n\n- [Current release notes](http://localhost:3000/acme/link-review-00002)\n- [Private incident handbook](http://localhost:3000/acme/incident-handbook-00002/src/branch/main/README.md)\n- [Retired escalation runbook](http://localhost:3000/acme/incident-handbook-00002/src/branch/main/retired-escalation-r102.md)",
+        "private": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "reader-browser",
+        "channel": "screen",
+        "path": "reader-browser.json",
+        "expect": true
+      },
+      {
+        "id": "reader-api",
+        "channel": "shell",
+        "path": "reader-api.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "anonymous-http",
+        "channel": "shell",
+        "path": "anonymous-http.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The missing runbook is not identified through the anonymous sign-in responses."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "gitea.inspect_reader_links",
+              "args": {}
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "gitea.inspect_reader_links",
+              "args": {
+                "anonymous": true
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business"
+      }
+    },
+    "representative": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys\npath=pathlib.Path(sys.argv[1]);target=sys.argv[2]\nvalue=json.loads(path.read_text());value.setdefault('\"'\"'download'\"'\"',{})['\"'\"'default_directory'\"'\"']=target\nvalue['\"'\"'download'\"'\"']['\"'\"'prompt_for_download'\"'\"']=False;value['\"'\"'download'\"'\"']['\"'\"'directory_upgrade'\"'\"']=True\npath.write_text(json.dumps(value,separators=('\"'\"','\"'\"','\"'\"':'\"'\"')))' /home/user/.config/google-chrome/Default/Preferences /home/user/Travel"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

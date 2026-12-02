@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+TASK_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -d "$TASK_ROOT/host-wheels" ] && [ "$(uname -s)-$(uname -m)" = Linux-x86_64 ]; then
+    host_python="${SHELLORSCREEN_PYTHON:-python3.10}"
+    cache="${SHELLORSCREEN_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/shellorscreen}/host-py310"
+    stamp=$(ls -1 "$TASK_ROOT"/host-wheels/*.whl | sed 's|.*/||' | LC_ALL=C sort)
+    if [ ! -f "$cache/.ready" ] || [ "$(cat "$cache/.ready")" != "$stamp" ]; then
+        mkdir -p "$cache"
+        "$host_python" -m pip install --disable-pip-version-check --no-index --no-deps --upgrade --target "$cache" "$TASK_ROOT"/host-wheels/*.whl
+        printf '%s\n' "$stamp" > "$cache/.ready"
+    fi
+    export PYTHONPATH="$TASK_ROOT/src:$cache"
+    if [ -d "$TASK_ROOT/qemu-tools" ]; then
+        export PATH="$TASK_ROOT/qemu-tools:$PATH"
+        export QEMU_MODULE_DIR="$TASK_ROOT/qemu-tools/usr/lib/x86_64-linux-gnu/qemu"
+        export SOS_QEMU_FIRMWARE_DIR="$TASK_ROOT/qemu-tools/usr/share/qemu"
+    fi
+    exec "$host_python" -m shellorscreen "$@"
+fi
+TASK_HOME="${SHELLORSCREEN_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/shellorscreen}"
+TASK_ENV="$TASK_HOME/venv"
+if ! cmp -s "$TASK_ROOT/requirements.lock" "$TASK_ENV/.ready"; then
+    if [ ! -x "$TASK_ENV/bin/python" ]; then
+        "${SHELLORSCREEN_PYTHON:-python3}" -m venv "$TASK_ENV"
+    fi
+    "$TASK_ENV/bin/python" -m pip install --disable-pip-version-check --no-cache-dir -r "$TASK_ROOT/requirements.lock"
+    cp "$TASK_ROOT/requirements.lock" "$TASK_ENV/.ready"
+fi
+export PYTHONPATH="$TASK_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+exec "$TASK_ENV/bin/python" -m shellorscreen "$@"

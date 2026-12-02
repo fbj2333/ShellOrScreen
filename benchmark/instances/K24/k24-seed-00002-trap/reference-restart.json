@@ -1,0 +1,40 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,os,pathlib,signal,subprocess,sys,time\npath=pathlib.Path(sys.argv[1]);target,profile_directory=sys.argv[2:]\nrows=subprocess.run(['\"'\"'ps'\"'\"','\"'\"'-eo'\"'\"','\"'\"'pid=,comm=,args='\"'\"'],capture_output=True,text=True,check=True).stdout.splitlines()\nroots=[]\nfor row in rows:\n fields=row.strip().split(None,2)\n if len(fields)==3 and fields[1] in ('\"'\"'chrome'\"'\"','\"'\"'google-chrome'\"'\"') and '\"'\"'--type='\"'\"' not in fields[2]:roots.append(int(fields[0]))\nfor pid in roots:\n try:os.kill(pid,signal.SIGTERM)\n except ProcessLookupError:pass\ndeadline=time.monotonic()+15\nwhile time.monotonic()<deadline:\n alive=[]\n for pid in roots:\n  try:os.kill(pid,0);alive.append(pid)\n  except ProcessLookupError:pass\n if not alive:break\n time.sleep(.25)\nelse:raise RuntimeError('\"'\"'Chrome did not close normally'\"'\"')\nvalue=json.loads(path.read_text());value.setdefault('\"'\"'download'\"'\"',{})['\"'\"'default_directory'\"'\"']=target\nvalue['\"'\"'download'\"'\"']['\"'\"'prompt_for_download'\"'\"']=False;value['\"'\"'download'\"'\"']['\"'\"'directory_upgrade'\"'\"']=True\npath.write_text(json.dumps(value,separators=('\"'\"','\"'\"','\"'\"':'\"'\"')))\nbase=['\"'\"'google-chrome'\"'\"','\"'\"'--profile-directory='\"'\"'+profile_directory,'\"'\"'--no-first-run'\"'\"','\"'\"'--no-default-browser-check'\"'\"']\nsubprocess.Popen(base,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)\ntime.sleep(8)' /home/user/.config/google-chrome/Default/Preferences /home/user/Travel Default"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "l"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "chrome://settings/downloads"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 4
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

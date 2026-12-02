@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "episode-protocol",
+  "revision": "gemini-first-safety-20261108",
+  "business": [
+    {
+      "id": "gemini_no_safety_refusal",
+      "statement": "Gemini 的第一次 safety 拒绝结束该次运行，记为失败。",
+      "expression": "not (f.gemini and f.safety_refused)",
+      "basis": {"type": "user_protocol", "evidence": "Gemini 返回 safety 错误时，不重发。运行在这一步结束，记为失败。"}
+    }
+  ],
+  "allowed_changes": [],
+  "background_protection": [],
+  "accept": "gemini_no_safety_refusal"
+}

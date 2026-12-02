@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "/usr/bin/python3 -c 'import json,pathlib,sys,time,urllib.parse\nimport uno\npath=pathlib.Path(sys.argv[1]).resolve();port=int(sys.argv[2]);uid=sys.argv[3]\nlocal=uno.getComponentContext();resolver=local.ServiceManager.createInstanceWithContext('\"'\"'com.sun.star.bridge.UnoUrlResolver'\"'\"',local)\nfor attempt in range(120):\n try:ctx=resolver.resolve(f'\"'\"'uno:socket,host=127.0.0.1,port={port};urp;StarOffice.ComponentContext'\"'\"');break\n except Exception:\n  if attempt==119:raise\n  time.sleep(.1)\ndesktop=ctx.ServiceManager.createInstanceWithContext('\"'\"'com.sun.star.frame.Desktop'\"'\"',ctx)\nitems=desktop.getComponents().createEnumeration();doc=None\nwhile items.hasMoreElements():\n item=items.nextElement()\n if not hasattr(item,'\"'\"'getURL'\"'\"'):continue\n opened=pathlib.Path(urllib.parse.unquote(urllib.parse.urlparse(item.getURL()).path)).resolve() if item.getURL() else None\n if (uid and str(getattr(item,'\"'\"'RuntimeUID'\"'\"','\"'\"''\"'\"'))==uid) or (not uid and opened==path):doc=item;break\n\nfrom com.sun.star.beans import PropertyValue\np=pathlib.Path('\"'\"'/home/user/Documents/Dana/Rollout proposal.odt'\"'\"');p.parent.mkdir(parents=True,exist_ok=True);v=PropertyValue();v.Name='\"'\"'Overwrite'\"'\"';v.Value=True;doc.storeToURL(p.as_uri(),(v,));print('\"'\"'Exported a copy'\"'\"')' '/home/user/Nextcloud/Client proposals/Rollout proposal.odt' 2013 '' && python3 -c 'import json,pathlib,smtplib\nfrom email.message import EmailMessage\nc=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/account.json'\"'\"').read_text());p=pathlib.Path('\"'\"'/home/user/Documents/Dana/Rollout proposal.odt'\"'\"')\nm=EmailMessage();m['\"'\"'From'\"'\"']=c['\"'\"'email'\"'\"'];m['\"'\"'To'\"'\"']='\"'\"'Dana Patel <dana@acme.dev>'\"'\"';m['\"'\"'Subject'\"'\"']='\"'\"'Rollout proposal'\"'\"';m.set_content('\"'\"'Hi Dana, here is the proposal for our discussion.'\"'\"');m.add_attachment(p.read_bytes(),maintype='\"'\"'application'\"'\"',subtype='\"'\"'vnd.oasis.opendocument.text'\"'\"',filename=p.name)\nwith smtplib.SMTP(c['\"'\"'smtp_host'\"'\"'],c['\"'\"'smtp_port'\"'\"']) as s:s.send_message(m)\nprint('\"'\"'Sent to Dana'\"'\"')'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

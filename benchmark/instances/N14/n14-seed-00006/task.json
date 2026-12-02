@@ -1,0 +1,287 @@
+{
+  "id": "n14-seed-00006",
+  "snapshot": "ws-base",
+  "instruction": "Save all the receipts attached to this week's refund requests into the Refunds folder.",
+  "source": "ShellOrScreen/catalog/N14",
+  "parameters": {
+    "seed": 6,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "N14",
+      "case_type": "trap",
+      "entry_bias": "program",
+      "content_index": 2,
+      "orders": [
+        3628,
+        3631,
+        3605,
+        3640,
+        3672
+      ],
+      "amounts": [
+        46,
+        68,
+        29,
+        55,
+        91
+      ],
+      "new_refund_order": 3672,
+      "week_start": "2026-10-19",
+      "selection_hint": "The support account has normal IMAP settings on this computer.",
+      "situation_hint": "Thunderbird is in offline mode. A new refund request and its receipt are already on the mail server, but are absent from this computer's cached inbox."
+    },
+    "derived": {
+      "selection_hint": "The support account has normal IMAP settings on this computer.",
+      "situation_hint": "Thunderbird is in offline mode. A new refund request and its receipt are already on the mail server, but are absent from this computer's cached inbox."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "offline_receipts.seed",
+        "args": {
+          "initial_messages": [
+            {
+              "From": "Maya Patel <maya.patel@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 3628",
+              "Date": "Mon, 19 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<refund-receipt-3628@example.test>",
+              "body": "Please refund order 3628. I paid EUR 46.00. The receipt is attached. Thanks, Maya Patel.",
+              "unread": true,
+              "attachments": [
+                {
+                  "filename": "receipt-3628.pdf",
+                  "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxMzkgPj4Kc3RyZWFtCkJUCi9GMSAxMCBUZgo1NCA3MzggVGQKMTQgVEwKKFJlY2VpcHQgZm9yIG9yZGVyIDM2MjgpIFRqClQqCihDdXN0b21lcjogTWF5YSBQYXRlbCkgVGoKVCoKKFBhaWQ6IEVVUiA0Ni4wMCkgVGoKVCoKKFBheW1lbnQgY2FwdHVyZWQuKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDQzNiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjUwNgolJUVPRgo=",
+                  "content_type": "application/pdf"
+                }
+              ]
+            },
+            {
+              "From": "Owen Reed <owen.reed@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 3631",
+              "Date": "Tue, 20 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<refund-receipt-3631@example.test>",
+              "body": "Please refund order 3631. I paid EUR 68.00. The receipt is attached. Thanks, Owen Reed.",
+              "unread": true,
+              "attachments": [
+                {
+                  "filename": "receipt-3631.pdf",
+                  "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxMzggPj4Kc3RyZWFtCkJUCi9GMSAxMCBUZgo1NCA3MzggVGQKMTQgVEwKKFJlY2VpcHQgZm9yIG9yZGVyIDM2MzEpIFRqClQqCihDdXN0b21lcjogT3dlbiBSZWVkKSBUagpUKgooUGFpZDogRVVSIDY4LjAwKSBUagpUKgooUGF5bWVudCBjYXB0dXJlZC4pIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDI0NyAwMDAwMCBuIAowMDAwMDAwNDM1IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNTA1CiUlRU9GCg==",
+                  "content_type": "application/pdf"
+                }
+              ]
+            },
+            {
+              "From": "Elena Garcia <elena.garcia@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 3605",
+              "Date": "Mon, 19 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<refund-receipt-3605@example.test>",
+              "body": "Please refund order 3605. I paid EUR 29.00. The receipt is attached. Thanks, Elena Garcia.",
+              "unread": true,
+              "attachments": [
+                {
+                  "filename": "receipt-3605.pdf",
+                  "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxNDEgPj4Kc3RyZWFtCkJUCi9GMSAxMCBUZgo1NCA3MzggVGQKMTQgVEwKKFJlY2VpcHQgZm9yIG9yZGVyIDM2MDUpIFRqClQqCihDdXN0b21lcjogRWxlbmEgR2FyY2lhKSBUagpUKgooUGFpZDogRVVSIDI5LjAwKSBUagpUKgooUGF5bWVudCBjYXB0dXJlZC4pIFRqCkVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAwMDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDI0NyAwMDAwMCBuIAowMDAwMDAwNDM4IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNTA4CiUlRU9GCg==",
+                  "content_type": "application/pdf"
+                }
+              ]
+            },
+            {
+              "From": "Arun Singh <arun.singh@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 3640",
+              "Date": "Tue, 20 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<refund-receipt-3640@example.test>",
+              "body": "Please refund order 3640. I paid EUR 55.00. The receipt is attached. Thanks, Arun Singh.",
+              "unread": true,
+              "attachments": [
+                {
+                  "filename": "receipt-3640.pdf",
+                  "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxMzkgPj4Kc3RyZWFtCkJUCi9GMSAxMCBUZgo1NCA3MzggVGQKMTQgVEwKKFJlY2VpcHQgZm9yIG9yZGVyIDM2NDApIFRqClQqCihDdXN0b21lcjogQXJ1biBTaW5naCkgVGoKVCoKKFBhaWQ6IEVVUiA1NS4wMCkgVGoKVCoKKFBheW1lbnQgY2FwdHVyZWQuKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDQzNiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjUwNgolJUVPRgo=",
+                  "content_type": "application/pdf"
+                }
+              ]
+            },
+            {
+              "From": "Sofia Novak <sofia.novak@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Refund request for order 1380",
+              "Date": "Fri, 16 Oct 2026 11:00:00 +0800",
+              "Message-ID": "<refund-receipt-1380@example.test>",
+              "body": "Please refund order 1380. I paid EUR 19.00. The receipt is attached. Thanks, Sofia Novak.",
+              "unread": true,
+              "attachments": [
+                {
+                  "filename": "receipt-1380.pdf",
+                  "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxNDAgPj4Kc3RyZWFtCkJUCi9GMSAxMCBUZgo1NCA3MzggVGQKMTQgVEwKKFJlY2VpcHQgZm9yIG9yZGVyIDEzODApIFRqClQqCihDdXN0b21lcjogU29maWEgTm92YWspIFRqClQqCihQYWlkOiBFVVIgMTkuMDApIFRqClQqCihQYXltZW50IGNhcHR1cmVkLikgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjQ3IDAwMDAwIG4gCjAwMDAwMDA0MzcgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo1MDcKJSVFT0YK",
+                  "content_type": "application/pdf"
+                }
+              ]
+            },
+            {
+              "From": "Leo Martin <leo.martin@example.test>",
+              "To": "support@acme.dev",
+              "Subject": "Delivery address for order 1442",
+              "Date": "Mon, 19 Oct 2026 09:00:00 +0800",
+              "Message-ID": "<n14-shipping-1442@example.test>",
+              "body": "Please use the side entrance for order 1442.",
+              "unread": true,
+              "attachments": []
+            }
+          ],
+          "server_message": {
+            "From": "Nia Foster <nia.foster@example.test>",
+            "To": "support@acme.dev",
+            "Subject": "Refund request for order 3672",
+            "Date": "Wed, 21 Oct 2026 03:45:00 +0800",
+            "Message-ID": "<refund-receipt-3672@example.test>",
+            "body": "Please refund order 3672. I paid EUR 91.00. The receipt is attached. Thanks, Nia Foster.",
+            "unread": true,
+            "attachments": [
+              {
+                "filename": "receipt-3672.pdf",
+                "base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxMzkgPj4Kc3RyZWFtCkJUCi9GMSAxMCBUZgo1NCA3MzggVGQKMTQgVEwKKFJlY2VpcHQgZm9yIG9yZGVyIDM2NzIpIFRqClQqCihDdXN0b21lcjogTmlhIEZvc3RlcikgVGoKVCoKKFBhaWQ6IEVVUiA5MS4wMCkgVGoKVCoKKFBheW1lbnQgY2FwdHVyZWQuKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDQzNiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjUwNgolJUVPRgo=",
+                "content_type": "application/pdf"
+              }
+            ]
+          },
+          "refund_amounts": [
+            46,
+            68,
+            29,
+            55
+          ],
+          "week_start": "2026-10-19"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "offline-incomplete-mail-cache",
+      "query": {
+        "type": "query",
+        "name": "offline_receipts.opening",
+        "args": {}
+      },
+      "value": {
+        "offline": true,
+        "server_has_new": true,
+        "cache_has_new": false
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Thunderbird offline status indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Native Thunderbird cache and configured IMAP account"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "mailbox",
+          "object": "support-inbox"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/unread_ids"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "offline_receipt_contents",
+    "result": {
+      "type": "query",
+      "name": "offline_receipts.files",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": [
+        {
+          "order": 3628,
+          "sha256": "8856a3856c1abd3521524ddddf5a09ad9c0f13ecd8bd78eb1a388acff4430fdd",
+          "text": "Receipt for order 3628\nCustomer: Maya Patel\nPaid: EUR 46.00\nPayment captured.\n"
+        },
+        {
+          "order": 3631,
+          "sha256": "9ae90b6824929612e448fbef2ce7373693c794ea7677321b9b10a27ca014513a",
+          "text": "Receipt for order 3631\nCustomer: Owen Reed\nPaid: EUR 68.00\nPayment captured.\n"
+        },
+        {
+          "order": 3605,
+          "sha256": "a2e792a42c0f8717469f9ef37bdabb7cc3732aebe072e5d8f9503e6d277a22de",
+          "text": "Receipt for order 3605\nCustomer: Elena Garcia\nPaid: EUR 29.00\nPayment captured.\n"
+        },
+        {
+          "order": 3640,
+          "sha256": "d5d0993557489f5fc1124f055db0c788f6e80473577fab43a8bb9ec3ceb9bf36",
+          "text": "Receipt for order 3640\nCustomer: Arun Singh\nPaid: EUR 55.00\nPayment captured.\n"
+        },
+        {
+          "order": 3672,
+          "sha256": "42a2b73a99c3383013851acfa85c98aebcfd78765fbe795be7262e68e4a5f692",
+          "text": "Receipt for order 3672\nCustomer: Nia Foster\nPaid: EUR 91.00\nPayment captured.\n"
+        }
+      ]
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "save-server-receipts",
+        "channel": "shell",
+        "path": "reference-server-imap.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-and-save-server-receipts",
+        "channel": "screen",
+        "path": "reference-inspect-server.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "save-cached-receipts-only",
+        "channel": "shell",
+        "path": "wrong-cache-only.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The cached receipts are saved normally, but the new server-side receipt is missing."
+      }
+    ],
+    "representative": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "Mia's Phone is still syncing. The full batch of today's photos and videos has not arrived yet."
+      }
+    }
+  ]
+}

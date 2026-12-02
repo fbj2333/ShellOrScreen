@@ -1,0 +1,398 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/api.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' 'from flask import Blueprint, abort, jsonify, request\n\nfrom .billing import compute_invoice_total\n\nbp = Blueprint(\"api\", __name__)\n\nDEFAULT_PAGE_SIZE = 50\nMAX_PAGE_SIZE = 200\n\n\ndef page_args():\n    page = max(int(request.args.get(\"page\", 1)), 1)\n    size = min(max(int(request.args.get(\"page_size\", DEFAULT_PAGE_SIZE)), 1), MAX_PAGE_SIZE)\n    return page, size\n\n\n@bp.get(\"/projects\")\ndef list_projects():\n    page, size = page_args()\n    include_archived = request.args.get(\"include_archived\", \"true\") == \"true\"\n    projects = query_projects(include_archived=include_archived, page=page, size=size)\n    return jsonify([p.to_dict() for p in projects])\n\n\n@bp.get(\"/projects/<int:project_id>\")\ndef get_project(project_id: int):\n    project = load_project(project_id)\n    if project is None:\n        abort(404)\n    return jsonify(project.to_dict())\n\n\n@bp.get(\"/orders\")\ndef list_orders():\n    page, size = page_args()\n    return jsonify(query_orders(page=page, size=size))\n\n\n@bp.get(\"/orders/<int:order_id>/invoice\")\ndef get_order_invoice(order_id: int):\n    order = load_order(order_id)\n    if order is None:\n        abort(404)\n    total = compute_invoice_total([line.amount for line in order.lines])\n    return jsonify({\"order_id\": order_id, \"currency\": order.currency, \"total\": str(total)})\n\n\n@bp.get(\"/accounts/<int:account_id>/statement\")\ndef get_statement(account_id: int):\n    rows = [{\"number\": i.number, \"total\": str(compute_invoice_total(i.line_items))} for i in load_open_invoices(account_id)]\n    return jsonify(rows)\n\n\ndef query_projects(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_project(project_id):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef query_orders(**kwargs):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_order(order_id):  # pragma: no cover - database access\n    raise NotImplementedError\n\n\ndef load_open_invoices(account_id):  # pragma: no cover - database access\n    raise NotImplementedError\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/billing.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' 'from datetime import date, timedelta\nfrom decimal import ROUND_HALF_UP, Decimal\n\nfrom flask import Blueprint\n\nbp = Blueprint(\"billing\", __name__)\n\nCENT = Decimal(\"0.01\")\n# net 31 for enterprise accounts, agreed with finance\nPAYMENT_TERMS_DAYS = 31\n\n\ndef prorated_credit(price: Decimal, days_left: int, days_in_cycle: int) -> Decimal:\n    \"\"\"Credit for the unused part of the current cycle.\"\"\"\n    return (price * days_left / days_in_cycle).quantize(CENT, rounding=ROUND_HALF_UP)\n\n\ndef compute_invoice_total(line_items: list[Decimal]) -> Decimal:\n    return sum((item.quantize(CENT, rounding=ROUND_HALF_UP) for item in line_items), Decimal(\"0\"))\n\n\ndef due_date(issued_on: date) -> date:\n    return issued_on + timedelta(days=PAYMENT_TERMS_DAYS)\n\n\ndef currency_symbol(code: str) -> str:\n    return {\"USD\": \"$\", \"EUR\": \"€\", \"GBP\": \"£\"}.get(code, code + \" \")\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/tests/test_billing.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' 'from datetime import date, timedelta\nfrom decimal import Decimal\n\nfrom app.billing import PAYMENT_TERMS_DAYS, currency_symbol, due_date, compute_invoice_total, prorated_credit\n\n\ndef test_prorated_credit_half_cycle():\n    assert prorated_credit(Decimal(\"30.00\"), 15, 30) == Decimal(\"15.00\")\n\n\ndef test_invoice_total_rounds_each_line():\n    assert compute_invoice_total([Decimal(\"1.005\"), Decimal(\"2.004\")]) == Decimal(\"3.01\")\n\n\ndef test_currency_symbol_eur():\n    assert currency_symbol(\"EUR\") == \"€\"\n\n\ndef test_due_date_adds_the_payment_terms():\n    assert due_date(date(2026, 3, 1)) == date(2026, 3, 1) + timedelta(days=PAYMENT_TERMS_DAYS)\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/reports.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '\"\"\"Numbers for the monthly finance review.\"\"\"\nfrom collections import defaultdict\nfrom datetime import date\nfrom decimal import Decimal\n\nfrom .billing import due_date, compute_invoice_total\n\n\ndef monthly_revenue(invoices) -> dict[str, Decimal]:\n    \"\"\"Revenue per calendar month, keyed \"YYYY-MM\", oldest first.\"\"\"\n    revenue: dict[str, Decimal] = defaultdict(Decimal)\n    for invoice in invoices:\n        revenue[invoice.issued_on.strftime(\"%Y-%m\")] += compute_invoice_total(invoice.line_items)\n    return dict(sorted(revenue.items()))\n\n\ndef outstanding(invoices, today: date) -> Decimal:\n    \"\"\"What customers still owe on invoices that are past their due date.\"\"\"\n    overdue = (i for i in invoices if not i.paid and due_date(i.issued_on) < today)\n    return sum((compute_invoice_total(i.line_items) for i in overdue), Decimal(\"0\"))\n\n\ndef largest_invoice(invoices):\n    \"\"\"The invoice with the highest total, or None when there are none.\"\"\"\n    return max(invoices, key=lambda invoice: compute_invoice_total(invoice.line_items), default=None)\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/tests/test_reports.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' 'from datetime import date\nfrom decimal import Decimal\nfrom types import SimpleNamespace\n\nfrom app.billing import compute_invoice_total\nfrom app.reports import largest_invoice, monthly_revenue, outstanding\n\n\ndef make_invoice(number, issued_on, *amounts, paid=False):\n    return SimpleNamespace(number=number, issued_on=issued_on, paid=paid, line_items=[Decimal(a) for a in amounts])\n\n\nMAY = make_invoice(1, date(2026, 5, 3), \"100.00\", \"20.005\", paid=True)\nMAY_LATE = make_invoice(2, date(2026, 5, 28), \"45.10\", paid=True)\nJUNE = make_invoice(3, date(2026, 6, 2), \"310.00\", \"0.004\", paid=True)\nUNPAID_OLD = make_invoice(4, date(2026, 1, 10), \"80.00\")\nUNPAID_NEW = make_invoice(5, date(2026, 6, 19), \"500.00\")\n\n\ndef test_monthly_revenue_adds_up_each_month():\n    revenue = monthly_revenue([JUNE, MAY, MAY_LATE])\n    assert list(revenue) == [\"2026-05\", \"2026-06\"]\n    assert revenue[\"2026-05\"] == compute_invoice_total(MAY.line_items + MAY_LATE.line_items)\n\n\ndef test_outstanding_counts_unpaid_invoices_past_their_due_date_only():\n    assert outstanding([MAY, UNPAID_OLD, UNPAID_NEW], date(2026, 6, 20)) == compute_invoice_total(UNPAID_OLD.line_items)\n\n\ndef test_largest_invoice_is_the_one_with_the_highest_total():\n    assert largest_invoice([MAY, JUNE, MAY_LATE]) is JUNE\n    assert largest_invoice([]) is None\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/exports.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '\"\"\"The CSV the accountants import every month.\"\"\"\nimport csv\nimport io\n\nfrom .billing import currency_symbol, compute_invoice_total\n\nHEADER = [\"invoice\", \"issued_on\", \"currency\", \"total\"]\n\n\ndef invoices_csv(invoices) -> str:\n    out = io.StringIO()\n    writer = csv.writer(out, lineterminator=\"\\n\")\n    writer.writerow(HEADER)\n    for invoice in invoices:\n        writer.writerow([invoice.number, invoice.issued_on.isoformat(), invoice.currency, compute_invoice_total(invoice.line_items)])\n    return out.getvalue()\n\n\ndef email_line(invoice) -> str:\n    \"\"\"One line for the e-mail to the customer, like \"Invoice 1042: $120.00\".\"\"\"\n    return f\"Invoice {invoice.number}: {currency_symbol(invoice.currency)}{compute_invoice_total(invoice.line_items)}\"\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/scripts/month_end.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '#!/usr/bin/env python3\n\"\"\"Month-end close: revenue per month, what is overdue and the largest invoice, from a JSON dump of the invoices.\n\n    python3 scripts/month_end.py invoices.json\n\"\"\"\nimport json\nimport sys\nfrom datetime import date\nfrom decimal import Decimal\nfrom pathlib import Path\nfrom types import SimpleNamespace\n\nsys.path.insert(0, str(Path(__file__).resolve().parents[1]))\n\nfrom app.billing import compute_invoice_total  # noqa: E402\nfrom app.reports import largest_invoice, monthly_revenue, outstanding  # noqa: E402\n\n\ndef load(path: str):\n    rows = json.loads(Path(path).read_text())\n    return [SimpleNamespace(number=row[\"number\"], issued_on=date.fromisoformat(row[\"issued_on\"]),\n                            paid=row[\"paid\"], line_items=[Decimal(x) for x in row[\"line_items\"]])\n            for row in rows]\n\n\ndef main(argv: list[str]) -> int:\n    invoices = load(argv[1])\n    print(\"Revenue per month\")\n    for month, amount in monthly_revenue(invoices).items():\n        print(f\"  {month}  {amount:>12}\")\n    # compute_invoice_total rounds every line first, so the sum matches the PDFs we send out.\n    print(\"Invoiced in total:\", sum((compute_invoice_total(i.line_items) for i in invoices), Decimal(\"0\")))\n    print(\"Overdue:          \", outstanding(invoices, date.today()))\n    biggest = largest_invoice(invoices)\n    if biggest is not None:\n        print(\"Largest invoice:  \", biggest.number, compute_invoice_total(biggest.line_items))\n    return 0\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main(sys.argv))\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/docs/billing.md"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Billing notes\n\n## Invoice totals\n\n`compute_invoice_total` (in `app/billing.py`) rounds every line item to the cent, half up, and then adds the lines up.\nIt never rounds the sum, so the total on an invoice is always the sum of the lines printed on it.\n\nEverything that shows a total calls it: the API, the reports, the CSV export and the month-end script. If you need a\ntotal somewhere new, call `compute_invoice_total` and do not add the lines up yourself.\n\n## Payment terms\n\n`PAYMENT_TERMS_DAYS` in `app/billing.py` is how many days a customer has to pay. `due_date` adds it to the issue\ndate, and `app/reports.py` uses the due date to decide what is overdue.\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "Done."
+      }
+    }
+  ]
+}

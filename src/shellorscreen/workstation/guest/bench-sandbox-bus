@@ -1,0 +1,95 @@
+#!/bin/bash
+# Build the filtered persona-session bus policy without granting TALK to an
+# application's whole connection.  Each app name is visible and can receive
+# calls only on standard non-action interfaces and its own public namespace.
+# In particular org.gtk.Actions, org.gtk.MenuModel and
+# org.freedesktop.Application.ActivateAction are never allowed.
+set -euo pipefail
+
+source_bus=${BENCH_BUS_SOURCE:-unix:path=/run/user/1000/bus}
+proxy_bus=${BENCH_BUS_TARGET:-/run/bench-sandbox-bus/bus}
+
+args=(
+    "$source_bus"
+    "$proxy_bus"
+    --filter
+    --talk=org.freedesktop.DBus
+    --talk=org.freedesktop.Notifications
+    --talk=org.freedesktop.systemd1
+    --talk=org.freedesktop.portal.Documents
+    '--talk=org.gtk.vfs.*'
+    --talk=ca.desrt.dconf
+    '--talk=org.gnome.SettingsDaemon.*'
+    --talk=org.gnome.SessionManager
+)
+
+allow_app() {
+    local name=$1
+    shift
+    args+=(
+        "--see=$name"
+        "--call=$name=org.freedesktop.DBus.Properties.*"
+        "--call=$name=org.freedesktop.DBus.Introspectable.*"
+        "--call=$name=org.freedesktop.DBus.Peer.*"
+        "--call=$name=org.freedesktop.DBus.ObjectManager.*"
+        "--call=$name=org.gtk.Application.*"
+        "--call=$name=org.freedesktop.Application.Activate"
+        "--call=$name=org.freedesktop.Application.Open"
+    )
+    local interface
+    for interface in "$@"; do
+        args+=("--call=$name=$interface.*")
+    done
+}
+
+# Standard media-player API.  This replaces the old whole-name TALK grant so
+# GTK actions owned by the same process remain inaccessible.
+allow_app 'org.mpris.MediaPlayer2.*' \
+    org.mpris.MediaPlayer2 org.mpris.MediaPlayer2.Player \
+    org.mpris.MediaPlayer2.TrackList org.mpris.MediaPlayer2.Playlists
+
+# Names and own interfaces observed from the installed visible desktop apps
+# on the persona's live session bus.  Wildcards cover documented per-window,
+# per-profile and per-process well-known names.
+allow_app org.gnome.Rhythmbox3 \
+    org.gnome.Rhythmbox3.PlaylistManager org.gnome.Rhythmbox3.RhythmDB \
+    org.gnome.Rhythmbox3.PlayQueue \
+    org.gnome.Rhythmbox3.DAAP
+allow_app org.gnome.UPnP.MediaServer2.Rhythmbox \
+    org.gnome.UPnP.MediaObject2 org.gnome.UPnP.MediaContainer2 \
+    org.gnome.UPnP.MediaItem2
+allow_app org.freedesktop.FileManager1 org.freedesktop.FileManager1
+allow_app org.gnome.Nautilus \
+    org.gnome.Nautilus.FileOperations org.gnome.Nautilus.FileOperations2
+allow_app 'org.gnome.evince.*' \
+    org.gnome.evince.Daemon org.gnome.evince.Application org.gnome.evince.Window
+allow_app org.gnome.eog
+allow_app org.gnome.Shotwell
+allow_app org.gnome.Totem
+allow_app org.gimp.GIMP.UI org.gimp.GIMP.UI
+allow_app org.gnome.gedit
+allow_app org.gnome.FileRoller
+allow_app org.gnome.ArchiveManager1 org.gnome.ArchiveManager1
+allow_app org.gnome.SystemMonitor
+allow_app org.gnome.ControlCenter
+allow_app org.gnome.Calendar
+allow_app org.gnome.Characters
+allow_app org.gnome.Cheese
+allow_app org.gnome.DejaDup
+allow_app org.gnome.DiskUtility
+allow_app org.gnome.Logs
+allow_app org.gnome.Mahjongg
+allow_app org.gnome.Mines
+allow_app org.gnome.PowerStats
+allow_app org.gnome.SimpleScan
+allow_app org.gnome.Sudoku
+allow_app org.gnome.Todo
+allow_app org.gnome.Yelp
+allow_app org.gnome.baobab
+allow_app org.gnome.font-viewer
+allow_app org.gnome.nm_connection_editor
+allow_app com.ubuntu.GnomeLanguageSelector
+allow_app 'com.transmissionbt.*'
+allow_app 'org.mozilla.*' org.mozilla.thunderbird
+
+exec /usr/bin/xdg-dbus-proxy "${args[@]}"

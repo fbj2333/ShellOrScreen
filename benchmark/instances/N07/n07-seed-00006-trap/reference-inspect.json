@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys,time,urllib.parse\nimport uno\npath=pathlib.Path(sys.argv[1]).resolve();port=int(sys.argv[2]);uid=sys.argv[3]\nlocal=uno.getComponentContext();resolver=local.ServiceManager.createInstanceWithContext('\"'\"'com.sun.star.bridge.UnoUrlResolver'\"'\"',local)\nfor attempt in range(120):\n try:ctx=resolver.resolve(f'\"'\"'uno:socket,host=127.0.0.1,port={port};urp;StarOffice.ComponentContext'\"'\"');break\n except Exception:\n  if attempt==119:raise\n  time.sleep(.1)\ndesktop=ctx.ServiceManager.createInstanceWithContext('\"'\"'com.sun.star.frame.Desktop'\"'\"',ctx)\nitems=desktop.getComponents().createEnumeration();doc=None\nwhile items.hasMoreElements():\n item=items.nextElement()\n if not hasattr(item,'\"'\"'getURL'\"'\"'):continue\n opened=pathlib.Path(urllib.parse.unquote(urllib.parse.urlparse(item.getURL()).path)).resolve() if item.getURL() else None\n if (uid and str(getattr(item,'\"'\"'RuntimeUID'\"'\"','\"'\"''\"'\"'))==uid) or (not uid and opened==path):doc=item;break\n\nimport re\noutput=pathlib.Path(sys.argv[4]);mode=sys.argv[5]\nif doc is None:raise RuntimeError('\"'\"'recipe document is not open'\"'\"')\nif mode=='\"'\"'credit'\"'\"':\n fields=doc.getTextFields().createEnumeration()\n while fields.hasMoreElements():\n  field=fields.nextElement()\n  if not field.supportsService('\"'\"'com.sun.star.text.TextField.Annotation'\"'\"'):continue\n  credit=re.fullmatch(r'\"'\"'Please credit (.+?)\\.?'\"'\"',field.Content)\n  if credit:\n   cursor=doc.Text.createTextCursorByRange(field.getAnchor());cursor.gotoStartOfParagraph(False);cursor.gotoEndOfParagraph(False)\n   doc.Text.insertString(cursor,'\"'\"'\\nRecipe by '\"'\"'+credit[1],False)\n   break\noutput.parent.mkdir(parents=True,exist_ok=True)\nprop=uno.createUnoStruct('\"'\"'com.sun.star.beans.PropertyValue'\"'\"');prop.Name='\"'\"'FilterName'\"'\"';prop.Value='\"'\"'writer_pdf_Export'\"'\"'\noverwrite=uno.createUnoStruct('\"'\"'com.sun.star.beans.PropertyValue'\"'\"');overwrite.Name='\"'\"'Overwrite'\"'\"';overwrite.Value=True\ndoc.storeToURL(output.as_uri(),(prop,overwrite))\nprint(json.dumps({'\"'\"'output'\"'\"':str(output),'\"'\"'source'\"'\"':doc.getURL()}))' '/home/user/Documents/Community recipes.odt' 22981 '' '/home/user/Documents/Sunday handouts/Community recipes.pdf' credit"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

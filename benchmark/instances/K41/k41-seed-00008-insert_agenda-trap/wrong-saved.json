@@ -1,0 +1,99 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import sys,zipfile,xml.etree.ElementTree as E\nwith zipfile.ZipFile(sys.argv[1]) as archive:root=E.fromstring(archive.read('\"'\"'content.xml'\"'\"'))\ndraw='\"'\"'urn:oasis:names:tc:opendocument:xmlns:drawing:1.0'\"'\"';presentation='\"'\"'urn:oasis:names:tc:opendocument:xmlns:presentation:1.0'\"'\"'\npages=list(root.iter('\"'\"'{'\"'\"'+draw+'\"'\"'}page'\"'\"'))\nprint('\"'\"'\\n'\"'\"'.join('\"'\"''\"'\"'.join(next(frame for frame in pages[index].iter('\"'\"'{'\"'\"'+draw+'\"'\"'}frame'\"'\"') if frame.get('\"'\"'{'\"'\"'+presentation+'\"'\"'}class'\"'\"')=='\"'\"'title'\"'\"' or frame.get('\"'\"'{'\"'\"'+draw+'\"'\"'}name'\"'\"')=='\"'\"'Title'\"'\"').itertext()) for index in [1,2,3,4,5]))' '/home/user/Documents/November board meeting.odp'"
+      },
+      "save_as": "agenda_titles"
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "click",
+            "x": 165,
+            "y": 250
+          },
+          {
+            "type": "key",
+            "key": "home"
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "m"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "click",
+            "x": 900,
+            "y": 390
+          },
+          {
+            "type": "type",
+            "text": "Agenda"
+          },
+          {
+            "type": "click",
+            "x": 700,
+            "y": 500
+          },
+          {
+            "type": "type",
+            "text": {
+              "$ref": "route.results.agenda_titles.stdout"
+            }
+          },
+          {
+            "type": "key",
+            "key": "esc"
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

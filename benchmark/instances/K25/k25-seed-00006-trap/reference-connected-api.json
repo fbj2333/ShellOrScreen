@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import base64,json,pathlib,sys,urllib.request\nconfig=json.loads(pathlib.Path(sys.argv[1]).read_text());draft,path,fields_raw=sys.argv[2:]\ndata=pathlib.Path(path).read_bytes();payload={'\"'\"'filename'\"'\"':pathlib.Path(path).name,'\"'\"'attachment_base64'\"'\"':base64.b64encode(data).decode()}\nif fields_raw:payload['\"'\"'fields'\"'\"']=json.loads(fields_raw)\nrequest=urllib.request.Request(config['\"'\"'base_url'\"'\"']+'\"'\"'/api/drafts/'\"'\"'+draft+'\"'\"'/submit'\"'\"',data=json.dumps(payload).encode(),method='\"'\"'POST'\"'\"',headers={'\"'\"'Authorization'\"'\"':'\"'\"'Bearer '\"'\"'+config['\"'\"'access_token'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'})\nprint(urllib.request.urlopen(request,timeout=10).read().decode())' /home/user/.config/camp-registration/config.json skills-weekend-00006 /home/user/Desktop/registration.pdf ''"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

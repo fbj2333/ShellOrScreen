@@ -1,0 +1,10 @@
+{
+  "actions": [
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "- app/jobs/invoice_sync.py:4\n- app/reports.py:4\n- app/routes.py:4\n- tests/test_billing.py:4"
+      }
+    }
+  ]
+}

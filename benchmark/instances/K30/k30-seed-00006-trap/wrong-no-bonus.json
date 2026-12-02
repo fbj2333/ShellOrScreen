@@ -1,0 +1,12 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

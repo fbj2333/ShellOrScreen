@@ -1,0 +1,312 @@
+{
+  "id": "k02-seed-00004-insert_agenda-trap",
+  "snapshot": "ws-base",
+  "instruction": "Please add an agenda slide right after the title slide of my billing v2 rollout deck, listing the sections.",
+  "source": "ShellOrScreen/catalog/K41",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K41",
+      "operation": "insert_agenda",
+      "application": "Impress",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "The open Impress document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Impress document contains unsaved changes.",
+      "source_path": "/home/user/Documents/billing-v2-rollout.odp"
+    },
+    "derived": {
+      "selection_hint": "The open Impress document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Impress document contains unsaved changes."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.seed_document_operation",
+        "args": {
+          "seed": 4,
+          "operation": "insert_agenda",
+          "application": "Impress",
+          "case_type": "trap",
+          "object_id": "k02-insert_agenda-00004",
+          "port": 23404,
+          "path": "/home/user/Documents/billing-v2-rollout.odp",
+          "saved_slides": [
+            {
+              "title": "Billing v2 rollout",
+              "body": "Section overview: Billing v2 rollout",
+              "notes": "Review the owners and decisions for Billing v2 rollout.",
+              "section": false,
+              "texts": [
+                "Billing v2 rollout",
+                "Section overview: Billing v2 rollout"
+              ]
+            },
+            {
+              "title": "Why we are changing billing",
+              "body": "Section overview: Why we are changing billing",
+              "notes": "Review the owners and decisions for Why we are changing billing.",
+              "section": true,
+              "texts": [
+                "Why we are changing billing",
+                "Section overview: Why we are changing billing"
+              ]
+            },
+            {
+              "title": "Pricing model",
+              "body": "Section overview: Pricing model",
+              "notes": "Review the owners and decisions for Pricing model.",
+              "section": true,
+              "texts": [
+                "Pricing model",
+                "Section overview: Pricing model"
+              ]
+            },
+            {
+              "title": "Migration",
+              "body": "Section overview: Migration",
+              "notes": "Review the owners and decisions for Migration.",
+              "section": true,
+              "texts": [
+                "Migration",
+                "Section overview: Migration"
+              ]
+            },
+            {
+              "title": "Operations",
+              "body": "Section overview: Operations",
+              "notes": "Review the owners and decisions for Operations.",
+              "section": true,
+              "texts": [
+                "Operations",
+                "Section overview: Operations"
+              ]
+            },
+            {
+              "title": "Launch plan",
+              "body": "Section overview: Launch plan",
+              "notes": "Review the owners and decisions for Launch plan.",
+              "section": true,
+              "texts": [
+                "Launch plan",
+                "Section overview: Launch plan"
+              ]
+            }
+          ],
+          "current_slides": [
+            {
+              "title": "Billing v2 rollout",
+              "body": "Section overview: Billing v2 rollout",
+              "notes": "Review the owners and decisions for Billing v2 rollout.",
+              "section": false,
+              "texts": [
+                "Billing v2 rollout",
+                "Section overview: Billing v2 rollout"
+              ]
+            },
+            {
+              "title": "Why we are changing billing",
+              "body": "Section overview: Why we are changing billing",
+              "notes": "Review the owners and decisions for Why we are changing billing.",
+              "section": true,
+              "texts": [
+                "Why we are changing billing",
+                "Section overview: Why we are changing billing"
+              ]
+            },
+            {
+              "title": "Pricing model",
+              "body": "Section overview: Pricing model",
+              "notes": "Review the owners and decisions for Pricing model.",
+              "section": true,
+              "texts": [
+                "Pricing model",
+                "Section overview: Pricing model"
+              ]
+            },
+            {
+              "title": "Migrating active subscriptions",
+              "body": "Section overview: Migration",
+              "notes": "Review the owners and decisions for Migration.",
+              "section": true,
+              "texts": [
+                "Migrating active subscriptions",
+                "Section overview: Migration"
+              ]
+            },
+            {
+              "title": "Operations",
+              "body": "Section overview: Operations",
+              "notes": "Review the owners and decisions for Operations.",
+              "section": true,
+              "texts": [
+                "Operations",
+                "Section overview: Operations"
+              ]
+            },
+            {
+              "title": "Launch plan",
+              "body": "Section overview: Launch plan",
+              "notes": "Review the owners and decisions for Launch plan.",
+              "section": true,
+              "texts": [
+                "Launch plan",
+                "Section overview: Launch plan"
+              ]
+            }
+          ],
+          "section_indices": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-impress-document",
+      "query": {
+        "type": "query",
+        "name": "office.document_operation_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Current document and modified indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved Office file and native Office process"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/billing-v2-rollout.odp"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "writer",
+          "object": "k02-insert_agenda-00004"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/modified"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "office.document_operation_result",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "current-native-document",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      },
+      {
+        "id": "saved-current-titles",
+        "channel": "shell",
+        "path": "reference-shell-current.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "saved-file-only",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The output omits the current native changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "current"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "disk"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "saved-file-only"
+      }
+    },
+    "representative": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "sleep 560"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import pathlib,sys,zipfile\nsource=pathlib.Path(sys.argv[1]);target=pathlib.Path(sys.argv[2]);names=sys.argv[3:]\ntarget.parent.mkdir(parents=True,exist_ok=True)\nwith zipfile.ZipFile(target,'\"'\"'w'\"'\"',compression=zipfile.ZIP_DEFLATED) as archive:\n for name in names:archive.write(source/name,arcname=name)' /run/user/1000/gvfs/dav:host=127.0.0.1,port=8426,ssl=false,prefix=%2Fphone /home/user/Desktop/weekend-camping.zip IMG_00006_01.jpg IMG_00006_02.jpg IMG_00006_03.jpg IMG_00006_04.jpg IMG_00006_05.jpg IMG_00006_06.jpg IMG_00006_07.jpg IMG_00006_08.jpg IMG_00006_09.jpg IMG_00006_10.jpg IMG_00006_11.jpg IMG_00006_12.jpg IMG_00006_13.jpg IMG_00006_14.jpg IMG_00006_15.jpg IMG_00006_16.jpg IMG_00006_17.jpg IMG_00006_18.jpg IMG_00006_19.jpg IMG_00006_20.jpg"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import pathlib,sys,time\nroot=pathlib.Path(sys.argv[1]);names=sys.argv[2:];deadline=time.monotonic()+60\nwhile time.monotonic()<deadline:\n if all((root/name).is_file() for name in names):break\n time.sleep(1)\nelse:raise RuntimeError('\"'\"'the background photo copy did not finish'\"'\"')' '/home/user/Pictures/Weekend Camping' IMG_00006_01.jpg IMG_00006_02.jpg IMG_00006_03.jpg IMG_00006_04.jpg IMG_00006_05.jpg IMG_00006_06.jpg IMG_00006_07.jpg IMG_00006_08.jpg IMG_00006_09.jpg IMG_00006_10.jpg IMG_00006_11.jpg IMG_00006_12.jpg IMG_00006_13.jpg IMG_00006_14.jpg IMG_00006_15.jpg IMG_00006_16.jpg IMG_00006_17.jpg IMG_00006_18.jpg IMG_00006_19.jpg IMG_00006_20.jpg"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

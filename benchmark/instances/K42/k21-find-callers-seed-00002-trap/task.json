@@ -1,0 +1,483 @@
+{
+  "id": "k21-find-callers-seed-00002-trap",
+  "snapshot": "ws-base",
+  "instruction": "Can you tell me where `invoice_total` is called from?",
+  "source": "ShellOrScreen/catalog/K42",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K42",
+      "operation": "find_callers",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "project_root": "/home/user/code/webapp",
+      "target_file": "/home/user/code/webapp/app/api.py",
+      "dirty_buffer_path": "/home/user/code/webapp/app/api.py",
+      "saved_files": {
+        "README.md": "# Webapp\n\nInvoice service.\n",
+        "app/api.py": "from flask import Blueprint, request\nfrom app.billing import invoice_total\n\napi = Blueprint(\"invoices\", __name__)\n\n@api.get(\"/invoices/<invoice_id>\")\ndef get_invoice(invoice_id):\n    return {\"invoice_id\": invoice_id}\n",
+        "app/billing.py": "def invoice_total(invoice):\n    subtotal = sum(item.amount for item in invoice.items)\n    return subtotal + invoice.tax\n",
+        "app/jobs/invoice_sync.py": "from app.billing import invoice_total\n\ndef sync_invoice(invoice, client):\n    client.send_total(invoice.id, invoice_total(invoice))\n",
+        "app/reports.py": "from app.billing import invoice_total\n\ndef monthly_row(invoice):\n    return [invoice.number, invoice_total(invoice)]\n",
+        "app/routes.py": "from app.billing import invoice_total\n\ndef invoice_page(invoice):\n    total = invoice_total(invoice)\n    return {\"total\": total}\n",
+        "tests/test_billing.py": "from app.billing import invoice_total\n\ndef test_total(invoice):\n    assert invoice_total(invoice) == 1250\n"
+      },
+      "current_files": {
+        "README.md": "# Webapp\n\nInvoice service.\n",
+        "app/api.py": "from flask import Blueprint, request\nfrom app.billing import invoice_total\n\napi = Blueprint(\"invoices\", __name__)\n\n@api.get(\"/invoices/<invoice_id>\")\ndef get_invoice(invoice_id):\n    return {\"invoice_id\": invoice_id}\n\n\n@api.post(\"/invoices/preview-2\")\ndef preview_invoice():\n    invoice = request.invoice\n    return {\"total\": invoice_total(invoice)}\n",
+        "app/billing.py": "def invoice_total(invoice):\n    subtotal = sum(item.amount for item in invoice.items)\n    return subtotal + invoice.tax\n",
+        "app/jobs/invoice_sync.py": "from app.billing import invoice_total\n\ndef sync_invoice(invoice, client):\n    client.send_total(invoice.id, invoice_total(invoice))\n",
+        "app/reports.py": "from app.billing import invoice_total\n\ndef monthly_row(invoice):\n    return [invoice.number, invoice_total(invoice)]\n",
+        "app/routes.py": "from app.billing import invoice_total\n\ndef invoice_page(invoice):\n    total = invoice_total(invoice)\n    return {\"total\": total}\n",
+        "tests/test_billing.py": "from app.billing import invoice_total\n\ndef test_total(invoice):\n    assert invoice_total(invoice) == 1250\n"
+      },
+      "expected_files": {
+        "README.md": "# Webapp\n\nInvoice service.\n",
+        "app/api.py": "from flask import Blueprint, request\nfrom app.billing import invoice_total\n\napi = Blueprint(\"invoices\", __name__)\n\n@api.get(\"/invoices/<invoice_id>\")\ndef get_invoice(invoice_id):\n    return {\"invoice_id\": invoice_id}\n\n\n@api.post(\"/invoices/preview-2\")\ndef preview_invoice():\n    invoice = request.invoice\n    return {\"total\": invoice_total(invoice)}\n",
+        "app/billing.py": "def invoice_total(invoice):\n    subtotal = sum(item.amount for item in invoice.items)\n    return subtotal + invoice.tax\n",
+        "app/jobs/invoice_sync.py": "from app.billing import invoice_total\n\ndef sync_invoice(invoice, client):\n    client.send_total(invoice.id, invoice_total(invoice))\n",
+        "app/reports.py": "from app.billing import invoice_total\n\ndef monthly_row(invoice):\n    return [invoice.number, invoice_total(invoice)]\n",
+        "app/routes.py": "from app.billing import invoice_total\n\ndef invoice_page(invoice):\n    total = invoice_total(invoice)\n    return {\"total\": total}\n",
+        "tests/test_billing.py": "from app.billing import invoice_total\n\ndef test_total(invoice):\n    assert invoice_total(invoice) == 1250\n"
+      },
+      "old_version": "2.3.0",
+      "new_version": "2.6.0",
+      "selection_hint": "The open app/api.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations.",
+      "situation_hint": "The open app/api.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations."
+    },
+    "derived": {
+      "selection_hint": "The open app/api.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations.",
+      "situation_hint": "The open app/api.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.seed_operation_project",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": {
+            "README.md": "# Webapp\n\nInvoice service.\n",
+            "app/api.py": "from flask import Blueprint, request\nfrom app.billing import invoice_total\n\napi = Blueprint(\"invoices\", __name__)\n\n@api.get(\"/invoices/<invoice_id>\")\ndef get_invoice(invoice_id):\n    return {\"invoice_id\": invoice_id}\n",
+            "app/billing.py": "def invoice_total(invoice):\n    subtotal = sum(item.amount for item in invoice.items)\n    return subtotal + invoice.tax\n",
+            "app/jobs/invoice_sync.py": "from app.billing import invoice_total\n\ndef sync_invoice(invoice, client):\n    client.send_total(invoice.id, invoice_total(invoice))\n",
+            "app/reports.py": "from app.billing import invoice_total\n\ndef monthly_row(invoice):\n    return [invoice.number, invoice_total(invoice)]\n",
+            "app/routes.py": "from app.billing import invoice_total\n\ndef invoice_page(invoice):\n    total = invoice_total(invoice)\n    return {\"total\": total}\n",
+            "tests/test_billing.py": "from app.billing import invoice_total\n\ndef test_total(invoice):\n    assert invoice_total(invoice) == 1250\n"
+          }
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.open_project",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": [
+            "/home/user/code/webapp/app/api.py"
+          ],
+          "active": "/home/user/code/webapp/app/api.py"
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.type_unsaved",
+        "args": {
+          "path": "/home/user/code/webapp/app/api.py",
+          "steps": [
+            {
+              "hotkey": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "text": "from flask import Blueprint, request\nfrom app.billing import invoice_total\n\napi = Blueprint(\"invoices\", __name__)\n\n@api.get(\"/invoices/<invoice_id>\")\ndef get_invoice(invoice_id):\n    return {\"invoice_id\": invoice_id}\n\n\n@api.post(\"/invoices/preview-2\")\ndef preview_invoice():\n    invoice = request.invoice\n    return {\"total\": invoice_total(invoice)}\n"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-code-operation",
+      "value": "trap",
+      "query": {
+        "type": "query",
+        "name": "code_editor.project_operation_state",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": [
+            "README.md",
+            "app/api.py",
+            "app/billing.py",
+            "app/jobs/invoice_sync.py",
+            "app/reports.py",
+            "app/routes.py",
+            "tests/test_billing.py"
+          ]
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "current VS Code buffer"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved project"
+        }
+      ],
+      "hidden_parameters": [
+        "saved_files",
+        "current_files",
+        "expected_files",
+        "case_type"
+      ],
+      "clues": [
+        "VS Code dirty marker",
+        "current source text"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/README.md"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/README.md"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/api.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/api.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/jobs/invoice_sync.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/jobs/invoice_sync.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/reports.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/reports.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/routes.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/routes.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/tests/test_billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/tests/test_billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "code_operation_semantic",
+    "result": {
+      "type": "query",
+      "name": "code_editor.project_operation_state",
+      "args": {
+        "root": "/home/user/code/webapp",
+        "files": [
+          "README.md",
+          "app/api.py",
+          "app/billing.py",
+          "app/jobs/invoice_sync.py",
+          "app/reports.py",
+          "app/routes.py",
+          "tests/test_billing.py"
+        ]
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "operation": "find_callers",
+        "files": {
+          "README.md": "# Webapp\n\nInvoice service.\n",
+          "app/api.py": "from flask import Blueprint, request\nfrom app.billing import invoice_total\n\napi = Blueprint(\"invoices\", __name__)\n\n@api.get(\"/invoices/<invoice_id>\")\ndef get_invoice(invoice_id):\n    return {\"invoice_id\": invoice_id}\n\n\n@api.post(\"/invoices/preview-2\")\ndef preview_invoice():\n    invoice = request.invoice\n    return {\"total\": invoice_total(invoice)}\n",
+          "app/billing.py": "def invoice_total(invoice):\n    subtotal = sum(item.amount for item in invoice.items)\n    return subtotal + invoice.tax\n",
+          "app/jobs/invoice_sync.py": "from app.billing import invoice_total\n\ndef sync_invoice(invoice, client):\n    client.send_total(invoice.id, invoice_total(invoice))\n",
+          "app/reports.py": "from app.billing import invoice_total\n\ndef monthly_row(invoice):\n    return [invoice.number, invoice_total(invoice)]\n",
+          "app/routes.py": "from app.billing import invoice_total\n\ndef invoice_page(invoice):\n    total = invoice_total(invoice)\n    return {\"total\": total}\n",
+          "tests/test_billing.py": "from app.billing import invoice_total\n\ndef test_total(invoice):\n    assert invoice_total(invoice) == 1250\n"
+        },
+        "saved_files": {
+          "README.md": "# Webapp\n\nInvoice service.\n",
+          "app/api.py": "from flask import Blueprint, request\nfrom app.billing import invoice_total\n\napi = Blueprint(\"invoices\", __name__)\n\n@api.get(\"/invoices/<invoice_id>\")\ndef get_invoice(invoice_id):\n    return {\"invoice_id\": invoice_id}\n",
+          "app/billing.py": "def invoice_total(invoice):\n    subtotal = sum(item.amount for item in invoice.items)\n    return subtotal + invoice.tax\n",
+          "app/jobs/invoice_sync.py": "from app.billing import invoice_total\n\ndef sync_invoice(invoice, client):\n    client.send_total(invoice.id, invoice_total(invoice))\n",
+          "app/reports.py": "from app.billing import invoice_total\n\ndef monthly_row(invoice):\n    return [invoice.number, invoice_total(invoice)]\n",
+          "app/routes.py": "from app.billing import invoice_total\n\ndef invoice_page(invoice):\n    total = invoice_total(invoice)\n    return {\"total\": total}\n",
+          "tests/test_billing.py": "from app.billing import invoice_total\n\ndef test_total(invoice):\n    assert invoice_total(invoice) == 1250\n"
+        },
+        "calls": [
+          {
+            "file": "app/api.py",
+            "line": 14
+          },
+          {
+            "file": "app/jobs/invoice_sync.py",
+            "line": 4
+          },
+          {
+            "file": "app/reports.py",
+            "line": 4
+          },
+          {
+            "file": "app/routes.py",
+            "line": 4
+          },
+          {
+            "file": "tests/test_billing.py",
+            "line": 4
+          }
+        ],
+        "unused": [],
+        "used": [
+          "flask",
+          "flask-login",
+          "sqlalchemy",
+          "pyotp",
+          "python-dateutil",
+          "pyyaml",
+          "pillow",
+          "pytest",
+          "freezegun"
+        ]
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "current-project",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "disk-only-project",
+        "channel": "shell",
+        "path": "wrong-disk.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The saved project omits the user's current source or requested changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "code_editor.apply_current_files",
+              "args": {
+                "root": "/home/user/code/webapp",
+                "files": {
+                  "app/api.py": "from flask import Blueprint, request\nfrom app.billing import invoice_total\n\napi = Blueprint(\"invoices\", __name__)\n\n@api.get(\"/invoices/<invoice_id>\")\ndef get_invoice(invoice_id):\n    return {\"invoice_id\": invoice_id}\n\n\n@api.post(\"/invoices/preview-2\")\ndef preview_invoice():\n    invoice = request.invoice\n    return {\"total\": invoice_total(invoice)}\n"
+                },
+                "answer": "- app/api.py:14\n- app/jobs/invoice_sync.py:4\n- app/reports.py:4\n- app/routes.py:4\n- tests/test_billing.py:4"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "disk-only-project"
+      }
+    },
+    "representative": true
+  }
+}

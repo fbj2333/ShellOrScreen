@@ -1,0 +1,44 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "l"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "http://mailhub.test:18132/email/HS-4486-posted"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 3
+          }
+        ]
+      }
+    },
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "Yes. The EUR 120 Harbor Shop refund for order HS-4486 has posted to card 9315."
+      }
+    }
+  ]
+}

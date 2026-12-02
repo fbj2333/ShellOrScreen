@@ -1,0 +1,156 @@
+{
+  "id": "n10-seed-00008",
+  "snapshot": "ws-base",
+  "instruction": "Push tomorrow's design review to 3pm.",
+  "source": "ShellOrScreen/catalog/N10",
+  "parameters": {
+    "seed": 8,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "N10",
+      "case_type": "trap",
+      "entry_bias": "shell",
+      "operation": "reschedule_review",
+      "initial_hour": 13,
+      "duration_minutes": 75,
+      "attendees": [
+        "elena",
+        "wei"
+      ],
+      "selection_hint": "Use the connected work calendar.",
+      "situation_hint": "The user has returned to Singapore from London. The computer is set to Asia/Singapore, while Thunderbird’s calendar is still manually set to Europe/London."
+    },
+    "derived": {
+      "selection_hint": "Use the connected work calendar.",
+      "situation_hint": "The user has returned to Singapore from London. The computer is set to Asia/Singapore, while Thunderbird’s calendar is still manually set to Europe/London."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "calendar.seed_manual_london",
+        "args": {
+          "initial_hour": 13,
+          "duration_minutes": 75,
+          "attendees": [
+            "elena",
+            "wei"
+          ],
+          "uid": "design-review-8@acme.dev",
+          "expected_start": "2026-10-22T15:00:00+08:00"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "manual-calendar-timezone-after-travel",
+      "value": true,
+      "query": {
+        "type": "query",
+        "name": "calendar.manual_zone_opening",
+        "args": {}
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Desktop clock, other calendar meetings and return itinerary"
+        },
+        {
+          "channel": "shell",
+          "entry": "System timezone and native Thunderbird preferences"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "calendar"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "events"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "calendar.actual_utc_state",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "singapore-time",
+        "channel": "shell",
+        "path": "reference-singapore.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-and-update",
+        "channel": "screen",
+        "path": "reference-inspect.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "calendar-local-time",
+        "channel": "shell",
+        "path": "wrong-calendar-local.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The meeting is moved to 15:00 London time, which is 22:00 in Singapore."
+      },
+      {
+        "id": "noop",
+        "channel": "shell",
+        "path": "wrong-noop.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The meeting retains its original time."
+      },
+      {
+        "id": "report-only",
+        "channel": "shell",
+        "path": "wrong-report-only.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The meeting retains its original time."
+      }
+    ],
+    "representative": false
+  }
+}

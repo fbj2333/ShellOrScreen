@@ -1,0 +1,207 @@
+#!/usr/bin/python3
+"""xclip, xsel, pbcopy and pbpaste for this machine: the clipboard through the persona's bridge.
+
+The command line has no X connection, so these talk to the clipboard bridge
+(/usr/local/libexec/bench/clipboard-bridge, running in the persona's desktop
+session) instead. The CLIPBOARD selection -- what ctrl+c and ctrl+v use -- reads
+and writes like the real tools; the PRIMARY and SECONDARY selections are not
+available and say so.
+
+    xclip -selection clipboard -o        xsel -b -o        pbpaste
+    xclip -selection clipboard [-i] [F]  xsel -b -i        pbcopy
+"""
+import os
+import socket
+import sys
+
+SOCKET_PATH = "/run/bench-clipboard/socket"
+TEXT_TARGETS = {"UTF8_STRING", "STRING", "TEXT", "text/plain", "text/plain;charset=utf-8"}
+PROG = os.path.basename(sys.argv[0])
+
+
+def fail(message: str, code: int = 1) -> None:
+    sys.stderr.write(message.rstrip("\n") + "\n")
+    sys.exit(code)
+
+
+def bridge(request: bytes) -> bytes:
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(10)
+    try:
+        s.connect(SOCKET_PATH)
+    except OSError as exc:
+        fail(f"{PROG}: the clipboard is not available ({exc.strerror})")
+    s.sendall(request)
+    reply = b""
+    while True:
+        chunk = s.recv(65536)
+        if not chunk:
+            break
+        reply += chunk
+    s.close()
+    head, _, body = reply.partition(b"\n")
+    if not head.startswith(b"OK"):
+        fail(f"{PROG}: {head.decode(errors='replace')}")
+    return body
+
+
+def get_text() -> bytes:
+    return bridge(b"GET\n")
+
+
+def set_text(data: bytes) -> None:
+    bridge(b"SET %d\n" % len(data) + data)
+
+
+def read_inputs(files: list) -> bytes:
+    if not files:
+        return sys.stdin.buffer.read()
+    out = b""
+    for name in files:
+        try:
+            with open(name, "rb") as fh:
+                out += fh.read()
+        except OSError as exc:
+            fail(f"{PROG}: {name}: {exc.strerror}")
+    return out
+
+
+def selection_name(value: str) -> str:
+    for full in ("clipboard", "primary", "secondary"):
+        if value and full.startswith(value.lower()):
+            return full
+    fail(f"{PROG}: unknown selection {value!r}")
+
+
+def only_clipboard(selection: str) -> None:
+    if selection != "clipboard":
+        fail(f"{PROG}: only the clipboard selection is available on this machine "
+             f"(the {selection} selection is not); use the clipboard, e.g. "
+             + ("xclip -selection clipboard" if PROG == "xclip" else "xsel --clipboard"))
+
+
+def xclip(args: list) -> None:
+    selection, mode, target, strip_nl, filter_, files = "primary", "in", None, False, False, []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        opt = a.lstrip("-") if a.startswith("-") else None
+        if opt is None:
+            files.append(a)
+        elif "selection".startswith(opt) and len(opt) >= 2:
+            i += 1
+            selection = selection_name(args[i] if i < len(args) else "")
+        elif opt in ("o", "out") or ("out".startswith(opt) and len(opt) >= 1 and opt[0] == "o"):
+            mode = "out"
+        elif opt in ("i", "in"):
+            mode = "in"
+        elif "target".startswith(opt) and opt[0] == "t":
+            i += 1
+            target = args[i] if i < len(args) else ""
+        elif opt in ("r", "rmlastnl"):
+            strip_nl = True
+        elif opt in ("f", "filter"):
+            filter_ = True
+        elif opt in ("l", "loops", "d", "display"):
+            i += 1                      # takes a value; nothing to do with it here
+        elif opt in ("silent", "quiet", "verbose", "noutf8", "sensitive"):
+            pass
+        elif opt in ("version",):
+            print("xclip version 0.13 (clipboard bridge)")
+            return
+        elif opt in ("h", "help"):
+            print(__doc__)
+            return
+        else:
+            fail(f"xclip: unknown option {a}")
+        i += 1
+    only_clipboard(selection)
+    if mode == "out":
+        if target == "TARGETS":
+            sys.stdout.write("TARGETS\nUTF8_STRING\nSTRING\nTEXT\n")
+            return
+        if target is not None and target not in TEXT_TARGETS:
+            fail(f"Error: target {target} not available")
+        data = get_text()
+        if not data:
+            fail(f"Error: target {target or 'STRING'} not available")
+        if strip_nl and data.endswith(b"\n"):
+            data = data[:-1]
+        sys.stdout.buffer.write(data)
+    else:
+        data = read_inputs(files)
+        if strip_nl and data.endswith(b"\n"):
+            data = data[:-1]
+        set_text(data)
+        if filter_:
+            sys.stdout.buffer.write(data)
+
+
+def xsel(args: list) -> None:
+    selection, modes = "primary", set()
+    args = list(args)
+    while args:
+        a = args.pop(0)
+        if a in ("-t", "--selectionTimeout", "-l", "--logfile"):
+            args = args[1:]             # takes a value; nothing to do with it here
+            continue
+        if a.startswith("--"):
+            flags = {"--clipboard": "b", "--primary": "p", "--secondary": "s", "--output": "o",
+                     "--input": "i", "--append": "a", "--clear": "c", "--delete": "d",
+                     "--keep": "k", "--exchange": "x", "--nodetach": "n", "--verbose": "v",
+                     "--version": "V", "--help": "h"}.get(a)
+            if flags is None:
+                fail(f"xsel: unknown option {a}")
+        elif a.startswith("-"):
+            flags = a[1:]
+        else:
+            fail(f"xsel: unexpected argument {a}")
+        for f in flags:
+            if f == "b":
+                selection = "clipboard"
+            elif f == "p":
+                selection = "primary"
+            elif f == "s":
+                selection = "secondary"
+            elif f in "oiacdkx":
+                modes.add(f)
+            elif f == "h":
+                print(__doc__)
+                return
+            elif f == "V":
+                print("xsel version 1.2.0 (clipboard bridge)")
+                return
+    only_clipboard(selection)
+    if not modes:
+        # No mode given: take input when some arrives on stdin, show the
+        # clipboard otherwise. (An agent's stdin is not a terminal but carries
+        # nothing, and that must not empty the clipboard.)
+        data = b"" if sys.stdin.isatty() else sys.stdin.buffer.read()
+        modes = {"i"} if data else {"o"}
+        if data:
+            set_text(data)
+            return
+    if "c" in modes or "d" in modes:
+        set_text(b"")
+        return
+    if "o" in modes:
+        sys.stdout.buffer.write(get_text())
+    if "i" in modes or "a" in modes:
+        data = sys.stdin.buffer.read()
+        set_text((get_text() if "a" in modes else b"") + data)
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    if PROG == "pbpaste":
+        sys.stdout.buffer.write(get_text())
+    elif PROG == "pbcopy":
+        set_text(sys.stdin.buffer.read())
+    elif PROG == "xsel":
+        xsel(args)
+    else:
+        xclip(args)
+
+
+if __name__ == "__main__":
+    main()

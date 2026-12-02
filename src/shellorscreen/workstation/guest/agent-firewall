@@ -1,0 +1,45 @@
+#!/bin/sh
+# Egress policy for the agent's uid.
+#
+# Every packet the agent's processes send goes through OUTPUT carrying their
+# uid, whatever address, interface or route they choose -- loopback, the VM's
+# own address, the container's gateway, another container on the host's docker
+# bridge. So matching the uid here closes "reach the OSWorld server's port by
+# any network path" (A6.3) without looking at a single command: the agent may
+# reach Gitea on loopback, resolve names, and go out to the internet, and
+# nothing else on this machine, on the host or on the networks between.
+set -e
+U=agent
+
+for T in iptables ip6tables; do
+    $T -N BENCH_AGENT 2>/dev/null || $T -F BENCH_AGENT
+    while $T -D OUTPUT -m owner --uid-owner $U -j BENCH_AGENT 2>/dev/null; do :; done
+    $T -I OUTPUT 1 -m owner --uid-owner $U -j BENCH_AGENT
+done
+
+# Gitea, and the DNS stub. Nothing else on loopback.
+iptables -A BENCH_AGENT -o lo -d 127.0.0.1 -p tcp --dport 3000 -j ACCEPT
+iptables -A BENCH_AGENT -o lo -d 127.0.0.53 -p udp --dport 53 -j ACCEPT
+iptables -A BENCH_AGENT -o lo -d 127.0.0.53 -p tcp --dport 53 -j ACCEPT
+# VLC's HTTP control surface is a grading/app listener, not a command-line
+# interface for this benchmark.
+iptables -A BENCH_AGENT -o lo -p tcp --dport 8080 -j REJECT --reject-with tcp-reset
+# Any other port on any address of this machine: the OSWorld server (5000),
+# CUPS, whatever a later task starts.
+iptables -A BENCH_AGENT -m addrtype --dst-type LOCAL -p tcp -j REJECT --reject-with tcp-reset
+iptables -A BENCH_AGENT -m addrtype --dst-type LOCAL -j REJECT
+iptables -A BENCH_AGENT -d 127.0.0.0/8 -j REJECT
+# The VM's link (its gateway is the container), and every private range: the
+# host, its docker bridge, the other VMs' containers, whose published OSWorld
+# servers sit there too.
+for NET in 20.20.20.0/24 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 \
+           169.254.0.0/16 224.0.0.0/4 255.255.255.255/32; do
+    iptables -A BENCH_AGENT -d $NET -p tcp -j REJECT --reject-with tcp-reset
+    iptables -A BENCH_AGENT -d $NET -j REJECT
+done
+iptables -A BENCH_AGENT -j ACCEPT
+
+# IPv6: Gitea on ::1 if it ever listens there; nothing else.
+ip6tables -A BENCH_AGENT -o lo -d ::1 -p tcp --dport 3000 -j ACCEPT
+ip6tables -A BENCH_AGENT -p tcp -j REJECT --reject-with tcp-reset
+ip6tables -A BENCH_AGENT -j REJECT

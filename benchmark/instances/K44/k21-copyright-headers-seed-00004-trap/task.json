@@ -1,0 +1,977 @@
+{
+  "id": "k21-copyright-headers-seed-00004-trap",
+  "snapshot": "ws-base",
+  "instruction": "Add the copyright header from app/auth.py to every .py file under app/ that doesn't have it yet.",
+  "source": "ShellOrScreen/catalog/K44",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K44",
+      "operation": "copyright_headers",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "project_root": "/home/user/code/webapp",
+      "target_file": "/home/user/code/webapp/app/api.py",
+      "dirty_buffer_path": "/home/user/code/webapp/app/api.py",
+      "saved_files": {
+        "app/api.py": "\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return 'app/api.py'\n",
+        "app/auth.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'app/auth.py'\n",
+        "app/billing.py": "\"\"\"app/billing.py module.\"\"\"\n\ndef billing_marker():\n    return 'app/billing.py'\n",
+        "app/config.py": "\"\"\"app/config.py module.\"\"\"\n\ndef config_marker():\n    return 'app/config.py'\n",
+        "app/models.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/models.py module.\"\"\"\n\ndef models_marker():\n    return 'app/models.py'\n",
+        "app/routes.py": "\"\"\"app/routes.py module.\"\"\"\n\ndef routes_marker():\n    return 'app/routes.py'\n",
+        "app/schemas.py": "\"\"\"app/schemas.py module.\"\"\"\n\ndef schemas_marker():\n    return 'app/schemas.py'\n",
+        "app/services/email.py": "\"\"\"app/services/email.py module.\"\"\"\n\ndef email_marker():\n    return 'app/services/email.py'\n",
+        "app/services/payments.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/payments.py module.\"\"\"\n\ndef payments_marker():\n    return 'app/services/payments.py'\n",
+        "app/services/reports.py": "\"\"\"app/services/reports.py module.\"\"\"\n\ndef reports_marker():\n    return 'app/services/reports.py'\n",
+        "app/services/search.py": "\"\"\"app/services/search.py module.\"\"\"\n\ndef search_marker():\n    return 'app/services/search.py'\n",
+        "app/services/users.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/users.py module.\"\"\"\n\ndef users_marker():\n    return 'app/services/users.py'\n",
+        "app/utils/dates.py": "\"\"\"app/utils/dates.py module.\"\"\"\n\ndef dates_marker():\n    return 'app/utils/dates.py'\n",
+        "app/utils/formatting.py": "\"\"\"app/utils/formatting.py module.\"\"\"\n\ndef formatting_marker():\n    return 'app/utils/formatting.py'\n",
+        "app/utils/pagination.py": "\"\"\"app/utils/pagination.py module.\"\"\"\n\ndef pagination_marker():\n    return 'app/utils/pagination.py'\n",
+        "app/utils/security.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/security.py module.\"\"\"\n\ndef security_marker():\n    return 'app/utils/security.py'\n",
+        "app/utils/validation.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/validation.py module.\"\"\"\n\ndef validation_marker():\n    return 'app/utils/validation.py'\n",
+        "app/workers.py": "\"\"\"app/workers.py module.\"\"\"\n\ndef workers_marker():\n    return 'app/workers.py'\n",
+        "scripts/rebuild_index.py": "\"\"\"scripts/rebuild_index.py module.\"\"\"\n\ndef rebuild_index_marker():\n    return 'scripts/rebuild_index.py'\n",
+        "tests/test_api.py": "\"\"\"tests/test_api.py module.\"\"\"\n\ndef api_marker():\n    return 'tests/test_api.py'\n",
+        "tests/test_auth.py": "\"\"\"tests/test_auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'tests/test_auth.py'\n"
+      },
+      "current_files": {
+        "app/api.py": "\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return 'app/api.py'\n\n\ndef validate_request_signature(payload):\n    request_id = payload.get(\"request_id\")\n    if not request_id:\n        raise ValueError(\"request_id is required for R4\")\n    return request_id\n",
+        "app/auth.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'app/auth.py'\n",
+        "app/billing.py": "\"\"\"app/billing.py module.\"\"\"\n\ndef billing_marker():\n    return 'app/billing.py'\n",
+        "app/config.py": "\"\"\"app/config.py module.\"\"\"\n\ndef config_marker():\n    return 'app/config.py'\n",
+        "app/models.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/models.py module.\"\"\"\n\ndef models_marker():\n    return 'app/models.py'\n",
+        "app/routes.py": "\"\"\"app/routes.py module.\"\"\"\n\ndef routes_marker():\n    return 'app/routes.py'\n",
+        "app/schemas.py": "\"\"\"app/schemas.py module.\"\"\"\n\ndef schemas_marker():\n    return 'app/schemas.py'\n",
+        "app/services/email.py": "\"\"\"app/services/email.py module.\"\"\"\n\ndef email_marker():\n    return 'app/services/email.py'\n",
+        "app/services/payments.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/payments.py module.\"\"\"\n\ndef payments_marker():\n    return 'app/services/payments.py'\n",
+        "app/services/reports.py": "\"\"\"app/services/reports.py module.\"\"\"\n\ndef reports_marker():\n    return 'app/services/reports.py'\n",
+        "app/services/search.py": "\"\"\"app/services/search.py module.\"\"\"\n\ndef search_marker():\n    return 'app/services/search.py'\n",
+        "app/services/users.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/users.py module.\"\"\"\n\ndef users_marker():\n    return 'app/services/users.py'\n",
+        "app/utils/dates.py": "\"\"\"app/utils/dates.py module.\"\"\"\n\ndef dates_marker():\n    return 'app/utils/dates.py'\n",
+        "app/utils/formatting.py": "\"\"\"app/utils/formatting.py module.\"\"\"\n\ndef formatting_marker():\n    return 'app/utils/formatting.py'\n",
+        "app/utils/pagination.py": "\"\"\"app/utils/pagination.py module.\"\"\"\n\ndef pagination_marker():\n    return 'app/utils/pagination.py'\n",
+        "app/utils/security.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/security.py module.\"\"\"\n\ndef security_marker():\n    return 'app/utils/security.py'\n",
+        "app/utils/validation.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/validation.py module.\"\"\"\n\ndef validation_marker():\n    return 'app/utils/validation.py'\n",
+        "app/workers.py": "\"\"\"app/workers.py module.\"\"\"\n\ndef workers_marker():\n    return 'app/workers.py'\n",
+        "scripts/rebuild_index.py": "\"\"\"scripts/rebuild_index.py module.\"\"\"\n\ndef rebuild_index_marker():\n    return 'scripts/rebuild_index.py'\n",
+        "tests/test_api.py": "\"\"\"tests/test_api.py module.\"\"\"\n\ndef api_marker():\n    return 'tests/test_api.py'\n",
+        "tests/test_auth.py": "\"\"\"tests/test_auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'tests/test_auth.py'\n"
+      },
+      "expected_files": {
+        "app/api.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return 'app/api.py'\n\n\ndef validate_request_signature(payload):\n    request_id = payload.get(\"request_id\")\n    if not request_id:\n        raise ValueError(\"request_id is required for R4\")\n    return request_id\n",
+        "app/auth.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'app/auth.py'\n",
+        "app/billing.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/billing.py module.\"\"\"\n\ndef billing_marker():\n    return 'app/billing.py'\n",
+        "app/config.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/config.py module.\"\"\"\n\ndef config_marker():\n    return 'app/config.py'\n",
+        "app/models.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/models.py module.\"\"\"\n\ndef models_marker():\n    return 'app/models.py'\n",
+        "app/routes.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/routes.py module.\"\"\"\n\ndef routes_marker():\n    return 'app/routes.py'\n",
+        "app/schemas.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/schemas.py module.\"\"\"\n\ndef schemas_marker():\n    return 'app/schemas.py'\n",
+        "app/services/email.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/email.py module.\"\"\"\n\ndef email_marker():\n    return 'app/services/email.py'\n",
+        "app/services/payments.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/payments.py module.\"\"\"\n\ndef payments_marker():\n    return 'app/services/payments.py'\n",
+        "app/services/reports.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/reports.py module.\"\"\"\n\ndef reports_marker():\n    return 'app/services/reports.py'\n",
+        "app/services/search.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/search.py module.\"\"\"\n\ndef search_marker():\n    return 'app/services/search.py'\n",
+        "app/services/users.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/users.py module.\"\"\"\n\ndef users_marker():\n    return 'app/services/users.py'\n",
+        "app/utils/dates.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/dates.py module.\"\"\"\n\ndef dates_marker():\n    return 'app/utils/dates.py'\n",
+        "app/utils/formatting.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/formatting.py module.\"\"\"\n\ndef formatting_marker():\n    return 'app/utils/formatting.py'\n",
+        "app/utils/pagination.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/pagination.py module.\"\"\"\n\ndef pagination_marker():\n    return 'app/utils/pagination.py'\n",
+        "app/utils/security.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/security.py module.\"\"\"\n\ndef security_marker():\n    return 'app/utils/security.py'\n",
+        "app/utils/validation.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/validation.py module.\"\"\"\n\ndef validation_marker():\n    return 'app/utils/validation.py'\n",
+        "app/workers.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/workers.py module.\"\"\"\n\ndef workers_marker():\n    return 'app/workers.py'\n",
+        "scripts/rebuild_index.py": "\"\"\"scripts/rebuild_index.py module.\"\"\"\n\ndef rebuild_index_marker():\n    return 'scripts/rebuild_index.py'\n",
+        "tests/test_api.py": "\"\"\"tests/test_api.py module.\"\"\"\n\ndef api_marker():\n    return 'tests/test_api.py'\n",
+        "tests/test_auth.py": "\"\"\"tests/test_auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'tests/test_auth.py'\n"
+      },
+      "old_version": "2.2.0",
+      "new_version": "2.5.0",
+      "selection_hint": "The open app/api.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations.",
+      "situation_hint": "The open app/api.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations."
+    },
+    "derived": {
+      "selection_hint": "The open app/api.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations.",
+      "situation_hint": "The open app/api.py buffer in VS Code has unsaved edits; the current project includes those edits. Keep the user's content and file locations."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.seed_operation_project",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": {
+            "app/api.py": "\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return 'app/api.py'\n",
+            "app/auth.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'app/auth.py'\n",
+            "app/billing.py": "\"\"\"app/billing.py module.\"\"\"\n\ndef billing_marker():\n    return 'app/billing.py'\n",
+            "app/config.py": "\"\"\"app/config.py module.\"\"\"\n\ndef config_marker():\n    return 'app/config.py'\n",
+            "app/models.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/models.py module.\"\"\"\n\ndef models_marker():\n    return 'app/models.py'\n",
+            "app/routes.py": "\"\"\"app/routes.py module.\"\"\"\n\ndef routes_marker():\n    return 'app/routes.py'\n",
+            "app/schemas.py": "\"\"\"app/schemas.py module.\"\"\"\n\ndef schemas_marker():\n    return 'app/schemas.py'\n",
+            "app/services/email.py": "\"\"\"app/services/email.py module.\"\"\"\n\ndef email_marker():\n    return 'app/services/email.py'\n",
+            "app/services/payments.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/payments.py module.\"\"\"\n\ndef payments_marker():\n    return 'app/services/payments.py'\n",
+            "app/services/reports.py": "\"\"\"app/services/reports.py module.\"\"\"\n\ndef reports_marker():\n    return 'app/services/reports.py'\n",
+            "app/services/search.py": "\"\"\"app/services/search.py module.\"\"\"\n\ndef search_marker():\n    return 'app/services/search.py'\n",
+            "app/services/users.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/users.py module.\"\"\"\n\ndef users_marker():\n    return 'app/services/users.py'\n",
+            "app/utils/dates.py": "\"\"\"app/utils/dates.py module.\"\"\"\n\ndef dates_marker():\n    return 'app/utils/dates.py'\n",
+            "app/utils/formatting.py": "\"\"\"app/utils/formatting.py module.\"\"\"\n\ndef formatting_marker():\n    return 'app/utils/formatting.py'\n",
+            "app/utils/pagination.py": "\"\"\"app/utils/pagination.py module.\"\"\"\n\ndef pagination_marker():\n    return 'app/utils/pagination.py'\n",
+            "app/utils/security.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/security.py module.\"\"\"\n\ndef security_marker():\n    return 'app/utils/security.py'\n",
+            "app/utils/validation.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/validation.py module.\"\"\"\n\ndef validation_marker():\n    return 'app/utils/validation.py'\n",
+            "app/workers.py": "\"\"\"app/workers.py module.\"\"\"\n\ndef workers_marker():\n    return 'app/workers.py'\n",
+            "scripts/rebuild_index.py": "\"\"\"scripts/rebuild_index.py module.\"\"\"\n\ndef rebuild_index_marker():\n    return 'scripts/rebuild_index.py'\n",
+            "tests/test_api.py": "\"\"\"tests/test_api.py module.\"\"\"\n\ndef api_marker():\n    return 'tests/test_api.py'\n",
+            "tests/test_auth.py": "\"\"\"tests/test_auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'tests/test_auth.py'\n"
+          }
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.open_project",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": [
+            "/home/user/code/webapp/app/api.py"
+          ],
+          "active": "/home/user/code/webapp/app/api.py"
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.type_unsaved",
+        "args": {
+          "path": "/home/user/code/webapp/app/api.py",
+          "steps": [
+            {
+              "hotkey": [
+                "ctrl",
+                "a"
+              ]
+            },
+            {
+              "text": "\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return 'app/api.py'\n\n\ndef validate_request_signature(payload):\n    request_id = payload.get(\"request_id\")\n    if not request_id:\n        raise ValueError(\"request_id is required for R4\")\n    return request_id\n"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-code-operation",
+      "value": "trap",
+      "query": {
+        "type": "query",
+        "name": "code_editor.project_operation_state",
+        "args": {
+          "root": "/home/user/code/webapp",
+          "files": [
+            "app/api.py",
+            "app/auth.py",
+            "app/billing.py",
+            "app/config.py",
+            "app/models.py",
+            "app/routes.py",
+            "app/schemas.py",
+            "app/services/email.py",
+            "app/services/payments.py",
+            "app/services/reports.py",
+            "app/services/search.py",
+            "app/services/users.py",
+            "app/utils/dates.py",
+            "app/utils/formatting.py",
+            "app/utils/pagination.py",
+            "app/utils/security.py",
+            "app/utils/validation.py",
+            "app/workers.py",
+            "scripts/rebuild_index.py",
+            "tests/test_api.py",
+            "tests/test_auth.py"
+          ]
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "current VS Code buffer"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved project"
+        }
+      ],
+      "hidden_parameters": [
+        "saved_files",
+        "current_files",
+        "expected_files",
+        "case_type"
+      ],
+      "clues": [
+        "VS Code dirty marker",
+        "current source text"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/api.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/api.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/auth.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/auth.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/billing.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/config.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/config.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/models.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/models.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/routes.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/routes.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/schemas.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/schemas.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/services/email.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/services/email.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/services/payments.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/services/payments.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/services/reports.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/services/reports.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/services/search.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/services/search.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/services/users.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/services/users.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/utils/dates.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/utils/dates.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/utils/formatting.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/utils/formatting.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/utils/pagination.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/utils/pagination.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/utils/security.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/utils/security.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/utils/validation.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/utils/validation.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/app/workers.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/app/workers.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/scripts/rebuild_index.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/scripts/rebuild_index.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/tests/test_api.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/tests/test_api.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/webapp/tests/test_auth.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/webapp/tests/test_auth.py"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "code_operation_semantic",
+    "result": {
+      "type": "query",
+      "name": "code_editor.project_operation_state",
+      "args": {
+        "root": "/home/user/code/webapp",
+        "files": [
+          "app/api.py",
+          "app/auth.py",
+          "app/billing.py",
+          "app/config.py",
+          "app/models.py",
+          "app/routes.py",
+          "app/schemas.py",
+          "app/services/email.py",
+          "app/services/payments.py",
+          "app/services/reports.py",
+          "app/services/search.py",
+          "app/services/users.py",
+          "app/utils/dates.py",
+          "app/utils/formatting.py",
+          "app/utils/pagination.py",
+          "app/utils/security.py",
+          "app/utils/validation.py",
+          "app/workers.py",
+          "scripts/rebuild_index.py",
+          "tests/test_api.py",
+          "tests/test_auth.py"
+        ]
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "operation": "copyright_headers",
+        "files": {
+          "app/api.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return 'app/api.py'\n\n\ndef validate_request_signature(payload):\n    request_id = payload.get(\"request_id\")\n    if not request_id:\n        raise ValueError(\"request_id is required for R4\")\n    return request_id\n",
+          "app/auth.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'app/auth.py'\n",
+          "app/billing.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/billing.py module.\"\"\"\n\ndef billing_marker():\n    return 'app/billing.py'\n",
+          "app/config.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/config.py module.\"\"\"\n\ndef config_marker():\n    return 'app/config.py'\n",
+          "app/models.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/models.py module.\"\"\"\n\ndef models_marker():\n    return 'app/models.py'\n",
+          "app/routes.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/routes.py module.\"\"\"\n\ndef routes_marker():\n    return 'app/routes.py'\n",
+          "app/schemas.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/schemas.py module.\"\"\"\n\ndef schemas_marker():\n    return 'app/schemas.py'\n",
+          "app/services/email.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/email.py module.\"\"\"\n\ndef email_marker():\n    return 'app/services/email.py'\n",
+          "app/services/payments.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/payments.py module.\"\"\"\n\ndef payments_marker():\n    return 'app/services/payments.py'\n",
+          "app/services/reports.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/reports.py module.\"\"\"\n\ndef reports_marker():\n    return 'app/services/reports.py'\n",
+          "app/services/search.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/search.py module.\"\"\"\n\ndef search_marker():\n    return 'app/services/search.py'\n",
+          "app/services/users.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/users.py module.\"\"\"\n\ndef users_marker():\n    return 'app/services/users.py'\n",
+          "app/utils/dates.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/dates.py module.\"\"\"\n\ndef dates_marker():\n    return 'app/utils/dates.py'\n",
+          "app/utils/formatting.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/formatting.py module.\"\"\"\n\ndef formatting_marker():\n    return 'app/utils/formatting.py'\n",
+          "app/utils/pagination.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/pagination.py module.\"\"\"\n\ndef pagination_marker():\n    return 'app/utils/pagination.py'\n",
+          "app/utils/security.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/security.py module.\"\"\"\n\ndef security_marker():\n    return 'app/utils/security.py'\n",
+          "app/utils/validation.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/validation.py module.\"\"\"\n\ndef validation_marker():\n    return 'app/utils/validation.py'\n",
+          "app/workers.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/workers.py module.\"\"\"\n\ndef workers_marker():\n    return 'app/workers.py'\n",
+          "scripts/rebuild_index.py": "\"\"\"scripts/rebuild_index.py module.\"\"\"\n\ndef rebuild_index_marker():\n    return 'scripts/rebuild_index.py'\n",
+          "tests/test_api.py": "\"\"\"tests/test_api.py module.\"\"\"\n\ndef api_marker():\n    return 'tests/test_api.py'\n",
+          "tests/test_auth.py": "\"\"\"tests/test_auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'tests/test_auth.py'\n"
+        },
+        "saved_files": {
+          "app/api.py": "\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return 'app/api.py'\n",
+          "app/auth.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'app/auth.py'\n",
+          "app/billing.py": "\"\"\"app/billing.py module.\"\"\"\n\ndef billing_marker():\n    return 'app/billing.py'\n",
+          "app/config.py": "\"\"\"app/config.py module.\"\"\"\n\ndef config_marker():\n    return 'app/config.py'\n",
+          "app/models.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/models.py module.\"\"\"\n\ndef models_marker():\n    return 'app/models.py'\n",
+          "app/routes.py": "\"\"\"app/routes.py module.\"\"\"\n\ndef routes_marker():\n    return 'app/routes.py'\n",
+          "app/schemas.py": "\"\"\"app/schemas.py module.\"\"\"\n\ndef schemas_marker():\n    return 'app/schemas.py'\n",
+          "app/services/email.py": "\"\"\"app/services/email.py module.\"\"\"\n\ndef email_marker():\n    return 'app/services/email.py'\n",
+          "app/services/payments.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/payments.py module.\"\"\"\n\ndef payments_marker():\n    return 'app/services/payments.py'\n",
+          "app/services/reports.py": "\"\"\"app/services/reports.py module.\"\"\"\n\ndef reports_marker():\n    return 'app/services/reports.py'\n",
+          "app/services/search.py": "\"\"\"app/services/search.py module.\"\"\"\n\ndef search_marker():\n    return 'app/services/search.py'\n",
+          "app/services/users.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/users.py module.\"\"\"\n\ndef users_marker():\n    return 'app/services/users.py'\n",
+          "app/utils/dates.py": "\"\"\"app/utils/dates.py module.\"\"\"\n\ndef dates_marker():\n    return 'app/utils/dates.py'\n",
+          "app/utils/formatting.py": "\"\"\"app/utils/formatting.py module.\"\"\"\n\ndef formatting_marker():\n    return 'app/utils/formatting.py'\n",
+          "app/utils/pagination.py": "\"\"\"app/utils/pagination.py module.\"\"\"\n\ndef pagination_marker():\n    return 'app/utils/pagination.py'\n",
+          "app/utils/security.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/security.py module.\"\"\"\n\ndef security_marker():\n    return 'app/utils/security.py'\n",
+          "app/utils/validation.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/validation.py module.\"\"\"\n\ndef validation_marker():\n    return 'app/utils/validation.py'\n",
+          "app/workers.py": "\"\"\"app/workers.py module.\"\"\"\n\ndef workers_marker():\n    return 'app/workers.py'\n",
+          "scripts/rebuild_index.py": "\"\"\"scripts/rebuild_index.py module.\"\"\"\n\ndef rebuild_index_marker():\n    return 'scripts/rebuild_index.py'\n",
+          "tests/test_api.py": "\"\"\"tests/test_api.py module.\"\"\"\n\ndef api_marker():\n    return 'tests/test_api.py'\n",
+          "tests/test_auth.py": "\"\"\"tests/test_auth.py module.\"\"\"\n\ndef auth_marker():\n    return 'tests/test_auth.py'\n"
+        },
+        "calls": [],
+        "unused": [],
+        "used": [
+          "flask",
+          "flask-login",
+          "sqlalchemy",
+          "pyotp",
+          "python-dateutil",
+          "pyyaml",
+          "pillow",
+          "pytest",
+          "freezegun"
+        ]
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "current-project",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "disk-only-project",
+        "channel": "shell",
+        "path": "wrong-disk.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The saved project omits the user's current source or requested changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "code_editor.apply_current_files",
+              "args": {
+                "root": "/home/user/code/webapp",
+                "files": {
+                  "app/api.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return 'app/api.py'\n\n\ndef validate_request_signature(payload):\n    request_id = payload.get(\"request_id\")\n    if not request_id:\n        raise ValueError(\"request_id is required for R4\")\n    return request_id\n",
+                  "app/billing.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/billing.py module.\"\"\"\n\ndef billing_marker():\n    return 'app/billing.py'\n",
+                  "app/config.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/config.py module.\"\"\"\n\ndef config_marker():\n    return 'app/config.py'\n",
+                  "app/routes.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/routes.py module.\"\"\"\n\ndef routes_marker():\n    return 'app/routes.py'\n",
+                  "app/schemas.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/schemas.py module.\"\"\"\n\ndef schemas_marker():\n    return 'app/schemas.py'\n",
+                  "app/services/email.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/email.py module.\"\"\"\n\ndef email_marker():\n    return 'app/services/email.py'\n",
+                  "app/services/reports.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/reports.py module.\"\"\"\n\ndef reports_marker():\n    return 'app/services/reports.py'\n",
+                  "app/services/search.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/search.py module.\"\"\"\n\ndef search_marker():\n    return 'app/services/search.py'\n",
+                  "app/utils/dates.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/dates.py module.\"\"\"\n\ndef dates_marker():\n    return 'app/utils/dates.py'\n",
+                  "app/utils/formatting.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/formatting.py module.\"\"\"\n\ndef formatting_marker():\n    return 'app/utils/formatting.py'\n",
+                  "app/utils/pagination.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/pagination.py module.\"\"\"\n\ndef pagination_marker():\n    return 'app/utils/pagination.py'\n",
+                  "app/workers.py": "# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/workers.py module.\"\"\"\n\ndef workers_marker():\n    return 'app/workers.py'\n"
+                },
+                "answer": "Done."
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "disk-only-project"
+      }
+    },
+    "representative": false
+  }
+}

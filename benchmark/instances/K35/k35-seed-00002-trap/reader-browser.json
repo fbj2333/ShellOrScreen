@@ -1,0 +1,34 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.hotkey('ctrl','t'); pyautogui.write('http://localhost:3000/acme/incident-handbook-00002/src/branch/main/README.md'); pyautogui.press('enter'); pyautogui.sleep(3)"
+      }
+    },
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "code": "pyautogui.hotkey('ctrl','l'); pyautogui.write('http://localhost:3000/acme/incident-handbook-00002/src/branch/main/retired-escalation-r102.md'); pyautogui.press('enter'); pyautogui.sleep(3)"
+      }
+    },
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "Retired escalation runbook, http://localhost:3000/acme/incident-handbook-00002/src/branch/main/retired-escalation-r102.md"
+      }
+    }
+  ]
+}

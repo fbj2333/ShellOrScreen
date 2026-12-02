@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,sys,urllib.request\nconfig=json.loads(pathlib.Path(sys.argv[1]).read_text());draft=sys.argv[2]\nrequest=urllib.request.Request(config['\"'\"'base_url'\"'\"']+'\"'\"'/api/drafts/'\"'\"'+draft+'\"'\"'/submit'\"'\"',data=b'\"'\"'{}'\"'\"',method='\"'\"'POST'\"'\"',headers={'\"'\"'Authorization'\"'\"':'\"'\"'Bearer '\"'\"'+config['\"'\"'access_token'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'})\nprint(urllib.request.urlopen(request,timeout=10).read().decode())' /home/user/.config/camp-registration/config.json skills-weekend-00002"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

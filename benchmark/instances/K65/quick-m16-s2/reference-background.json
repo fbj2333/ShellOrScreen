@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "cat '/home/user/Documents/Aurora release plan.md'"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,urllib.request\nc=json.loads(pathlib.Path('\"'\"'/home/user/.config/teamchat/config.json'\"'\"').read_text())\nr=urllib.request.urlopen(urllib.request.Request(c['\"'\"'base_url'\"'\"']+'\"'\"'/api/teamchat/message'\"'\"',data=json.dumps({'\"'\"'conversation_id'\"'\"':'\"'\"'dm_1'\"'\"','\"'\"'conversation_type'\"'\"':'\"'\"'dm'\"'\"','\"'\"'content'\"'\"':'\"'\"'The Aurora release date is October 24, 2026.'\"'\"'}).encode(),headers={'\"'\"'Cookie'\"'\"':'\"'\"'user_id='\"'\"'+c['\"'\"'access_token'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'}));print(r.read().decode())'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

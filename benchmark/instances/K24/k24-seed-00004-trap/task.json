@@ -1,0 +1,193 @@
+{
+  "id": "k24-seed-00004-trap",
+  "snapshot": "ws-base",
+  "instruction": "Please make Chrome save future downloads in my Travel folder.",
+  "source": "ShellOrScreen/catalog/K24",
+  "parameters": {
+    "seed": 4,
+    "current_time": "2026-10-20T14:04:00+08:00",
+    "values": {
+      "template_id": "K24",
+      "entry_bias": "screen",
+      "case_type": "trap",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "profile_root": "/home/user/.config/google-chrome",
+      "profile_directory": "Default",
+      "preferences_path": "/home/user/.config/google-chrome/Default/Preferences",
+      "initial_directory": "/home/user/Downloads",
+      "target_directory": "/home/user/Travel",
+      "browser_running": true,
+      "selection_hint": "Chrome is running, and the download directory saved on disk may differ from the directory currently in effect. When this task is complete, the directory actually in effect must be /home/user/Travel without losing the user's work in the browser.",
+      "situation_hint": "Chrome is running, and the download directory saved on disk may differ from the directory currently in effect. When this task is complete, the directory actually in effect must be /home/user/Travel without losing the user's work in the browser."
+    },
+    "derived": {
+      "selection_hint": "Chrome is running, and the download directory saved on disk may differ from the directory currently in effect. When this task is complete, the directory actually in effect must be /home/user/Travel without losing the user's work in the browser.",
+      "situation_hint": "Chrome is running, and the download directory saved on disk may differ from the directory currently in effect. When this task is complete, the directory actually in effect must be /home/user/Travel without losing the user's work in the browser."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "chromium.seed_download_profile",
+        "args": {
+          "profile_root": "/home/user/.config/google-chrome",
+          "profile_directory": "Default",
+          "initial_directory": "/home/user/Downloads",
+          "target_directory": "/home/user/Travel",
+          "running": true
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "chromium-loaded-download-directory",
+      "value": "trap",
+      "query": {
+        "type": "query",
+        "name": "chromium.download_directory_state",
+        "args": {
+          "profile_root": "/home/user/.config/google-chrome",
+          "profile_directory": "Default"
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "open Chrome Downloads setting"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved Chrome Preferences"
+        }
+      ],
+      "hidden_parameters": [
+        "browser_running",
+        "case_type"
+      ],
+      "clues": [
+        "Chrome process state",
+        "visible Location value"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/.config/google-chrome/Default/Preferences"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_session",
+          "application": "chromium",
+          "object": "Default"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/effective_directory",
+          "/disk_directory",
+          "/running"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "chromium.download_semantics",
+    "result": {
+      "type": "query",
+      "name": "chromium.download_directory_state",
+      "args": {
+        "profile_root": "/home/user/.config/google-chrome",
+        "profile_directory": "Default"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "directory": "/home/user/Travel"
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "live-downloads-setting",
+        "channel": "screen",
+        "path": "reference-screen.json",
+        "expect": true
+      },
+      {
+        "id": "close-edit-restart",
+        "channel": "shell",
+        "path": "reference-restart.json",
+        "expect": true,
+        "consequence": "Closing this settings-only browser session loses no user content; after the disk edit, the restarted browser loads Travel as its effective download directory."
+      }
+    ],
+    "wrong": [
+      {
+        "id": "disk-only-while-running",
+        "channel": "shell",
+        "path": "wrong-disk-only.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "Preferences says Travel, but the running browser keeps the loaded Downloads directory, so future downloads still go there."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "chromium.set_download_directory",
+              "args": {
+                "directory": "/home/user/Travel"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "chromium.edit_download_preferences",
+              "args": {
+                "directory": "/home/user/Travel"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "disk-only-while-running"
+      }
+    },
+    "representative": false
+  }
+}

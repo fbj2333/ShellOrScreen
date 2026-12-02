@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,urllib.request\nc=json.loads(pathlib.Path('\"'\"'/home/user/.config/mailhub/config.json'\"'\"').read_text())\ndef api(path,payload=None):\n r=urllib.request.Request(c['\"'\"'base_url'\"'\"']+path,data=None if payload is None else json.dumps(payload).encode(),headers={'\"'\"'Cookie'\"'\"':'\"'\"'user_id='\"'\"'+c['\"'\"'access_token'\"'\"'],'\"'\"'Content-Type'\"'\"':'\"'\"'application/json'\"'\"'})\n return json.load(urllib.request.urlopen(r,timeout=20))\nrows=[m for m in api('\"'\"'/api/mail'\"'\"')['\"'\"'mail'\"'\"']['\"'\"'emails'\"'\"'] if m.get('\"'\"'folder'\"'\"')=='\"'\"'inbox'\"'\"' and m['\"'\"'from'\"'\"']['\"'\"'email'\"'\"']=='\"'\"'dana.patel@acme.dev'\"'\"' and '\"'\"'budget'\"'\"' in m['\"'\"'subject'\"'\"'].lower()]\nlatest=max(rows,key=lambda m:m['\"'\"'timestamp'\"'\"'])\nprint(json.dumps(api('\"'\"'/api/mail/send'\"'\"',{'\"'\"'to'\"'\"':c['\"'\"'finance'\"'\"'],'\"'\"'subject'\"'\"':'\"'\"'Fwd: '\"'\"'+latest['\"'\"'subject'\"'\"'],'\"'\"'body'\"'\"':latest['\"'\"'body'\"'\"']})))'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

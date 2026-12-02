@@ -1,0 +1,106 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "ls -l '/home/user/Downloads/Acme MSA redline v3.docx'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "h"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          },
+          {
+            "type": "click",
+            "x": 1000,
+            "y": 405
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "Northwind Analytics Ltd"
+          },
+          {
+            "type": "click",
+            "x": 1000,
+            "y": 495
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "Northwind Analytics GmbH"
+          },
+          {
+            "type": "click",
+            "x": 1267,
+            "y": 550
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "esc"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "enter"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import json,pathlib,smtplib\nfrom email.message import EmailMessage\nc=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/account.json'\"'\"').read_text());p=pathlib.Path('\"'\"'/home/user/Downloads/Acme MSA redline v3.docx'\"'\"')\nm=EmailMessage();m['\"'\"'From'\"'\"']=c['\"'\"'email'\"'\"'];m['\"'\"'To'\"'\"']='\"'\"'priya@acme.dev'\"'\"';m['\"'\"'Subject'\"'\"']='\"'\"'Re: Acme MSA'\"'\"';m.set_content('\"'\"'Here is the updated agreement.'\"'\"');m.add_attachment(p.read_bytes(),maintype='\"'\"'application'\"'\"',subtype='\"'\"'vnd.openxmlformats-officedocument.wordprocessingml.document'\"'\"',filename=p.name)\ns=smtplib.SMTP(c['\"'\"'smtp_host'\"'\"'],c['\"'\"'smtp_port'\"'\"']);s.send_message(m);s.quit();print('\"'\"'Sent'\"'\"')'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+#!/bin/sh
+# The shell-side clipboard command is a narrow RPC client.  New images switch
+# to the protected bench-clipboard account; the fallback keeps a pre-boundary
+# image usable while it is being layered.
+if /usr/bin/getent passwd bench-clipboard >/dev/null 2>&1; then
+    exec /usr/bin/sudo -n -u bench-clipboard /usr/local/libexec/bench/clip-client-user "$@"
+fi
+exec /usr/local/libexec/bench/clip-client-user "$@"

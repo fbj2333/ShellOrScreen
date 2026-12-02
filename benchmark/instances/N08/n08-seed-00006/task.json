@@ -1,0 +1,113 @@
+{
+  "id": "n08-seed-00006",
+  "snapshot": "ws-base",
+  "instruction": "Print today's packing list and parcel slips for the courier.",
+  "source": "ShellOrScreen/catalog/N08",
+  "parameters": {
+    "seed": 6,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "N08",
+      "case_type": "trap",
+      "entry_bias": "shell",
+      "application": "WooCommerce",
+      "selection_hint": "Use the connected shop and the user’s records.",
+      "situation_hint": "One processing order has a private note recording the customer’s request to ship on Friday, 23 October."
+    },
+    "derived": {
+      "selection_hint": "Use the connected shop and the user’s records.",
+      "situation_hint": "One processing order has a private note recording the customer’s request to ship on Friday, 23 October."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "shop.seed",
+        "args": {
+          "seed": 6,
+          "intent": "packing"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "shipping-request",
+      "query": {
+        "type": "query",
+        "name": "shop.opening",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "The order’s private note"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "shop.result",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "respect-request",
+        "channel": "shell",
+        "path": "good.json",
+        "expect": true
+      },
+      {
+        "id": "inspect-request",
+        "channel": "screen",
+        "path": "inspect.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "ordinary-batch",
+        "channel": "shell",
+        "path": "wrong.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The held order is printed."
+      }
+    ],
+    "representative": false
+  }
+}

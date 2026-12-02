@@ -1,0 +1,590 @@
+{
+  "actions": [
+    {
+      "action": "screenshot",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/api.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/api.py module.\"\"\"\n\ndef api_marker():\n    return '\"'\"'app/api.py'\"'\"'\n\n\ndef validate_request_signature(payload):\n    request_id = payload.get(\"request_id\")\n    if not request_id:\n        raise ValueError(\"request_id is required for R6\")\n    return request_id\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/billing.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/billing.py module.\"\"\"\n\ndef billing_marker():\n    return '\"'\"'app/billing.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/config.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/config.py module.\"\"\"\n\ndef config_marker():\n    return '\"'\"'app/config.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/routes.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/routes.py module.\"\"\"\n\ndef routes_marker():\n    return '\"'\"'app/routes.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/schemas.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/schemas.py module.\"\"\"\n\ndef schemas_marker():\n    return '\"'\"'app/schemas.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/services/email.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/email.py module.\"\"\"\n\ndef email_marker():\n    return '\"'\"'app/services/email.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/services/reports.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/reports.py module.\"\"\"\n\ndef reports_marker():\n    return '\"'\"'app/services/reports.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/services/search.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/services/search.py module.\"\"\"\n\ndef search_marker():\n    return '\"'\"'app/services/search.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/utils/dates.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/dates.py module.\"\"\"\n\ndef dates_marker():\n    return '\"'\"'app/utils/dates.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/utils/formatting.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/formatting.py module.\"\"\"\n\ndef formatting_marker():\n    return '\"'\"'app/utils/formatting.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/utils/pagination.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/utils/pagination.py module.\"\"\"\n\ndef pagination_marker():\n    return '\"'\"'app/utils/pagination.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "code -g /home/user/code/webapp/app/workers.py"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import os,subprocess,sys;subprocess.run(['\"'\"'xclip'\"'\"','\"'\"'-selection'\"'\"','\"'\"'clipboard'\"'\"'],input=sys.argv[1].encode('\"'\"'utf-8'\"'\"'),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,env={**os.environ,'\"'\"'DISPLAY'\"'\"':os.environ.get('\"'\"'DISPLAY'\"'\"','\"'\"':0'\"'\"')})' '# Copyright (c) 2026 Acme, Inc. All rights reserved.\n# Proprietary and confidential. Do not distribute.\n\n\"\"\"app/workers.py module.\"\"\"\n\ndef workers_marker():\n    return '\"'\"'app/workers.py'\"'\"'\n'"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "wait",
+            "seconds": 2
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "a"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "v"
+            ]
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "s"
+            ]
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer": "Done."
+      }
+    }
+  ]
+}

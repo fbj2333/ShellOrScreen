@@ -1,0 +1,60 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -m json.tool /home/user/code/catalog-project-00002/data/input.json /home/user/code/catalog-project-00002/formatted/input.json"
+      }
+    },
+    {
+      "action": "gui",
+      "arguments": {
+        "actions": [
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "p"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "notes/session.py"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 1
+          },
+          {
+            "type": "key",
+            "keys": [
+              "ctrl",
+              "shift",
+              "p"
+            ]
+          },
+          {
+            "type": "type",
+            "text": "File: Revert File"
+          },
+          {
+            "type": "key",
+            "key": "enter"
+          },
+          {
+            "type": "wait",
+            "seconds": 2
+          }
+        ]
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

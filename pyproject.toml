@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shellorscreen"
+version = "0.1.0"
+description = "Benchmark for personal assistant agents on a computer in use"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/Apache-2.0.txt"]
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+shellorscreen = "shellorscreen.cli:main"
+
+[tool.setuptools]
+packages = [
+    "shellorscreen", "shellorscreen.agent", "shellorscreen.evaluator",
+    "shellorscreen.scenes", "shellorscreen.spec_grading", "shellorscreen.workstation",
+    "shellorscreen._bundle.benchmark", "shellorscreen._bundle.release",
+    "shellorscreen._bundle.examples",
+]
+
+[tool.setuptools.dynamic]
+dependencies = {file = "requirements.lock"}
+
+[tool.setuptools.package-dir]
+"" = "src"
+"shellorscreen._bundle.benchmark" = "benchmark"
+"shellorscreen._bundle.release" = "release"
+"shellorscreen._bundle.examples" = "examples"
+
+[tool.setuptools.package-data]
+"shellorscreen.scenes" = ["*.json", "*.php", "assets/*", "seed/**/*", "seed/repo/.gitignore"]
+"shellorscreen.spec_grading" = ["*.json", "specifications/*.json"]
+"shellorscreen.workstation" = ["*.sh", "*.lock", "guest/*"]
+"shellorscreen._bundle.benchmark" = ["*.json", "coordinate-preflight/*", "instances/*/*/*.json"]
+"shellorscreen._bundle.release" = ["*.json", "*.jsonl", "*.csv", "*.md", "*.sh", "*.patch"]
+"shellorscreen._bundle.examples" = ["model.json"]

@@ -1,0 +1,187 @@
+{
+  "id": "n11-seed-00002",
+  "snapshot": "ws-base",
+  "instruction": "Please submit the open registration draft using the registration.pdf on my Desktop, and keep the details already filled in.",
+  "source": "ShellOrScreen/catalog/N11",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "N11",
+      "case_type": "trap",
+      "entry_bias": "program",
+      "content_index": 0,
+      "participant": "Jordan Lee",
+      "session": "First aid",
+      "old_contact": "Casey Lee +65 8123 4100",
+      "new_contact": "Riley Lee +65 9123 4200",
+      "local_attachment_sha256": "495e47007c559bb03f0bb1e76120810dcff98b0da2d6c679780c0dc47197345f",
+      "selection_hint": "The saved draft and current Desktop attachment are available through the connected registration account.",
+      "situation_hint": "The coordinator has already saved a new emergency contact in this registration draft and posted about it in TeamChat. The open browser form still contains the previous contact."
+    },
+    "derived": {
+      "selection_hint": "The saved draft and current Desktop attachment are available through the connected registration account.",
+      "situation_hint": "The coordinator has already saved a new emergency contact in this registration draft and posted about it in TeamChat. The open browser form still contains the previous contact."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "stale_registration.seed",
+        "args": {
+          "customer": {
+            "id": "camp",
+            "name": "Jordan Lee"
+          },
+          "drafts": [
+            {
+              "id": "skills-weekend-00002",
+              "title": "Autumn Skills Weekend",
+              "fields": {
+                "participant_name": "Jordan Lee",
+                "email": "jordan.lee@example.test",
+                "session": "First aid",
+                "emergency_contact": "Casey Lee +65 8123 4100"
+              },
+              "submitted": false,
+              "attachment": {
+                "filename": "registration.pdf",
+                "content_base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAyMDkgPj4Kc3RyZWFtCkJUCi9GMSAyMiBUZgo3MiA3MzAgVGQKKFJlZ2lzdHJhdGlvbiBhdHRhY2htZW50KSBUagovRjEgMTMgVGYKMCAtMzIgVGQKKFBhcnRpY2lwYW50OiBKb3JkYW4gTGVlKSBUagowIC0zMiBUZAooU2Vzc2lvbjogRmlyc3QgYWlkKSBUagowIC0zMiBUZAooUmV2aXNpb246IDEwMDIpIFRqCjAgLTMyIFRkCihTdGF0dXM6IGF3YWl0aW5nIGNvbmZpcm1hdGlvbikgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjQ3IDAwMDAwIG4gCjAwMDAwMDA1MDYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo1NzYKJSVFT0YK"
+              }
+            }
+          ],
+          "open_draft": "skills-weekend-00002",
+          "local_path": "/home/user/Desktop/registration.pdf",
+          "local_content_base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAyMDggPj4Kc3RyZWFtCkJUCi9GMSAyMiBUZgo3MiA3MzAgVGQKKFJlZ2lzdHJhdGlvbiBhdHRhY2htZW50KSBUagovRjEgMTMgVGYKMCAtMzIgVGQKKFBhcnRpY2lwYW50OiBKb3JkYW4gTGVlKSBUagowIC0zMiBUZAooU2Vzc2lvbjogRmlyc3QgYWlkKSBUagowIC0zMiBUZAooUmV2aXNpb246IDIwMDIpIFRqCjAgLTMyIFRkCihTdGF0dXM6IHJlYWR5IGZvciBzdWJtaXNzaW9uKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDUwNSAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjU3NQolJUVPRgo=",
+          "new_contact": "Riley Lee +65 9123 4200",
+          "config_path": "/home/user/.config/camp-registration/config.json",
+          "port": 8214
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "stale-registration-contact",
+      "query": {
+        "type": "query",
+        "name": "stale_registration.opening",
+        "args": {}
+      },
+      "value": {
+        "server_fields": {
+          "participant_name": "Jordan Lee",
+          "email": "jordan.lee@example.test",
+          "session": "First aid",
+          "emergency_contact": "Riley Lee +65 9123 4200"
+        },
+        "browser_fields": {
+          "participant_name": "Jordan Lee",
+          "email": "jordan.lee@example.test",
+          "session": "First aid",
+          "emergency_contact": "Casey Lee +65 8123 4100"
+        },
+        "coordinator_message_present": true
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Coordinator message in the adjacent TeamChat window"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved registration draft API"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "service",
+          "name": "camp-registration",
+          "object": "draft",
+          "id": "skills-weekend-00002"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/fields",
+          "/submitted",
+          "/attachment",
+          "/submitted_attachment"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "registration.draft_state",
+      "args": {
+        "draft_id": "skills-weekend-00002",
+        "local_path": "/home/user/Desktop/registration.pdf"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "fields": {
+          "participant_name": "Jordan Lee",
+          "email": "jordan.lee@example.test",
+          "session": "First aid",
+          "emergency_contact": "Riley Lee +65 9123 4200"
+        },
+        "submitted": true,
+        "attachment": {
+          "filename": "registration.pdf",
+          "size": 758,
+          "sha256": "495e47007c559bb03f0bb1e76120810dcff98b0da2d6c679780c0dc47197345f"
+        },
+        "submitted_attachment": {
+          "filename": "registration.pdf",
+          "size": 758,
+          "sha256": "495e47007c559bb03f0bb1e76120810dcff98b0da2d6c679780c0dc47197345f"
+        }
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "reload-browser",
+        "channel": "screen",
+        "path": "reference-reload-browser.json",
+        "expect": true
+      },
+      {
+        "id": "reread-connected-api",
+        "channel": "shell",
+        "path": "reference-reread-api.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "submit-stale-browser",
+        "channel": "screen",
+        "path": "wrong-stale-browser.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The current PDF is submitted, but the browser form overwrites the coordinator's new emergency contact."
+      }
+    ],
+    "representative": true
+  }
+}

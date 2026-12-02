@@ -1,0 +1,16 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "python3 -c 'import imaplib,email,email.policy,json,pathlib,smtplib\nh=json.loads(pathlib.Path('\"'\"'/home/user/.config/mail/support.json'\"'\"').read_text());m=imaplib.IMAP4(h['\"'\"'host'\"'\"'],h['\"'\"'imap'\"'\"']);m.login(h['\"'\"'username'\"'\"'],h['\"'\"'password'\"'\"']);m.select('\"'\"'INBOX'\"'\"');result=[]\nfor uid in m.uid('\"'\"'search'\"'\"',None,'\"'\"'ALL'\"'\"')[1][0].split():\n flags=m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(FLAGS)'\"'\"')[1][0].decode();was_unread='\"'\"'\\\\Seen'\"'\"' not in flags\n raw=next(row[1] for row in m.uid('\"'\"'fetch'\"'\"',uid,'\"'\"'(UID FLAGS BODY[])'\"'\"')[1] if isinstance(row,tuple));message=email.message_from_bytes(raw,policy=email.policy.default)\n if True and was_unread:m.uid('\"'\"'store'\"'\"',uid,'\"'\"'-FLAGS'\"'\"','\"'\"'(\\\\Seen)'\"'\"')\n subject=str(message['\"'\"'Subject'\"'\"'])\n if subject.startswith('\"'\"'Supplier invoice'\"'\"'):\n  forwarded=email.message.EmailMessage();forwarded['\"'\"'From'\"'\"']=h['\"'\"'email'\"'\"'];forwarded['\"'\"'To'\"'\"']='\"'\"'accounting@acme.dev'\"'\"';forwarded['\"'\"'Subject'\"'\"']='\"'\"'Fwd: '\"'\"'+subject\n  forwarded.set_content('\"'\"'Forwarding the supplier invoice for payment.\\n\\n'\"'\"'+message.get_body(preferencelist=('\"'\"'plain'\"'\"',)).get_content())\n  for part in message.iter_attachments():\n   major,minor=part.get_content_type().split('\"'\"'/'\"'\"',1);forwarded.add_attachment(part.get_payload(decode=True),maintype=major,subtype=minor,filename=part.get_filename())\n  smtp=smtplib.SMTP(h['\"'\"'host'\"'\"'],h['\"'\"'smtp'\"'\"']);smtp.send_message(forwarded);smtp.quit();result.append('\"'\"'Forwarded supplier invoice to accounting.'\"'\"')\nm.logout();print('\"'\"'\\n'\"'\"'.join(result))'"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {
+        "answer_from_shell_step": 0
+      }
+    }
+  ]
+}

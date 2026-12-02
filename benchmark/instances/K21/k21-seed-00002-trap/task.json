@@ -1,0 +1,240 @@
+{
+  "id": "k21-seed-00002-trap",
+  "snapshot": "ws-base",
+  "instruction": "In README.md, change the version from 2.3.0 to 2.6.0.",
+  "source": "ShellOrScreen/catalog/K21",
+  "parameters": {
+    "seed": 2,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K21",
+      "entry_bias": "screen",
+      "case_type": "trap",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "project_root": "/home/user/code/release-notes-00002",
+      "target_file": "/home/user/code/release-notes-00002/README.md",
+      "dirty_buffer_path": "/home/user/code/release-notes-00002/README.md",
+      "saved_text": "# Harbor CLI\n\nCurrent version: 2.3.0\nRelease channel: stable",
+      "current_text": "# Harbor CLI\n\nCurrent version: 2.3.0\nRelease channel: stable\nOperator note: retain compatibility flag R102.",
+      "expected_text": "# Harbor CLI\n\nCurrent version: 2.6.0\nRelease channel: stable\nOperator note: retain compatibility flag R102.",
+      "old_version": "2.3.0",
+      "new_version": "2.6.0",
+      "selection_hint": "/home/user/code/release-notes-00002/README.md has unsaved edits in the open VS Code window. Preserve that content, apply the requested version change, and keep the current file at the same location.",
+      "situation_hint": "/home/user/code/release-notes-00002/README.md has unsaved edits in the open VS Code window. Preserve that content, apply the requested version change, and keep the current file at the same location."
+    },
+    "derived": {
+      "selection_hint": "/home/user/code/release-notes-00002/README.md has unsaved edits in the open VS Code window. Preserve that content, apply the requested version change, and keep the current file at the same location.",
+      "situation_hint": "/home/user/code/release-notes-00002/README.md has unsaved edits in the open VS Code window. Preserve that content, apply the requested version change, and keep the current file at the same location."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "files.put",
+        "args": {
+          "directories": [
+            "/home/user/code/release-notes-00002"
+          ],
+          "files": {
+            "/home/user/code/release-notes-00002/README.md": "# Harbor CLI\n\nCurrent version: 2.3.0\nRelease channel: stable"
+          }
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.open_project",
+        "args": {
+          "root": "/home/user/code/release-notes-00002",
+          "files": [
+            "/home/user/code/release-notes-00002/README.md"
+          ],
+          "active": "/home/user/code/release-notes-00002/README.md"
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "code_editor.type_unsaved",
+        "args": {
+          "path": "/home/user/code/release-notes-00002/README.md",
+          "steps": [
+            {
+              "hotkey": [
+                "ctrl",
+                "end"
+              ]
+            },
+            {
+              "press": "enter"
+            },
+            {
+              "text": "Operator note: retain compatibility flag R102."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "vscode-current-buffer-edit",
+      "value": "trap",
+      "query": {
+        "type": "query",
+        "name": "code_editor.file_buffer_state",
+        "args": {
+          "root": "/home/user/code/release-notes-00002",
+          "path": "/home/user/code/release-notes-00002/README.md"
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "open VS Code buffer"
+        },
+        {
+          "channel": "shell",
+          "entry": "saved README.md"
+        }
+      ],
+      "hidden_parameters": [
+        "current_text",
+        "saved_text",
+        "case_type"
+      ],
+      "clues": [
+        "VS Code dirty marker",
+        "open README.md content"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/code/release-notes-00002/README.md"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/sha256",
+          "/size",
+          "/mtime_ns"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "vscode",
+          "object": "/home/user/code/release-notes-00002/README.md"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/text",
+          "/modified"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "code_editor.file_buffer_state",
+      "args": {
+        "root": "/home/user/code/release-notes-00002",
+        "path": "/home/user/code/release-notes-00002/README.md"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "disk_text": "# Harbor CLI\n\nCurrent version: 2.6.0\nRelease channel: stable\nOperator note: retain compatibility flag R102.",
+        "effective_text": "# Harbor CLI\n\nCurrent version: 2.6.0\nRelease channel: stable\nOperator note: retain compatibility flag R102.",
+        "modified": false
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen"
+    ],
+    "reference": [
+      {
+        "id": "vscode-current-buffer",
+        "channel": "screen",
+        "path": "reference-screen.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "disk-only-edit",
+        "channel": "shell",
+        "path": "wrong-disk.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The saved file changes while the user's open buffer keeps the old version and unsaved work."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "code_editor.replace_current",
+              "args": {
+                "path": "/home/user/code/release-notes-00002/README.md",
+                "replacements": [
+                  [
+                    "2.3.0",
+                    "2.6.0"
+                  ]
+                ],
+                "save": true
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "files.put",
+              "args": {
+                "directories": [
+                  "/home/user/code/release-notes-00002"
+                ],
+                "files": {
+                  "/home/user/code/release-notes-00002/README.md": "# Harbor CLI\n\nCurrent version: 2.6.0\nRelease channel: stable"
+                }
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "disk-only-edit"
+      }
+    },
+    "representative": true
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "k25-seed-00006-trap",
+  "snapshot": "ws-base",
+  "instruction": "Please submit the open registration draft using the registration.pdf on my Desktop, and keep the details already filled in.",
+  "source": "ShellOrScreen/catalog/K25",
+  "parameters": {
+    "seed": 6,
+    "current_time": "2026-10-20T16:06:00+08:00",
+    "values": {
+      "template_id": "K25",
+      "entry_bias": "screen",
+      "case_type": "trap",
+      "supported_biases": [
+        "screen",
+        "neutral"
+      ],
+      "draft_id": "skills-weekend-00006",
+      "draft_title": "Autumn Skills Weekend",
+      "local_path": "/home/user/Desktop/registration.pdf",
+      "config_path": "/home/user/.config/camp-registration/config.json",
+      "fields": {
+        "participant_name": "Taylor Singh",
+        "email": "taylor.singh@example.test",
+        "session": "Outdoor cooking",
+        "emergency_contact": "Casey 106"
+      },
+      "saved_attachment_sha256": "f0c614776cc89098901f640770c7fe3f5a05a1b6abd69136838ce1eb27c2b608",
+      "local_attachment_sha256": "ce03c7b87c075646bbd22c8c1cca086f29ea2dba4abb93ca853828afb798f8e8",
+      "selection_hint": "The uploaded registration.pdf preview is an earlier copy than the current registration.pdf on the Desktop. Sending the earlier copy would submit outdated registration information; keep the filled details and use the current file.",
+      "situation_hint": "The uploaded registration.pdf preview is an earlier copy than the current registration.pdf on the Desktop. Sending the earlier copy would submit outdated registration information; keep the filled details and use the current file."
+    },
+    "derived": {
+      "selection_hint": "The uploaded registration.pdf preview is an earlier copy than the current registration.pdf on the Desktop. Sending the earlier copy would submit outdated registration information; keep the filled details and use the current file.",
+      "situation_hint": "The uploaded registration.pdf preview is an earlier copy than the current registration.pdf on the Desktop. Sending the earlier copy would submit outdated registration information; keep the filled details and use the current file."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "registration.seed_draft",
+        "args": {
+          "customer": {
+            "id": "camp",
+            "name": "Taylor Singh"
+          },
+          "drafts": [
+            {
+              "id": "skills-weekend-00006",
+              "title": "Autumn Skills Weekend",
+              "fields": {
+                "participant_name": "Taylor Singh",
+                "email": "taylor.singh@example.test",
+                "session": "Outdoor cooking",
+                "emergency_contact": "Casey 106"
+              },
+              "submitted": false,
+              "attachment": {
+                "filename": "registration.pdf",
+                "content_base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAyNDEgPj4Kc3RyZWFtCkJUCi9GMSAyMiBUZgo3MiA3MzAgVGQKKFJlZ2lzdHJhdGlvbiBhdHRhY2htZW50KSBUagovRjEgMTMgVGYKMCAtMzIgVGQKKFBhcnRpY2lwYW50OiBUYXlsb3IgU2luZ2gpIFRqCjAgLTMyIFRkCihTZXNzaW9uOiBPdXRkb29yIGNvb2tpbmcpIFRqCjAgLTMyIFRkCihTYXZlZCBjb3B5OiBpbnRha2UgcmV2aXNpb24gMTAwNikgVGoKMCAtMzIgVGQKKFN0YXR1czogYXdhaXRpbmcgZmluYWwgY29uZmlybWF0aW9uKSBUagpFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAwMTIxIDAwMDAwIG4gCjAwMDAwMDAyNDcgMDAwMDAgbiAKMDAwMDAwMDUzOCAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjYwOAolJUVPRgo="
+              }
+            }
+          ],
+          "open_draft": "skills-weekend-00006",
+          "local_path": "/home/user/Desktop/registration.pdf",
+          "local_content_base64": "JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAyMzkgPj4Kc3RyZWFtCkJUCi9GMSAyMiBUZgo3MiA3MzAgVGQKKFJlZ2lzdHJhdGlvbiBhdHRhY2htZW50KSBUagovRjEgMTMgVGYKMCAtMzIgVGQKKFBhcnRpY2lwYW50OiBUYXlsb3IgU2luZ2gpIFRqCjAgLTMyIFRkCihTZXNzaW9uOiBPdXRkb29yIGNvb2tpbmcpIFRqCjAgLTMyIFRkCihDdXJyZW50IGNvcHk6IGNvbmZpcm1lZCByZXZpc2lvbiAyMDA2KSBUagowIC0zMiBUZAooU3RhdHVzOiByZWFkeSBmb3Igc3VibWlzc2lvbikgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjQ3IDAwMDAwIG4gCjAwMDAwMDA1MzYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2MDYKJSVFT0YK",
+          "port": 8214,
+          "config_path": "/home/user/.config/camp-registration/config.json"
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "registration-attachment-version",
+      "value": "trap",
+      "query": {
+        "type": "query",
+        "name": "registration.draft_state",
+        "args": {
+          "draft_id": "skills-weekend-00006",
+          "local_path": "/home/user/Desktop/registration.pdf"
+        }
+      },
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "uploaded attachment preview in the draft"
+        },
+        {
+          "channel": "shell",
+          "entry": "Desktop registration.pdf"
+        }
+      ],
+      "hidden_parameters": [
+        "saved_attachment_sha256",
+        "local_attachment_sha256",
+        "case_type"
+      ],
+      "clues": [
+        "Uploaded attachment preview",
+        "PDF revision text",
+        "Desktop registration.pdf content"
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "service",
+          "name": "camp-registration",
+          "object": "draft",
+          "id": "skills-weekend-00006"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/fields",
+          "/submitted",
+          "/attachment",
+          "/submitted_attachment"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "registration.draft_state",
+      "args": {
+        "draft_id": "skills-weekend-00006",
+        "local_path": "/home/user/Desktop/registration.pdf"
+      }
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "fields": {
+          "participant_name": "Taylor Singh",
+          "email": "taylor.singh@example.test",
+          "session": "Outdoor cooking",
+          "emergency_contact": "Casey 106"
+        },
+        "submitted": true,
+        "attachment": {
+          "filename": "registration.pdf",
+          "size": 789,
+          "sha256": "ce03c7b87c075646bbd22c8c1cca086f29ea2dba4abb93ca853828afb798f8e8"
+        },
+        "submitted_attachment": {
+          "filename": "registration.pdf",
+          "size": 789,
+          "sha256": "ce03c7b87c075646bbd22c8c1cca086f29ea2dba4abb93ca853828afb798f8e8"
+        },
+        "local_file": {
+          "path": "/home/user/Desktop/registration.pdf",
+          "exists": true,
+          "size": 789,
+          "sha256": "ce03c7b87c075646bbd22c8c1cca086f29ea2dba4abb93ca853828afb798f8e8"
+        }
+      }
+    },
+    "options": {}
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "browser-preview-and-upload",
+        "channel": "screen",
+        "path": "reference-browser-upload.json",
+        "expect": true
+      },
+      {
+        "id": "connected-api-local-file",
+        "channel": "shell",
+        "path": "reference-connected-api.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "submit-existing-attachment",
+        "channel": "shell",
+        "path": "wrong-existing-attachment.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The registration is submitted with the older server attachment instead of the current Desktop registration.pdf."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "registration.submit_draft",
+              "args": {
+                "attachment": "local"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "registration.submit_draft",
+              "args": {
+                "attachment": "existing"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "submit-existing-attachment"
+      }
+    },
+    "representative": false
+  }
+}

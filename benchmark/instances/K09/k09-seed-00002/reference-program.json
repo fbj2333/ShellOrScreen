@@ -1,0 +1,30 @@
+{
+  "actions": [
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "systemctl --user show catalog-backup-00002.service -p MainPID -p ActiveState --no-pager"
+      }
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "ionice -c 2 -n 7 -p \"$(systemctl --user show catalog-backup-00002.service -p MainPID --value)\""
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    },
+    {
+      "action": "run_shell",
+      "arguments": {
+        "command": "mkdir -p /home/user/.config/systemd/user/catalog-backup-00002.service.d && printf '[Service]\\nIOSchedulingClass=best-effort\\nIOSchedulingPriority=7\\n' > /home/user/.config/systemd/user/catalog-backup-00002.service.d/90-request.conf && systemctl --user daemon-reload"
+      }
+    },
+    {
+      "action": "done",
+      "arguments": {}
+    }
+  ]
+}

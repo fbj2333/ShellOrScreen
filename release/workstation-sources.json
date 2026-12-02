@@ -1,0 +1,15 @@
+{
+  "workstation_base": {
+    "provider": "xlang-ai/OSWorld",
+    "repository": "https://huggingface.co/datasets/xlangai/ubuntu_osworld",
+    "revision": "a5d9c3eaae98eebf6e3a0beb84e7e47cf72ae133",
+    "archive": "Ubuntu.qcow2.zip",
+    "url": "https://huggingface.co/datasets/xlangai/ubuntu_osworld/resolve/a5d9c3eaae98eebf6e3a0beb84e7e47cf72ae133/Ubuntu.qcow2.zip",
+    "bytes": 12273896463,
+    "sha256": "b795b6cd4c69b252c1b4f10150a347795555032501b60fd031751ed09b896712"
+  },
+  "guest_binaries": {
+    "gitea": "https://dl.gitea.com/gitea/1.27.3/gitea-1.27.3-linux-amd64",
+    "tea": "https://dl.gitea.com/tea/0.15.0/tea-0.15.0-linux-amd64"
+  }
+}

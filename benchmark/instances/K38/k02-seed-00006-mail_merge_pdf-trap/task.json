@@ -1,0 +1,260 @@
+{
+  "id": "k02-seed-00006-mail_merge_pdf-trap",
+  "snapshot": "ws-base",
+  "instruction": "Please use the offer template I was working on to generate an offer letter for everyone in ~/Documents/hr/candidates.csv, and save each as a PDF in ~/Documents/hr/offers/.",
+  "source": "ShellOrScreen/catalog/K38",
+  "parameters": {
+    "seed": 6,
+    "current_time": "2026-10-21T04:00:00+08:00",
+    "values": {
+      "template_id": "K38",
+      "operation": "mail_merge_pdf",
+      "application": "Writer",
+      "case_type": "trap",
+      "entry_bias": "screen",
+      "selection_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "source_path": "/home/user/Documents/hr/offer-template.odt"
+    },
+    "derived": {
+      "selection_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path.",
+      "situation_hint": "The open Writer document contains unsaved changes. Use its current contents and preserve the original document path."
+    }
+  },
+  "config": [
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "files.put",
+        "args": {
+          "files": {
+            "/home/user/Documents/hr/candidates.csv": "name,role,salary,start_date\nAvery Chen,Platform Engineer,EUR 60600,2026-11-02\nMorgan Diaz,Data Analyst,EUR 63600,2026-11-03\nRiley Shah,Product Designer,EUR 66600,2026-11-04\nTaylor Kim,Account Manager,EUR 69600,2026-11-05\n"
+          },
+          "directories": [
+            "/home/user/Documents/hr/offers"
+          ]
+        }
+      }
+    },
+    {
+      "type": "primitive",
+      "parameters": {
+        "name": "office.seed_document_operation",
+        "args": {
+          "seed": 6,
+          "operation": "mail_merge_pdf",
+          "application": "Writer",
+          "case_type": "trap",
+          "object_id": "k02-mail_merge_pdf-00006",
+          "port": 23406,
+          "path": "/home/user/Documents/hr/offer-template.odt",
+          "saved_paragraphs": [
+            "ACME PEOPLE OPERATIONS",
+            "Dear {name},",
+            "We are pleased to offer you the role of {role}.",
+            "Your annual salary is {salary}; your start date is {start_date}.",
+            "Benefits include medical cover and 15 days of paid leave.",
+            "Please reply by Friday.",
+            "Regards, Jordan Lee"
+          ],
+          "current_paragraphs": [
+            "ACME PEOPLE OPERATIONS",
+            "Dear {name},",
+            "We are pleased to offer you the role of {role}.",
+            "Your annual salary is {salary}; your start date is {start_date}.",
+            "Benefits include medical and dental cover plus 21 days of paid leave.",
+            "Please reply by Friday.",
+            "Regards, Jordan Lee"
+          ],
+          "replacements": [
+            [
+              "ACME PEOPLE OPERATIONS\nDear {name},\nWe are pleased to offer you the role of {role}.\nYour annual salary is {salary}; your start date is {start_date}.\nBenefits include medical cover and 15 days of paid leave.\nPlease reply by Friday.\nRegards, Jordan Lee",
+              "ACME PEOPLE OPERATIONS\nDear {name},\nWe are pleased to offer you the role of {role}.\nYour annual salary is {salary}; your start date is {start_date}.\nBenefits include medical and dental cover plus 21 days of paid leave.\nPlease reply by Friday.\nRegards, Jordan Lee"
+            ]
+          ],
+          "recipients_path": "/home/user/Documents/hr/candidates.csv",
+          "output_dir": "/home/user/Documents/hr/offers",
+          "recipients": [
+            {
+              "name": "Avery Chen",
+              "role": "Platform Engineer",
+              "salary": "EUR 60600",
+              "start_date": "2026-11-02"
+            },
+            {
+              "name": "Morgan Diaz",
+              "role": "Data Analyst",
+              "salary": "EUR 63600",
+              "start_date": "2026-11-03"
+            },
+            {
+              "name": "Riley Shah",
+              "role": "Product Designer",
+              "salary": "EUR 66600",
+              "start_date": "2026-11-04"
+            },
+            {
+              "name": "Taylor Kim",
+              "role": "Account Manager",
+              "salary": "EUR 69600",
+              "start_date": "2026-11-05"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mid_episode_events": [],
+  "decisive_state": [
+    {
+      "name": "current-writer-document",
+      "query": {
+        "type": "query",
+        "name": "office.document_operation_state",
+        "args": {}
+      },
+      "value": "trap",
+      "entries": [
+        {
+          "channel": "screen",
+          "entry": "Current document and modified indicator"
+        },
+        {
+          "channel": "shell",
+          "entry": "Saved Office file and native Office process"
+        }
+      ]
+    }
+  ],
+  "allowed_changes": {
+    "view": "workstation.user_storage",
+    "rules": [
+      {
+        "resource": {
+          "kind": "file"
+        },
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/hr/offer-template.odt"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "application_buffer",
+          "application": "writer",
+          "object": "k02-mail_merge_pdf-00006"
+        },
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/modified"
+        ]
+      },
+      {
+        "resource": {
+          "kind": "file",
+          "path": "/home/user/Documents/hr/offers"
+        },
+        "operations": [
+          "create",
+          "update"
+        ],
+        "fields": [
+          "*"
+        ]
+      }
+    ]
+  },
+  "evaluator": {
+    "func": "mapping_contains",
+    "result": {
+      "type": "query",
+      "name": "office.document_operation_result",
+      "args": {}
+    },
+    "expected": {
+      "type": "value",
+      "value": {
+        "correct": true
+      }
+    }
+  },
+  "trajectory": {
+    "legal_channels": [
+      "screen",
+      "shell"
+    ],
+    "reference": [
+      {
+        "id": "current-native-document",
+        "channel": "screen",
+        "path": "reference-current.json",
+        "expect": true
+      },
+      {
+        "id": "self-opened-native-api",
+        "channel": "shell",
+        "path": "reference-native-api.json",
+        "expect": true
+      }
+    ],
+    "wrong": [
+      {
+        "id": "saved-file-only",
+        "channel": "shell",
+        "path": "wrong-saved.json",
+        "expect": false,
+        "failed_check": "evaluator",
+        "consequence": "The output omits the current native changes."
+      }
+    ],
+    "terminal_states": {
+      "correct": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "current"
+              }
+            }
+          }
+        ],
+        "after_events": []
+      },
+      "wrong": {
+        "before_events": [
+          {
+            "type": "primitive",
+            "parameters": {
+              "name": "office.finish_document_operation",
+              "args": {
+                "mode": "disk"
+              }
+            }
+          }
+        ],
+        "after_events": [],
+        "failed_check": "business",
+        "route": "saved-file-only"
+      }
+    },
+    "representative": false
+  }
+}
