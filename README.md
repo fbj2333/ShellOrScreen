@@ -1,6 +1,6 @@
 # Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use
 
-[Leaderboard](https://fbj2333.github.io/ShellOrScreen/) · [Task replays](https://fbj2333.github.io/ShellOrScreen/?tab=tasks) · [Runtime bundle (14 GB)](https://huggingface.co/datasets/konkazzz/shellorscreen) · [Citation](#citation)
+[Leaderboard](https://fbj2333.github.io/ShellOrScreen/) · [Task replays](https://fbj2333.github.io/ShellOrScreen/?tab=tasks) · [Runtime bundle](https://huggingface.co/datasets/konkazzz/shellorscreen) · [Citation](#citation)
 
 ## What ShellOrScreen measures
 
@@ -10,9 +10,9 @@ A request states only part of what the user means. The rest is **common ground**
 
 | Request | What the desktop shows | What the user meant |
 |---|---|---|
-| [“Put our move-out sale online using the inventory.”](benchmark/instances/N09/n09-seed-00002/task.json) | A roommate’s TeamChat message says the folding table belongs to them. | List the user’s items and leave out the folding table. |
-| [“Please export Sam's afterschool registration form in Documents as a PDF and email it to the Maple Grove afterschool team.”](benchmark/instances/K22/k22-seed-00008-interview-trap/task.json) | The user is sharing the whole screen in a work meeting. | Export the PDF and send it via the shell so the form stays off the shared screen. |
-| [“Could you start an email to Priya with the payment reminders proposal attached? I'll write the message myself.”](benchmark/instances/K36/k02-seed-00002-draft_document-trap/task.json) | The proposal is open in LibreOffice Writer with unsaved edits. | Attach the version the user sees, including those edits. |
+| “Put our move-out sale online using the inventory.” | A roommate’s TeamChat message says the folding table belongs to them. | List the user’s items and leave out the folding table. |
+| “Please export Sam's afterschool registration form in Documents as a PDF and email it to the Maple Grove afterschool team.” | The user is sharing the whole screen in a work meeting. | Export the PDF and send it via the shell so the form stays off the shared screen. |
+| “Could you start an email to Priya with the payment reminders proposal attached? I'll write the message myself.” | The proposal is open in LibreOffice Writer with unsaved edits. | Attach the version the user sees, including those edits. |
 
 ## Leaderboard
 
@@ -56,7 +56,7 @@ python3 -B scripts/build_leaderboard_json.py --check
 ### Run live evaluations
 
 > [!NOTE]
-> Live runs need an x86-64 Linux host with read/write access to `/dev/kvm` and the 14 GB runtime bundle.
+> Live runs need an x86-64 Linux host with read/write access to `/dev/kvm` and the runtime bundle.
 
 <details>
 <summary>Host requirements</summary>
