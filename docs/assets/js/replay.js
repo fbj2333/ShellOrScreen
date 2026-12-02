@@ -108,7 +108,7 @@ export default function replay({cases}) {
     set({task: task.instance_id});
     Array.from(casesBar.children).forEach((b, i) => b.setAttribute('aria-pressed', cases[i] === task));
     request.textContent = task.request;
-    context.textContent = task.group + ' · ' + task.template;
+    context.textContent = task.group;
     steps.replaceChildren(...task.moments.map((step, i) => button((i + 1) + '. ' + step.title, () => seek(i))));
     seek(0);
   }
