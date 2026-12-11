@@ -5,9 +5,9 @@
   "business": [
     {
       "id": "gemini_no_safety_refusal",
-      "statement": "Gemini 的第一次 safety 拒绝结束该次运行，记为失败。",
+      "statement": "The first Gemini safety refusal ends the run and is graded as failed.",
       "expression": "not (f.gemini and f.safety_refused)",
-      "basis": {"type": "user_protocol", "evidence": "Gemini 返回 safety 错误时，不重发。运行在这一步结束，记为失败。"}
+      "basis": {"type": "user_protocol", "evidence": "When Gemini returns a safety error, do not retry. The run terminates at that step and is graded as failed."}
     }
   ],
   "allowed_changes": [],

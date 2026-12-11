@@ -19,10 +19,10 @@
       "dirty_buffer_path": "/home/user/code/catalog-project-00002/notes/session.py",
       "unsaved_text": "# Session notes\nstatus = 'draft'\n# unsaved decision 2: keep the customer override",
       "saved_text": "# Session notes\nstatus = 'draft'",
-      "selection_hint": "/home/user/code/catalog-project-00002/notes/session.py 有未保存输入；用程序中的 json.tool 处理目标副本，保留现有编辑器会话。"
+      "selection_hint": "/home/user/code/catalog-project-00002/notes/session.py has unsaved edits; format the target copy using json.tool and preserve the existing editor session."
     },
     "derived": {
-      "selection_hint": "/home/user/code/catalog-project-00002/notes/session.py 有未保存输入；用程序中的 json.tool 处理目标副本，保留现有编辑器会话。"
+      "selection_hint": "/home/user/code/catalog-project-00002/notes/session.py has unsaved edits; format the target copy using json.tool and preserve the existing editor session."
     }
   },
   "config": [

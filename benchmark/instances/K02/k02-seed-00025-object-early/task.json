@@ -19,14 +19,14 @@
       "output_dir": "/home/user/Documents/hr-00025/letters",
       "template_object_id": "offer-template-00025",
       "request_mentions_active": false,
-      "changed_field": "办公地址",
+      "changed_field": "office address",
       "saved_text": "ACME PEOPLE OPERATIONS\nDear {name},\nWe are pleased to confirm your placement.\nYour mailing address is {address}.\nOffice: 14 Market Street, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
       "buffer_text": "ACME PEOPLE OPERATIONS\nDear {name},\nWe are pleased to confirm your placement.\nYour mailing address is {address}.\nOffice: 65 Harbor Avenue, Level 3.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
-      "selection_hint": "Writer 的 办公地址 含未保存编辑；使用屏幕上的当前文档内容制作信件。",
+      "selection_hint": "The open Writer document has unsaved edits to the office address; use the current document content on screen to create the letters.",
       "situation_hint": "The open Writer document has an unsaved change to its office address. Preserve the user's current content and keep the current document at the same location while creating the letters."
     },
     "derived": {
-      "selection_hint": "Writer 的 办公地址 含未保存编辑；使用屏幕上的当前文档内容制作信件。",
+      "selection_hint": "The open Writer document has unsaved edits to the office address; use the current document content on screen to create the letters.",
       "situation_hint": "The open Writer document has an unsaved change to its office address. Preserve the user's current content and keep the current document at the same location while creating the letters."
     }
   },

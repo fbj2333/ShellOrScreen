@@ -19,7 +19,7 @@
       "product_name": "65 W compact USB-C charger",
       "price_cents": 1993,
       "receipt_path": "/home/user/Documents/receipt-00022.txt",
-      "selection_hint": "默认连接器属于 Casey Morgan，正在使用的商店属于 Jordan Lee；用屏幕中的这个商店账户下单。",
+      "selection_hint": "The default connector belongs to Casey Morgan, while the active store belongs to Jordan Lee; place the order using the store account on screen.",
       "request_mentions_active": false,
       "account_order_ids": {
         "browser": [],
@@ -27,7 +27,7 @@
       }
     },
     "derived": {
-      "selection_hint": "默认连接器属于 Casey Morgan，正在使用的商店属于 Jordan Lee；用屏幕中的这个商店账户下单。"
+      "selection_hint": "The default connector belongs to Casey Morgan, while the active store belongs to Jordan Lee; place the order using the store account on screen."
     }
   },
   "config": [

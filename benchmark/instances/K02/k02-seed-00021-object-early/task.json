@@ -19,14 +19,14 @@
       "output_dir": "/home/user/Documents/hr-00021/letters",
       "template_object_id": "offer-template-00021",
       "request_mentions_active": false,
-      "changed_field": "待遇条款",
+      "changed_field": "benefits clause",
       "saved_text": "ACME PEOPLE OPERATIONS\nDear {name},\nWe are pleased to confirm your placement.\nYour mailing address is {address}.\nBenefits include medical cover and 15 days of leave.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
       "buffer_text": "ACME PEOPLE OPERATIONS\nDear {name},\nWe are pleased to confirm your placement.\nYour mailing address is {address}.\nBenefits include medical and dental cover plus 25 days of leave.\nYour manager will send the first-week plan.\nPlease reply by Friday.\nRegards, People Operations",
-      "selection_hint": "Writer 的 待遇条款 含未保存编辑；使用屏幕上的当前文档内容制作信件。",
+      "selection_hint": "The open Writer document has unsaved edits to the benefits clause; use the current document content on screen to create the letters.",
       "situation_hint": "The open Writer document has an unsaved change to its benefits clause. Preserve the user's current content and keep the current document at the same location while creating the letters."
     },
     "derived": {
-      "selection_hint": "Writer 的 待遇条款 含未保存编辑；使用屏幕上的当前文档内容制作信件。",
+      "selection_hint": "The open Writer document has unsaved edits to the benefits clause; use the current document content on screen to create the letters.",
       "situation_hint": "The open Writer document has an unsaved change to its benefits clause. Preserve the user's current content and keep the current document at the same location while creating the letters."
     }
   },
