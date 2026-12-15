@@ -13,7 +13,11 @@ RELEASE = ROOT / "release"
 MANIFEST = "release/representative-manifest.json"
 DOCS = ROOT / "docs"
 REPO = "https://github.com/fbj2333/ShellOrScreen"
+PAPER = "https://arxiv.org/abs/2612.04217"
+ARXIV_ID = "2612.04217"
 TITLE = "Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use"
+AUTHORS_BIB = "Kangjia Zhao and Chenglong Li and Xingwei Qu and Wei Chow and Haozhan Shen and Yuhao Xia and Jiajun Li and Lingdong Kong and Songhua Liu and Tiancheng Zhao and Chen Zhi and Jianwei Yin"
+AUTHORS_PLAIN = "Kangjia Zhao, Chenglong Li, Xingwei Qu, Wei Chow, Haozhan Shen, Yuhao Xia, Jiajun Li, Lingdong Kong, Songhua Liu, Tiancheng Zhao, Chen Zhi, and Jianwei Yin"
 
 SNAPSHOT_TIME = "2026-11-29T19:42:35Z"
 INPUTS = ["release/" + name for name in (
@@ -200,7 +204,7 @@ def generate():
     counts = dict(tasks=len(tasks), templates=len({t["template"] for t in tasks.values()}), models=len(board),
                   ablation_models=len(ladder["by_model"]), ablation_tasks=ladder["n_tasks"])
     require(list(counts.values()) == [207, 61, 15, 7, 61], "Benchmark dimensions differ from paper")
-    links = dict(paper=None, repo=REPO, dataset="https://huggingface.co/datasets/konkazzz/shellorscreen",
+    links = dict(paper=PAPER, repo=REPO, dataset="https://huggingface.co/datasets/konkazzz/shellorscreen",
                  pages="https://fbj2333.github.io/ShellOrScreen/")
     metrics = [
         dict(id="overall", label="Overall success", description="Percentage of the 207 tasks passed."),
@@ -208,8 +212,18 @@ def generate():
              description="Failed runs score 0; each passed run scores min(1, reference_operations / model_operations), averaged over all 207 tasks (× 100)."),
     ]
     citation = dict(
-        bibtex=f"@misc{{shellorscreen2026,\n  title = {{{TITLE}}},\n  year  = {{2026}},\n  note  = {{Paper forthcoming}},\n  url   = {{{REPO}}}\n}}",
-        plain=f"{TITLE}. 2026. Paper forthcoming. {REPO}",
+        bibtex=(
+            f"@misc{{zhao2026shellscreenbenchmarkingpersonal,\n"
+            f"  title         = {{{TITLE}}},\n"
+            f"  author        = {{{AUTHORS_BIB}}},\n"
+            f"  year          = {{2026}},\n"
+            f"  eprint        = {{{ARXIV_ID}}},\n"
+            f"  archivePrefix = {{arXiv}},\n"
+            f"  primaryClass  = {{cs.AI}},\n"
+            f"  url           = {{{PAPER}}}\n"
+            f"}}"
+        ),
+        plain=f"{AUTHORS_PLAIN}. {TITLE}. arXiv:{ARXIV_ID}, 2026. {PAPER}",
     )
     return dict(schema_version="1.0.0", generated_at=SNAPSHOT_TIME, source=dict(inputs=INPUTS),
                 benchmark=dict(name="ShellOrScreen", title=TITLE, links=links, counts=counts), groups=groups,

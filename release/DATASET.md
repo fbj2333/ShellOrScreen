@@ -1,6 +1,6 @@
 # ShellOrScreen tasks and paper results
 
-ShellOrScreen evaluates personal assistants on a computer in use. This archive contains the 207 scored tasks and the results reported in the paper. You can inspect the tasks and reproduce Table 2 with a CSV reader. To run a model on the tasks, use the Linux workstation package with the same task IDs.
+ShellOrScreen evaluates personal assistants on a computer in use. This archive contains the 207 scored tasks and the results reported in the [paper](https://arxiv.org/abs/2612.04217). You can inspect the tasks and reproduce Table 2 with a CSV reader. To run a model on the tasks, use the Linux workstation package with the same task IDs.
 
 ## Read a task
 

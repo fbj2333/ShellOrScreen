@@ -1,6 +1,6 @@
 # Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use
 
-[Leaderboard](https://fbj2333.github.io/ShellOrScreen/) · [Task replays](https://fbj2333.github.io/ShellOrScreen/?tab=tasks) · [Runtime bundle](https://huggingface.co/datasets/konkazzz/shellorscreen) · [Citation](#citation)
+[Paper](https://arxiv.org/abs/2612.04217) · [Leaderboard](https://fbj2333.github.io/ShellOrScreen/) · [Task replays](https://fbj2333.github.io/ShellOrScreen/?tab=tasks) · [Runtime bundle](https://huggingface.co/datasets/konkazzz/shellorscreen) · [Citation](#citation)
 
 ## What ShellOrScreen measures
 
@@ -139,14 +139,17 @@ Preview the benchmark site locally with `python3 -m http.server -d docs`, then o
 
 ## Citation
 
-Paper forthcoming.
+If you use ShellOrScreen in your work, please cite our [paper](https://arxiv.org/abs/2612.04217):
 
 ```bibtex
-@misc{shellorscreen2026,
-  title = {Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use},
-  year  = {2026},
-  note  = {Paper forthcoming},
-  url   = {https://github.com/fbj2333/ShellOrScreen}
+@misc{zhao2026shellscreenbenchmarkingpersonal,
+  title         = {Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use},
+  author        = {Kangjia Zhao and Chenglong Li and Xingwei Qu and Wei Chow and Haozhan Shen and Yuhao Xia and Jiajun Li and Lingdong Kong and Songhua Liu and Tiancheng Zhao and Chen Zhi and Jianwei Yin},
+  year          = {2026},
+  eprint        = {2612.04217},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.04217}
 }
 ```
 

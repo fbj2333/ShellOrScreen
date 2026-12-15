@@ -15,7 +15,7 @@
     "name": "ShellOrScreen",
     "title": "Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use",
     "links": {
-      "paper": null,
+      "paper": "https://arxiv.org/abs/2612.04217",
       "repo": "https://github.com/fbj2333/ShellOrScreen",
       "dataset": "https://huggingface.co/datasets/konkazzz/shellorscreen",
       "pages": "https://fbj2333.github.io/ShellOrScreen/"
@@ -979,7 +979,7 @@
     }
   },
   "citation": {
-    "bibtex": "@misc{shellorscreen2026,\n  title = {Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use},\n  year  = {2026},\n  note  = {Paper forthcoming},\n  url   = {https://github.com/fbj2333/ShellOrScreen}\n}",
-    "plain": "Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use. 2026. Paper forthcoming. https://github.com/fbj2333/ShellOrScreen"
+    "bibtex": "@misc{zhao2026shellscreenbenchmarkingpersonal,\n  title         = {Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use},\n  author        = {Kangjia Zhao and Chenglong Li and Xingwei Qu and Wei Chow and Haozhan Shen and Yuhao Xia and Jiajun Li and Lingdong Kong and Songhua Liu and Tiancheng Zhao and Chen Zhi and Jianwei Yin},\n  year          = {2026},\n  eprint        = {2612.04217},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.AI},\n  url           = {https://arxiv.org/abs/2612.04217}\n}",
+    "plain": "Kangjia Zhao, Chenglong Li, Xingwei Qu, Wei Chow, Haozhan Shen, Yuhao Xia, Jiajun Li, Lingdong Kong, Songhua Liu, Tiancheng Zhao, Chen Zhi, and Jianwei Yin. Shell or Screen? Benchmarking Personal Assistant Agents on a Computer in Use. arXiv:2612.04217, 2026. https://arxiv.org/abs/2612.04217"
   }
 }
